@@ -9,5 +9,5 @@
     "target": "es6" /* Specify ECMAScript target version: 'ES3' (default), 'ES5', 'ES2015', 'ES2016', 'ES2017', or 'ESNEXT'. */
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["node_modules", "buyersCartClient"]
+  "exclude": ["node_modules"]
 }
