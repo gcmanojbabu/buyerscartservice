@@ -1,23 +1,27 @@
 import React, { Component } from "react";
 import slide01 from "assets/img/grocery/slider/slide01.jpg";
+import hit01 from "assets/img/grocery/steps/01.png";
+import hit02 from "assets/img/grocery/steps/02.png";
+import hit03 from "assets/img/grocery/steps/03.png";
+import product07 from "assets/img/grocery/catalog/07.jpg";
 
 export default class HomeScreen extends Component {
   render() {
     return (
       <div>
         <div>
-          <main className="offcanvas-enabled" style={{ paddingTop: "5rem" }}>
+          <main className="" style={{ paddingTop: "5rem" }}>
             <section className="ps-lg-4 pe-lg-3 pt-4">
               <div className="px-3 pt-2">
                 {/* <!-- Page title + breadcrumb--> */}
                 {/* <!-- Content--> */}
                 {/* <!-- Slider--> */}
-                <section className="tns-carousel mb-3 mb-md-5">
+                {/* <section className="tns-carousel mb-3 mb-md-5">
                   <div
                     className="tns-carousel-inner"
                     data-carousel-options='{"items": 1, "mode": "gallery", "nav": false, "responsive": {"0": {"nav": true, "controls": false}, "576": {"nav": false, "controls": true}}}'
                   >
-                    {/* <!-- Slide 1--> */}
+                    <!-- Slide 1-->
                     <div>
                       <div
                         className="rounded-3 px-md-5 text-center text-xl-start"
@@ -75,7 +79,7 @@ export default class HomeScreen extends Component {
                         </div>
                       </div>
                     </div>
-                    {/* <!-- Slide 2--> */}
+                    <!-- Slide 2-->
                     <div>
                       <div
                         className="rounded-3 px-md-5 text-center text-xl-start"
@@ -128,16 +132,13 @@ export default class HomeScreen extends Component {
                             </div>
                           </div>
                           <div>
-                            <img
-                              src="img/grocery/slider/slide02.jpg"
-                              alt="Image"
-                            />
+                            <img src={{ slide01 }} alt="Image" />
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
-                </section>
+                </section> */}
                 {/* <!-- How it works--> */}
                 <section className="pt-4 mb-4 mb-md-5">
                   <h2 className="h3 text-center mb-grid-gutter pt-2">
@@ -156,7 +157,7 @@ export default class HomeScreen extends Component {
                           <div className="ps-2">
                             <img
                               className="d-block my-2"
-                              src="img/grocery/steps/01.png"
+                              src={hit01}
                               width="72"
                               alt="Order online"
                             />
@@ -180,7 +181,7 @@ export default class HomeScreen extends Component {
                           <div className="ps-2">
                             <img
                               className="d-block my-2"
-                              src="img/grocery/steps/02.png"
+                              src={hit02}
                               width="72"
                               alt="Grocery collected"
                             />
@@ -205,7 +206,7 @@ export default class HomeScreen extends Component {
                           <div className="ps-2">
                             <img
                               className="d-block my-2"
-                              src="img/grocery/steps/03.png"
+                              src={hit03}
                               width="72"
                               alt="Delivery"
                             />
@@ -234,6 +235,7 @@ export default class HomeScreen extends Component {
                       </a>
                     </div>
                   </div>
+                  {/* <div className="tns-carousel tns-controls-static tns-controls-outside tns-nav-enabled pt-2"> */}
                   <div className="tns-carousel tns-controls-static tns-controls-outside tns-nav-enabled pt-2">
                     <div
                       className="tns-carousel-inner"
@@ -990,209 +992,6 @@ export default class HomeScreen extends Component {
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                </section>
-                {/* <!-- Reviews--> */}
-                <section className="py-5 bg-light rounded-3 my-4 my-md-5 px-3 px-sm-4">
-                  <h2 className="h3 py-4 text-center">Customer reviews</h2>
-                  <div className="tns-carousel mb-3">
-                    <div
-                      className="tns-carousel-inner"
-                      data-carousel-options='{"items": 2, "gutter": 20, "controls": false, "autoplay": true, "autoplayTimeout": 5000, "responsive": {"0":{"items":1}, "576":{"items":2},"1200":{"items":3},"1560":{"items":4}}}'
-                    >
-                      <blockquote className="mb-2">
-                        <div className="card border-0">
-                          <div className="card-body px-3 fs-md text-muted">
-                            <div className="mb-2">
-                              <div className="star-rating">
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star"></i>
-                              </div>
-                            </div>
-                            Lorem ipsum dolor sit amet, quia non consectetur
-                            adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua porro quisquam est.
-                          </div>
-                        </div>
-                        <footer className="d-flex justify-content-center align-items-center pt-4">
-                          <img
-                            className="rounded-circle"
-                            src="img/testimonials/03.jpg"
-                            width="50"
-                            alt="Richard Davis"
-                          />
-                          <div className="ps-3">
-                            <h6 className="fs-sm mb-n1">Richard Davis</h6>
-                            <span className="fs-ms text-muted opacity-75">
-                              Feb 14, 2020
-                            </span>
-                          </div>
-                        </footer>
-                      </blockquote>
-                      <blockquote className="mb-2">
-                        <div className="card border-0">
-                          <div className="card-body px-3 fs-md text-muted">
-                            <div className="mb-2">
-                              <div className="star-rating">
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                              </div>
-                            </div>
-                            Lorem ipsum dolor sit amet, quia non consectetur
-                            adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua porro quisquam est.
-                          </div>
-                        </div>
-                        <footer className="d-flex justify-content-center align-items-center pt-4">
-                          <img
-                            className="rounded-circle"
-                            src="img/testimonials/04.jpg"
-                            width="50"
-                            alt="Laura Willson"
-                          />
-                          <div className="ps-3">
-                            <h6 className="fs-sm mb-n1">Laura Willson</h6>
-                            <span className="fs-ms text-muted opacity-75">
-                              Feb 05, 2020
-                            </span>
-                          </div>
-                        </footer>
-                      </blockquote>
-                      <blockquote className="mb-2">
-                        <div className="card border-0">
-                          <div className="card-body px-3 fs-md text-muted">
-                            <div className="mb-2">
-                              <div className="star-rating">
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star"></i>
-                                <i className="star-rating-icon ci-star"></i>
-                              </div>
-                            </div>
-                            Lorem ipsum dolor sit amet, quia non consectetur
-                            adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua porro quisquam est.
-                          </div>
-                        </div>
-                        <footer className="d-flex justify-content-center align-items-center pt-4">
-                          <img
-                            className="rounded-circle"
-                            src="img/testimonials/01.jpg"
-                            width="50"
-                            alt="Mary Grant"
-                          />
-                          <div className="ps-3">
-                            <h6 className="fs-sm mb-n1">Mary Alice Grant</h6>
-                            <span className="fs-ms text-muted opacity-75">
-                              Jan 27, 2020
-                            </span>
-                          </div>
-                        </footer>
-                      </blockquote>
-                      <blockquote className="mb-2">
-                        <div className="card border-0">
-                          <div className="card-body px-3 fs-md text-muted">
-                            <div className="mb-2">
-                              <div className="star-rating">
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star"></i>
-                              </div>
-                            </div>
-                            Lorem ipsum dolor sit amet, quia non consectetur
-                            adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua porro quisquam est.
-                          </div>
-                        </div>
-                        <footer className="d-flex justify-content-center align-items-center pt-4">
-                          <img
-                            className="rounded-circle"
-                            src="img/shop/reviews/01.jpg"
-                            width="50"
-                            alt="Rafael Marquez"
-                          />
-                          <div className="ps-3">
-                            <h6 className="fs-sm mb-n1">Rafael Marquez</h6>
-                            <span className="fs-ms text-muted opacity-75">
-                              Dec 19, 2020
-                            </span>
-                          </div>
-                        </footer>
-                      </blockquote>
-                      <blockquote className="mb-2">
-                        <div className="card border-0">
-                          <div className="card-body px-3 fs-md text-muted">
-                            <div className="mb-2">
-                              <div className="star-rating">
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                              </div>
-                            </div>
-                            Lorem ipsum dolor sit amet, quia non consectetur
-                            adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua porro quisquam est.
-                          </div>
-                        </div>
-                        <footer className="d-flex justify-content-center align-items-center pt-4">
-                          <img
-                            className="rounded-circle"
-                            src="img/testimonials/02.jpg"
-                            width="50"
-                            alt="Adrian Lewis"
-                          />
-                          <div className="ps-3">
-                            <h6 className="fs-sm mb-n1">Adrian Lewis</h6>
-                            <span className="fs-ms text-muted opacity-75">
-                              Dec 13, 2020
-                            </span>
-                          </div>
-                        </footer>
-                      </blockquote>
-                      <blockquote className="mb-2">
-                        <div className="card border-0">
-                          <div className="card-body px-3 fs-md text-muted">
-                            <div className="mb-2">
-                              <div className="star-rating">
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star-filled active"></i>
-                                <i className="star-rating-icon ci-star"></i>
-                                <i className="star-rating-icon ci-star"></i>
-                              </div>
-                            </div>
-                            Lorem ipsum dolor sit amet, quia non consectetur
-                            adipiscing elit, sed do eiusmod tempor incididunt ut
-                            labore et dolore magna aliqua porro quisquam est.
-                          </div>
-                        </div>
-                        <footer className="d-flex justify-content-center align-items-center pt-4">
-                          <img
-                            className="rounded-circle"
-                            src="img/shop/reviews/03.jpg"
-                            width="50"
-                            alt="Daniel Adams"
-                          />
-                          <div className="ps-3">
-                            <h6 className="fs-sm mb-n1">Daniel Adams</h6>
-                            <span className="fs-ms text-muted opacity-75">
-                              Dec 04, 2020
-                            </span>
-                          </div>
-                        </footer>
-                      </blockquote>
                     </div>
                   </div>
                 </section>
