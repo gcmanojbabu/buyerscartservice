@@ -4,7 +4,7 @@ import App from "./App";
 import BannerComponent from "./components/BannerComponent/BannerComponent";
 import FooterLayout from "./layouts/FooterLayout/FooterLayout";
 import HeaderLayout from "./layouts/HeaderLayout/HeaderLayout";
-import HomeScreen from "./screens/LoginScreen/HomeScreen/HomeScreen";
+import HomeScreen from "./screens/HomeScreen/HomeScreen";
 import LoginScreen from "./screens/LoginScreen/LoginScreen";
 
 ReactDOM.render(
