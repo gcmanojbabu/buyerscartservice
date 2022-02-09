@@ -1,14 +1,10 @@
 import React, { Component } from "react";
+import slide01 from "assets/img/grocery/slider/slide01.jpg";
 
 export default class HomeScreen extends Component {
   render() {
     return (
       <div>
-        <img
-          // src="img/grocery/slider/slide01.jpg"
-          src="%PUBLIC_URL%/img/grocery/slider/slide01.jpg"
-          alt="Image"
-        />
         <div>
           <main className="offcanvas-enabled" style={{ paddingTop: "5rem" }}>
             <section className="ps-lg-4 pe-lg-3 pt-4">
@@ -74,11 +70,7 @@ export default class HomeScreen extends Component {
                             </div>
                           </div>
                           <div>
-                            <img
-                              // src="img/grocery/slider/slide01.jpg"
-                              src="%PUBLIC_URL%/img/grocery/slider/slide01.jpg"
-                              alt="Image"
-                            />
+                            <img src={slide01} alt="Image" />
                           </div>
                         </div>
                       </div>
