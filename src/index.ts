@@ -7,7 +7,7 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 import cookieParser = require('cookie-parser');
 
-const config: IConfig = require('./config/keys').config;
+const config: IConfig = require('../config/keys').config;
 import indexRouter = require('../routes/index');
 import { Request, Response, NextFunction } from 'express';
 
