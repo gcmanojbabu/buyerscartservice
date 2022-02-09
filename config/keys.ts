@@ -1,4 +1,4 @@
-import { IConfig } from '../models/IConfig.model';
+import { IConfig } from './../src/models/IConfig.model';
 
 export let config: IConfig = null;
 
