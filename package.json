@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.ts",
   "scripts": {
-    "start": "nodemon index.ts",
-    "dev": "nodemon index.ts",
+    "start": "nodemon src/server.ts",
+    "dev": "nodemon src/server.ts",
     "build": "tsc -p ."
   },
   "author": "manojbabugcm@gmail.com",
