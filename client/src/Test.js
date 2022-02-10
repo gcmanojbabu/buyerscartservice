@@ -666,379 +666,344 @@ export default class Test extends Component {
                   </div>
                 </div>
 
-                <div className="tns-carousel tns-controls-static tns-controls-outside tns-nav-enabled pt-2">
-                  <div
-                    className="tns-carousel-inner"
-                    data-carousel-options='{"items": 2, "gutter": 16, "controls": true, "autoHeight": true, "responsive": {"0":{"items":1}, "480":{"items":2}, "720":{"items":3}, "991":{"items":2}, "1140":{"items":3}, "1300":{"items":4}, "1500":{"items":5}}}'
-                  >
-                    {/* <div className="">
-                  <div className="" style={{ width: "100%" }}> */}
-                    {/* <!-- Product--> */}
-                    <div style={{ width: "270px", height: "320px" }}>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
-                        <button
-                          className="btn-wishlist btn-sm"
-                          type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
-                        >
-                          <i className="ci-heart"></i>
-                        </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
+                {/* <div className="tns-carousel "> */}
+                <div
+                  className="tns-carousel-inner"
+                  data-carousel-options='{"items": 2, "gutter": 16, "controls": true, "autoHeight": true, "responsive": {"0":{"items":1}, "480":{"items":2}, "720":{"items":3}, "991":{"items":2}, "1140":{"items":3}, "1300":{"items":4}, "1500":{"items":5}}}'
+                >
+                  {/* <div className="">
+                    <div className="" style={{ width: "100%" }}> */}
+                  {/* <!-- Product--> */}
+                  <div style={{ width: "270px", height: "320px" }}>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Fruits and Vegetables
                         </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Fruits and Vegetables
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Coconut, Indonesia (piece)
                           </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Coconut, Indonesia (piece)
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $1.<small>99</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $2.<small>99</small>
-                            </del>
-                          </div>
-                        </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $1.<small>99</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $2.<small>99</small>
+                          </del>
                         </div>
                       </div>
-                    </div>
-                    {/* <!-- Product--> */}
-                    <div style={{ width: "270px", height: "320px" }}>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
+                      <div className="product-floating-btn">
                         <button
-                          className="btn-wishlist btn-sm"
+                          className="btn btn-primary btn-shadow btn-sm"
                           type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
                         >
-                          <i className="ci-heart"></i>
+                          +<i className="ci-cart fs-base ms-1"></i>
                         </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
-                        </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Dairy and Eggs
-                          </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Soft Creme Cheese (200g)
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $2.<small>99</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $3.<small>99</small>
-                            </del>
-                          </div>
-                        </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
-                        </div>
                       </div>
                     </div>
-                    {/* <!-- Product--> */}
-                    <div>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
-                        <button
-                          className="btn-wishlist btn-sm"
-                          type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
-                        >
-                          <i className="ci-heart"></i>
-                        </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
+                  </div>
+                  {/* <!-- Product--> */}
+                  <div style={{ width: "270px", height: "320px" }}>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Dairy and Eggs
                         </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Soft Drinks and Juice
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Soft Creme Cheese (200g)
                           </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Pepsi Soda Can (.33ml)
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $1.<small>00</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $1.<small>25</small>
-                            </del>
-                          </div>
-                        </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $2.<small>99</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $3.<small>99</small>
+                          </del>
                         </div>
                       </div>
-                    </div>
-                    {/* <!-- Product--> */}
-                    <div>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
+                      <div className="product-floating-btn">
                         <button
-                          className="btn-wishlist btn-sm"
+                          className="btn btn-primary btn-shadow btn-sm"
                           type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
                         >
-                          <i className="ci-heart"></i>
+                          +<i className="ci-cart fs-base ms-1"></i>
                         </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
-                        </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Fruits and Vegetables
-                          </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Fresh Orange, Spain (1kg)
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $1.<small>15</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $1.<small>75</small>
-                            </del>
-                          </div>
-                        </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
-                        </div>
                       </div>
                     </div>
-                    {/* <!-- Product--> */}
-                    <div>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
-                        <button
-                          className="btn-wishlist btn-sm"
-                          type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
-                        >
-                          <i className="ci-heart"></i>
-                        </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
+                  </div>
+                  {/* <!-- Product--> */}
+                  <div>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Soft Drinks and Juice
                         </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Personal hygiene
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Pepsi Soda Can (.33ml)
                           </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Moisture Body Lotion (250ml)
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $4.<small>20</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $5.<small>99</small>
-                            </del>
-                          </div>
-                        </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $1.<small>00</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $1.<small>25</small>
+                          </del>
                         </div>
                       </div>
-                    </div>
-                    {/* <!-- Product--> */}
-                    <div>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
+                      <div className="product-floating-btn">
                         <button
-                          className="btn-wishlist btn-sm"
+                          className="btn btn-primary btn-shadow btn-sm"
                           type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
                         >
-                          <i className="ci-heart"></i>
+                          +<i className="ci-cart fs-base ms-1"></i>
                         </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
-                        </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Snacks, Sweets and Chips
-                          </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Nut Chocolate Paste (750g)
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $6.<small>50</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $7.<small>99</small>
-                            </del>
-                          </div>
-                        </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
-                        </div>
                       </div>
                     </div>
-                    {/* <!-- Product--> */}
-                    <div>
-                      <div className="card product-card card-static pb-3">
-                        <span className="badge bg-danger badge-shadow">
-                          Sale
-                        </span>
-                        <button
-                          className="btn-wishlist btn-sm"
-                          type="button"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="left"
-                          title="Add to wishlist"
-                        >
-                          <i className="ci-heart"></i>
-                        </button>
-                        <a
-                          className="card-img-top d-block overflow-hidden"
-                          href="grocery-single.html"
-                        >
-                          <img src={product01} alt="Product" />
+                  </div>
+                  {/* <!-- Product--> */}
+                  <div>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Fruits and Vegetables
                         </a>
-                        <div className="card-body py-2">
-                          <a
-                            className="product-meta d-block fs-xs pb-1"
-                            href="#"
-                          >
-                            Dairy and Eggs
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Fresh Orange, Spain (1kg)
                           </a>
-                          <h3 className="product-title fs-sm text-truncate">
-                            <a href="grocery-single.html">
-                              Mozzarella Mini Cheese
-                            </a>
-                          </h3>
-                          <div className="product-price">
-                            <span className="text-accent">
-                              $3.<small>50</small>
-                            </span>
-                            <del className="fs-sm text-muted">
-                              $4.<small>99</small>
-                            </del>
-                          </div>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $1.<small>15</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $1.<small>75</small>
+                          </del>
                         </div>
-                        <div className="product-floating-btn">
-                          <button
-                            className="btn btn-primary btn-shadow btn-sm"
-                            type="button"
-                          >
-                            +<i className="ci-cart fs-base ms-1"></i>
-                          </button>
+                      </div>
+                      <div className="product-floating-btn">
+                        <button
+                          className="btn btn-primary btn-shadow btn-sm"
+                          type="button"
+                        >
+                          +<i className="ci-cart fs-base ms-1"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  {/* <!-- Product--> */}
+                  <div>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Personal hygiene
+                        </a>
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Moisture Body Lotion (250ml)
+                          </a>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $4.<small>20</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $5.<small>99</small>
+                          </del>
                         </div>
+                      </div>
+                      <div className="product-floating-btn">
+                        <button
+                          className="btn btn-primary btn-shadow btn-sm"
+                          type="button"
+                        >
+                          +<i className="ci-cart fs-base ms-1"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  {/* <!-- Product--> */}
+                  <div>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Snacks, Sweets and Chips
+                        </a>
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Nut Chocolate Paste (750g)
+                          </a>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $6.<small>50</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $7.<small>99</small>
+                          </del>
+                        </div>
+                      </div>
+                      <div className="product-floating-btn">
+                        <button
+                          className="btn btn-primary btn-shadow btn-sm"
+                          type="button"
+                        >
+                          +<i className="ci-cart fs-base ms-1"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  {/* <!-- Product--> */}
+                  <div>
+                    <div className="card product-card card-static pb-3">
+                      <span className="badge bg-danger badge-shadow">Sale</span>
+                      <button
+                        className="btn-wishlist btn-sm"
+                        type="button"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="left"
+                        title="Add to wishlist"
+                      >
+                        <i className="ci-heart"></i>
+                      </button>
+                      <a
+                        className="card-img-top d-block overflow-hidden"
+                        href="grocery-single.html"
+                      >
+                        <img src={product01} alt="Product" />
+                      </a>
+                      <div className="card-body py-2">
+                        <a className="product-meta d-block fs-xs pb-1" href="#">
+                          Dairy and Eggs
+                        </a>
+                        <h3 className="product-title fs-sm text-truncate">
+                          <a href="grocery-single.html">
+                            Mozzarella Mini Cheese
+                          </a>
+                        </h3>
+                        <div className="product-price">
+                          <span className="text-accent">
+                            $3.<small>50</small>
+                          </span>
+                          <del className="fs-sm text-muted">
+                            $4.<small>99</small>
+                          </del>
+                        </div>
+                      </div>
+                      <div className="product-floating-btn">
+                        <button
+                          className="btn btn-primary btn-shadow btn-sm"
+                          type="button"
+                        >
+                          +<i className="ci-cart fs-base ms-1"></i>
+                        </button>
                       </div>
                     </div>
                   </div>
                 </div>
+                {/* </div> */}
               </section>
               {/* <!-- Bestsellers (Carousel)--> */}
               <section className="pt-5 pb-4">
