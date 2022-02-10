@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.ts",
   "scripts": {
-    "start": "nodemon src/index.ts",
+    "start": "nodemon src/server.ts",
     "dev": "set TZ='IST' && concurrently \"npm start\" \"npm run client\" ",
     "client": "npm start --prefix client",
     "build": "tsc -p ."
@@ -25,6 +25,7 @@
     "mongodb": "^3.6.4",
     "mongoose": "^5.12.4",
     "morgan": "^1.10.0",
+    "react-bootstrap": "^2.1.2",
     "uuid": "^8.3.2"
   },
   "devDependencies": {
