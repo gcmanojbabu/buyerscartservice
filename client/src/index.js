@@ -7,7 +7,7 @@ import FooterLayout from "./layouts/FooterLayout/FooterLayout";
 import HeaderLayout from "./layouts/HeaderLayout/HeaderLayout";
 import HomeScreen from "./screens/HomeScreen/HomeScreen";
 import LoginScreen from "./screens/LoginScreen/LoginScreen";
-
+import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import "assets/vendor/bootstrap/dist/js/bootstrap.bundle.min.js";
 // import "assets/vendor/tiny-slider/dist/min/tiny-slider.js";
 // import "assets/vendor/simplebar/dist/simplebar.min.js";
@@ -20,13 +20,33 @@ import LoginScreen from "./screens/LoginScreen/LoginScreen";
 //   <script src="vendor/smooth-scroll/dist/smooth-scroll.polyfills.min.js"></script>
 
 ReactDOM.render(
-  <React.StrictMode>
-    <Test></Test>
+  <BrowserRouter>
+    {/* <Router>
+      <div>
+        <nav>
+          <ul>
+            <li>
+              <Link to="/home">Home</Link>
+            </li>
+            <li>
+              <Link to="/login">Login</Link>
+            </li>
+          </ul>
+        </nav>
+
+        <Routes>
+          <Route path="/login" element={<LoginScreen />}></Route>
+          <Route path="/home" element={<HomeScreen />}></Route>
+        </Routes>
+      </div>
+    </Router> */}
+
+    {/* <Test></Test> */}
     {/* <HeaderLayout></HeaderLayout> */}
     {/* <BannerComponent></BannerComponent> */}
-    {/* <HomeScreen></HomeScreen> */}
+    <HomeScreen></HomeScreen>
     {/* <LoginScreen></LoginScreen> */}
     {/* <FooterLayout></FooterLayout> */}
-  </React.StrictMode>,
+  </BrowserRouter>,
   document.getElementById("root")
 );
