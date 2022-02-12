@@ -9,5 +9,6 @@ export interface IConfig {
         whitelist: string;
         secretKey: string;
         appPrefixURL: string;
+        // rootDir: string;
     }
 }

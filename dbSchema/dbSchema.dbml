@@ -86,7 +86,6 @@ Enum channelType {
   desktop
 }
 
-
 Enum addressStatus {
   primary
   active

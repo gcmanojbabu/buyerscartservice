@@ -12,20 +12,14 @@
   "author": "manojbabugcm@gmail.com",
   "license": "",
   "dependencies": {
-    "@sendgrid/mail": "^7.4.2",
-    "bcrypt": "^5.0.1",
     "body-parser": "^1.19.0",
     "concurrently": "^7.0.0",
     "config": "^3.3.3",
     "cookie-parser": "^1.4.5",
     "cors": "^2.8.5",
     "express": "^4.17.1",
-    "jsonwebtoken": "^8.5.1",
-    "moment": "^2.29.1",
-    "mongodb": "^3.6.4",
-    "mongoose": "^5.12.4",
+    "mongoose": "^6.2.0",
     "morgan": "^1.10.0",
-    "react-bootstrap": "^2.1.2",
     "uuid": "^8.3.2"
   },
   "devDependencies": {
