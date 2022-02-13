@@ -120,32 +120,89 @@ export const authController = async (req: Request, res: Response, next: NextFunc
 
     const randomId = uuidv4();
     const currentTimestamp = moment().format();
+    const userId = randomId;
 
-    //TODO: to be removed
-    req.body = {
-        phoneNumber: '7856125978',
-        isOtpRequested: true
-    }
-
-    // fromBD
+    // fromDB
     let isUserExist = false
-
     //checking user exist in userdetails collection
-    isUserExist = false;
+    const checkUserExistResponse = await checkUserExist(req.body.phoneNumber, 'phoneNumber');
+    console.log('req.body.phoneNumber', req.body.phoneNumber)
+    console.log('checkUserExistResponse', checkUserExistResponse);
+    isUserExist = checkUserExistResponse;
 
-    // Otp handling
+    // Otp verification
     let isOtpVerified = false
     if (req.body.isOtpRequested) {
         isOtpVerified = true
     }
 
-    if (!isUserExist) {
-        console.log('!isUserExist', !isUserExist);
+    if (req.body.password) {
 
-        const createUserControllerResponse = await createUserController.createUserController(req.body);
+    }
+
+    if (!isUserExist && isOtpVerified) {
+
+        let dataForcreateUserController = {}
+
+        dataForcreateUserController = {
+            ...dataForcreateUserController,
+
+            userId: userId,
+            createdAt: currentTimestamp,
+            createdBy: userId,
+            userType: 'customer',
+            phoneNumber: req.body.phoneNumber,
+            status: 'Created',
+            isPhoneNumberValidated: true,
+            joinedThrough: 'web',
+        }
+
+        if (isOtpVerified) {
+            const createUserControllerResponse = await createUserController.createUserController(dataForcreateUserController);
+            console.log('createUserControllerResponse', createUserControllerResponse);
+        }
+
+    }
+
+    if (isUserExist && (req.body.password || isOtpVerified)) {
+        console.log('create session');
 
     }
 
     res.status(200).send({ status: 'Success' })
 }
 
+
+
+export const checkUserExist = async (data, key: string = 'phoneNumber') => {
+    console.log('inside checkUserExist');
+    const getUserDetailsResponse = await userdetails.findOne({ [key]: data });
+
+    console.log('!getUserDetailsResponse - ', getUserDetailsResponse);
+    return !!getUserDetailsResponse
+}
+
+export const getUserDetails = async () => {
+    console.log('inside getUserDetails');
+    // read all record of all user
+    try {
+        const getUserDetailsResponse = await userdetails.find();
+        return getUserDetailsResponse
+    } catch (err) {
+        console.log('err', err);
+        return []
+    }
+}
+
+export const getUserDetail = async (data) => {
+    try {
+        console.log('inside getUserDetail');
+        // read all record of one user
+        const getUserDetailResponse = await userdetails.findById(data);
+
+        return getUserDetailResponse
+    } catch (err) {
+        console.log('err', err);
+        return []
+    }
+}

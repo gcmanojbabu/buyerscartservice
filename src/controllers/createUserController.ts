@@ -8,24 +8,49 @@ const userdetails = require('../models/IUserDetails.model')
 import { v4 as uuidv4 } from 'uuid';
 const moment = require("moment");
 
-export const createUserController = async (req: Request, res: Response, next: NextFunction) => {
+export const createUserController = async (data: any) => {
 
     console.log('inside createUserController');
+    console.log('data', data)
 
-    console.log('req', req)
-    // const randomId = uuidv4();
-    // const currentTimestamp = moment().format();
+    let dataForcreateUser = {}
 
+    dataForcreateUser = {
+        ...dataForcreateUser,
 
-    // // save
-    // const newPost = new userdetails(req.body);
-    // try {
-    //     const post = await newPost.save();
-    //     if (!post) throw Error('Something went wrong with the post')
-    //     res.status(200).json(post);
-    // } catch (error) {
-    //     res.status(400).json({ msg: error })
-    // }
+        userId: data.userId,
+        createdAt: data.createdAt,
+        createdBy: data.createdBy,
+        updatedAt: '',
+        updatedBy: '',
+        password: '',
+        image: '',
+        name: '',
+        gender: '',
+        userType: data.userType,
+        phoneNumber: data.phoneNumber,
+        emailId: '',
+        status: data.status,
+        isPhoneNumberValidated: data.isPhoneNumberValidated,
+        isEmailIdValidated: false,
+        joinedThrough: data.joinedThrough,
+        referralCode: '',
+        referredBy: '',
+    }
+
+    // create account
+    const newPost = new userdetails(dataForcreateUser);
+    try {
+        // const createUserResponse = await newPost.save();
+        // if (!createUserResponse) throw Error('Something went wrong with create account');
+        // console.log('user created!',);
+        // console.log('createUserResponse', createUserResponse);
+
+        return true
+    } catch (error) {
+        console.log(error);
+        return false
+    }
 
 }
 
