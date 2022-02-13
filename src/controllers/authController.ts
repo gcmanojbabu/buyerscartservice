@@ -120,29 +120,35 @@ export const authController = async (req: Request, res: Response, next: NextFunc
 
     const randomId = uuidv4();
     const currentTimestamp = moment().format();
-    const userId = randomId;
-
+    let userData: any = {}
     // fromDB
     let isUserExist = false
+    let isOtpVerified = false
+    let isPasswordValide = false
+
+
     //checking user exist in userdetails collection
     const checkUserExistResponse = await checkUserExist(req.body.phoneNumber, 'phoneNumber');
     console.log('req.body.phoneNumber', req.body.phoneNumber)
-    console.log('checkUserExistResponse', checkUserExistResponse);
-    isUserExist = checkUserExistResponse;
+    console.log('!!checkUserExistResponse', !!checkUserExistResponse);
+    isUserExist = !!checkUserExistResponse;
+
+    if (isUserExist) {
+        userData = checkUserExistResponse
+        console.log('userData', userData);
+    }
 
     // Otp verification
-    let isOtpVerified = false
     if (req.body.isOtpRequested) {
         isOtpVerified = true
     }
 
-    if (req.body.password) {
-
-    }
+    // res.status(200).send({ status: 'Success' }); return true //TODO: to be removed
 
     if (!isUserExist && isOtpVerified) {
 
         let dataForcreateUserController = {}
+        let userId = randomId
 
         dataForcreateUserController = {
             ...dataForcreateUserController,
@@ -157,14 +163,17 @@ export const authController = async (req: Request, res: Response, next: NextFunc
             joinedThrough: 'web',
         }
 
-        if (isOtpVerified) {
-            const createUserControllerResponse = await createUserController.createUserController(dataForcreateUserController);
-            console.log('createUserControllerResponse', createUserControllerResponse);
-        }
-
+        const createUserControllerResponse = await createUserController.createUserController(dataForcreateUserController);
+        console.log('createUserControllerResponse', createUserControllerResponse);
     }
 
-    if (isUserExist && (req.body.password || isOtpVerified)) {
+    // password verification
+    if (req.body.password) {
+        isPasswordValide = req.body.password === userData.password ? true : false;
+        console.log('isPasswordValide', isPasswordValide);
+    }
+
+    if (isUserExist && (isPasswordValide || isOtpVerified)) {
         console.log('create session');
 
     }
@@ -178,8 +187,9 @@ export const checkUserExist = async (data, key: string = 'phoneNumber') => {
     console.log('inside checkUserExist');
     const getUserDetailsResponse = await userdetails.findOne({ [key]: data });
 
-    console.log('!getUserDetailsResponse - ', getUserDetailsResponse);
-    return !!getUserDetailsResponse
+    console.log('getUserDetailsResponse - ', getUserDetailsResponse);
+    // return !!getUserDetailsResponse // return as boolean
+    return getUserDetailsResponse
 }
 
 export const getUserDetails = async () => {

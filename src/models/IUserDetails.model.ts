@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const Schema = mongoose.Schema;
 
-const userDetailSchema = new Schema({
+const userDetailsSchema = new Schema({
     userId: {
         type: String,
         required: true,
@@ -64,5 +64,5 @@ const userDetailSchema = new Schema({
     },
 
 });
-module.exports = mongoose.model('userdetails', userDetailSchema)
+module.exports = mongoose.model('userdetails', userDetailsSchema)
 

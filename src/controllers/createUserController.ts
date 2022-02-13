@@ -3,7 +3,6 @@ import { IConfig } from '../models/IConfig.model';
 // import statusMessage from '../helpers/statusMessage';
 const configs: IConfig = require('../../config/keys').config;
 const config = configs['APP_LEVEL_CONFIG'];
-// import userDetailSchema from '../models/IUserDetail.model'
 const userdetails = require('../models/IUserDetails.model')
 import { v4 as uuidv4 } from 'uuid';
 const moment = require("moment");
@@ -13,10 +12,10 @@ export const createUserController = async (data: any) => {
     console.log('inside createUserController');
     console.log('data', data)
 
-    let dataForcreateUser = {}
+    let CreateUserData = {}
 
-    dataForcreateUser = {
-        ...dataForcreateUser,
+    CreateUserData = {
+        ...CreateUserData,
 
         userId: data.userId,
         createdAt: data.createdAt,
@@ -39,7 +38,7 @@ export const createUserController = async (data: any) => {
     }
 
     // create account
-    const newPost = new userdetails(dataForcreateUser);
+    const newPost = new userdetails(CreateUserData);
     try {
         // const createUserResponse = await newPost.save();
         // if (!createUserResponse) throw Error('Something went wrong with create account');
