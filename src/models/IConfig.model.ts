@@ -9,7 +9,7 @@ export interface IConfig {
         whitelist: string;
         secretKey: string;
         authAppPrefixURL: string;
-        PrefixURL: string;
+        prefixURL: string;
         rootDir: string;
     }
 }

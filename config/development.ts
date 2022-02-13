@@ -12,8 +12,8 @@ export const config: IConfig = {
     environment: 'development',
     whitelist: 'http://localhost:3015',
     secretKey: 'aisohd*!(*@NASJDSADasodjasdG(*@!&#ashd',
-    authAppPrefixURL: '/api/v1',
-    PrefixURL: '/auth/api/v1',
+    prefixURL: '/api/v1',
+    authAppPrefixURL: '/api/v1/auth',
     rootDir: path.join(__dirname, '../')
   }
 };

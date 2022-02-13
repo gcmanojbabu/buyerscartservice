@@ -4,9 +4,10 @@ import { IConfig } from '../models/IConfig.model';
 const configs: IConfig = require('../../config/keys').config;
 const config = configs['APP_LEVEL_CONFIG'];
 // import userDetailSchema from '../models/IUserDetail.model'
-const userdetails = require('../models/IUserDetail.model')
+const userdetails = require('../models/IUserDetails.model')
 import { v4 as uuidv4 } from 'uuid';
 const moment = require("moment");
+const createUserController = require("../controllers/createUserController");
 
 // export const auth = async (req: Request, res: Response, next: NextFunction) => {
 //     // console.log('config.rootDir', config.rootDir)
@@ -77,39 +78,74 @@ const moment = require("moment");
 
 // }
 
-export const auth = async (req: Request, res: Response, next: NextFunction) => {
+// export const auth = async (req: Request, res: Response, next: NextFunction) => {
+//     const randomId = uuidv4();
+//     const currentTimestamp = moment().format();
+
+//     req.body = {
+//         userId: randomId,
+//         createdAt: currentTimestamp,
+//         createdBy: randomId,
+//         updatedAt: '',
+//         updatedBy: '',
+//         password: 's53e3@de',
+//         image: 'image here',
+//         name: 'Arun',
+//         gender: 'male',
+//         userType: 'customer',
+//         phoneNumber: '8956784523',
+//         emailId: 'ahrsadss@s.ssas',
+//         status: 'active',
+//         isPhoneNumberValidated: true,
+//         isEmailIdValidated: false,
+//         joinedThrough: 'web',
+//         referralCode: 'jjsafd78dsfkljfsd',
+//         referredBy: randomId + 55,
+//     }
+
+//     // // save
+//     // const newPost = new userdetails(req.body);
+//     // try {
+//     //     const post = await newPost.save();
+//     //     if (!post) throw Error('Something went wrong with the post')
+//     //     res.status(200).json(post);
+//     // } catch (error) {
+//     //     res.status(400).json({ msg: error })
+//     // }
+
+// }
+
+export const authController = async (req: Request, res: Response, next: NextFunction) => {
+    console.log('inside authController');
+
     const randomId = uuidv4();
     const currentTimestamp = moment().format();
 
+    //TODO: to be removed
     req.body = {
-        userId: randomId,
-        createdAt: currentTimestamp,
-        createdBy: randomId,
-        updatedAt: '',
-        updatedBy: '',
-        password: 's53e3@de',
-        image: 'image here',
-        name: 'Arun',
-        gender: 'male',
-        userType: 'customer',
-        phoneNumber: '8956784523',
-        emailId: 'ahrsadss@s.ssas',
-        status: 'active',
-        isPhoneNumberValidated: true,
-        isEmailIdValidated: false,
-        joinedThrough: 'web',
-        referralCode: 'jjsafd78dsfkljfsd',
-        referredBy: randomId + 55,
+        phoneNumber: '7856125978',
+        isOtpRequested: true
     }
 
-    // // save
-    // const newPost = new userdetails(req.body);
-    // try {
-    //     const post = await newPost.save();
-    //     if (!post) throw Error('Something went wrong with the post')
-    //     res.status(200).json(post);
-    // } catch (error) {
-    //     res.status(400).json({ msg: error })
-    // }
+    // fromBD
+    let isUserExist = false
 
+    //checking user exist in userdetails collection
+    isUserExist = false;
+
+    // Otp handling
+    let isOtpVerified = false
+    if (req.body.isOtpRequested) {
+        isOtpVerified = true
+    }
+
+    if (!isUserExist) {
+        console.log('!isUserExist', !isUserExist);
+
+        const createUserControllerResponse = await createUserController.createUserController(req.body);
+
+    }
+
+    res.status(200).send({ status: 'Success' })
 }
+

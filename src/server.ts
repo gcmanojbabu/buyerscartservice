@@ -50,8 +50,8 @@ app.use(function (req, res, next) {
   next();
 });
 
-app.use(config.APP_LEVEL_CONFIG.authAppPrefixURL, indexRouter);
-app.use(config.APP_LEVEL_CONFIG.PrefixURL, authRouter);
+app.use(config.APP_LEVEL_CONFIG.prefixURL, indexRouter);
+app.use(config.APP_LEVEL_CONFIG.authAppPrefixURL, authRouter);
 
 const PORT = process.env.PORT || config.APP_LEVEL_CONFIG.port;
 var listener = app.listen(PORT, function () {
