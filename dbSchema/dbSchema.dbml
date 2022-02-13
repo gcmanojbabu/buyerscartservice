@@ -9,7 +9,7 @@ Project dbSchema
 }
 Table loginDetail{
   loginDetailId varchar
-  userAccountId varchar
+  userId varchar
   authToken varchar
   refreshToken varchar
   createdAt timestamp
@@ -22,7 +22,6 @@ Table loginDetail{
 }
 Table userDetail{
   userId varchar
-  userAccountId varchar
   createdAt timestamp
   updatedAt timestamp
   createdBy varchar
@@ -42,7 +41,7 @@ Table userDetail{
 }
 Table userAddress{
  userAddressId varchar
-  userAccountId varchar
+  userId varchar
   name varchar
   phoneNumber varchar
   address varchar
@@ -56,7 +55,7 @@ Table userAddress{
 
 Table generatedOtp{
   generatedOtpId varchar
-  userAccountId varchar
+  userId varchar
   otp int
   type varchar
   expiry timestamp
@@ -86,18 +85,19 @@ Enum channelType {
   desktop
 }
 
+
 Enum addressStatus {
   primary
   active
   deleted
 }
 
-Ref: userDetail.userAccountId > loginDetail.userAccountId  
-Ref: userDetail.userAccountId > userDetail.referredBy  
-Ref: userDetail.userAccountId > userDetail.createdBy  
-Ref: userDetail.userAccountId > userDetail.updatedBy  
-Ref: userDetail.userAccountId > generatedOtp.userAccountId  
-Ref: userDetail.userAccountId > userAddress.userAccountId  
+Ref: userDetail.userId > loginDetail.userId  
+Ref: userDetail.userId > userDetail.referredBy  
+Ref: userDetail.userId > userDetail.createdBy  
+Ref: userDetail.userId > userDetail.updatedBy  
+Ref: userDetail.userId > generatedOtp.userId  
+Ref: userDetail.userId > userAddress.userId  
 
 
 

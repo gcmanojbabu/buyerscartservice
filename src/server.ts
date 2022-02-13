@@ -1,37 +1,32 @@
 import { IConfig } from './models/IConfig.model';
 
 const express = require('express');
-const mongoose = require('mongoose');
 const logger = require('morgan');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 import cookieParser = require('cookie-parser');
+const mongoose = require('mongoose');
 
 const config: IConfig = require('./../config/keys').config;
-import indexRouter = require('./routes/index');
+import indexRouter = require('./routes/indexRouter');
+import authRouter = require('./routes/authRouter');
 import { Request, Response, NextFunction } from 'express';
 
 // Todo should add logger
 const app = express();
 
-// mongo dp connection
-// mongoose.Promise = global.Promise;
-// mongoose.connect(
-//     config.DBSERVICE.mongoConnectionString,
-//     {
-//         useNewUrlParser: true,
-//         useUnifiedTopology: true,
-//         useFindAndModify: false,
-//         useCreateIndex: true,
-//     },
-//     (err: any, db: any) => {
-//         if (!err) {
-//             console.log('Database Connected!');
-//         } else {
-//             console.log('Database Not Connected!');
-//         }
-//     }
-// );
+// mongo db connection
+mongoose.Promise = global.Promise;
+mongoose.connect(
+  config.DBSERVICE.mongoConnectionString,
+  (err: any, db: any) => {
+    if (!err) {
+      console.log('Database Connected!');
+    } else {
+      console.log('Database Not Connected!');
+    }
+  }
+);
 
 const corsOptions = {
   origin: function (origin: any, callback: any) {
@@ -55,7 +50,8 @@ app.use(function (req, res, next) {
   next();
 });
 
-app.use(config.APP_LEVEL_CONFIG.appPrefixURL, indexRouter);
+app.use(config.APP_LEVEL_CONFIG.authAppPrefixURL, indexRouter);
+app.use(config.APP_LEVEL_CONFIG.PrefixURL, authRouter);
 
 const PORT = process.env.PORT || config.APP_LEVEL_CONFIG.port;
 var listener = app.listen(PORT, function () {

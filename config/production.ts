@@ -11,6 +11,7 @@ export const config: IConfig = {
     environment: 'production',
     whitelist: 'https://billing-indentity-service.herokuapp.com',
     secretKey: 'aisasdjsadjoi765&^*&^asd*@!&#ashd',
-    appPrefixURL: '/code-shades/billing-app/identity-services/api/v1'
+    authAppPrefixURL: '/code-shades/billing-app/identity-services/api/v1',
+    PrefixURL: '/api/v1'
   }
 };

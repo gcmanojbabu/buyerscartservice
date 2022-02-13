@@ -1,9 +1,10 @@
 import { IConfig } from './../src/models/IConfig.model';
+const path = require('path');
 
 export const config: IConfig = {
   DBSERVICE: {
     mongoConnectionString:
-      'mongodb+srv://billingAppDev:y9MQiqzAA4YxUOjh@billingcluster.55rmy.mongodb.net/billingWebApp?retryWrites=true&w=majority'
+      'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDB?retryWrites=true&w=majority'
   },
   APP_LEVEL_CONFIG: {
     port: 8200,
@@ -11,6 +12,8 @@ export const config: IConfig = {
     environment: 'development',
     whitelist: 'http://localhost:3015',
     secretKey: 'aisohd*!(*@NASJDSADasodjasdG(*@!&#ashd',
-    appPrefixURL: '/code-shades/billing-app/identity-services/api/v1'
+    authAppPrefixURL: '/api/v1',
+    PrefixURL: '/auth/api/v1',
+    rootDir: path.join(__dirname, '../')
   }
 };

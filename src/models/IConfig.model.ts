@@ -8,7 +8,8 @@ export interface IConfig {
         enableUIStaticFolder: boolean;
         whitelist: string;
         secretKey: string;
-        appPrefixURL: string;
-        // rootDir: string;
+        authAppPrefixURL: string;
+        PrefixURL: string;
+        rootDir: string;
     }
 }

@@ -11,6 +11,6 @@ export const config: IConfig = {
     enableUIStaticFolder: true,
     whitelist: 'http://localhost:3015',
     secretKey: 'aisohd*!(*@NASJDSADasodjasdG(*@!&#ashd',
-    appPrefixURL: '/code-shades/billing-app/identity-services/api/v1'
+    authAppPrefixURL: '/code-shades/billing-app/identity-services/api/v1'
   }
 };
