@@ -44,6 +44,7 @@ const userDetailsSchema = new Schema({
     },
     status: {
         type: String,
+        enum: ['CREATED', 'ACTIVE', 'DEACTIVATED', 'DELETED'],
         required: true,
     },
     isPhoneNumberValidated: {

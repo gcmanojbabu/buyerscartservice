@@ -10,6 +10,20 @@ const otpDetailsSchema = new Schema2({
         type: String,
         required: true,
     },
+    createdAt: {
+        type: Date,
+        required: true,
+    },
+    createdBy: {
+        type: String,
+        required: true,
+    },
+    updatedAt: {
+        type: Date,
+    },
+    updatedBy: {
+        type: String,
+    },
     otp: {
         type: String,
         required: true,
@@ -29,10 +43,3 @@ const otpDetailsSchema = new Schema2({
 });
 
 module.exports = mongoose2.model('otpDetails', otpDetailsSchema)
-
-// otpDetailsId:
-// userId:
-// otp:
-// type:
-// expiry:
-// isConsumed:

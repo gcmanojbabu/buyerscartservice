@@ -35,10 +35,10 @@ export const createSession = async (data: any) => {
 
     // create session
     const newPost = new sessionDetails(createUserData);
-    try {
+    try {  // TODO: const createSessionResponse = await newPost.save(); needs to be uncommented
         const createSessionResponse = await newPost.save();
-        console.log('user created!',);
         console.log('createSessionResponse', createSessionResponse);
+        console.log('user created!',);
 
         return true
     } catch (error) {

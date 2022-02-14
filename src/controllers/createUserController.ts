@@ -40,12 +40,12 @@ export const createUserController = async (data: any) => {
 
     // create account
     const newPost = new userdetails(CreateUserData);
-    try {
-        // const createUserResponse = await newPost.save();
-        // console.log('user created!',);
-        // console.log('createUserResponse', createUserResponse);
+    try { // TODO: const createUserResponse = await newPost.save(); needs to be uncommented
+        const createUserResponse = await newPost.save();
+        console.log('createUserResponse', createUserResponse);
+        console.log('user created!',);
 
-        return true
+        return createUserResponse
     } catch (error) {
         console.log(error);
         return false

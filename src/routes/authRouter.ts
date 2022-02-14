@@ -1,9 +1,10 @@
 const router = require('express').Router();
 
-// import { healthStatus } from '../controllers/healthController';
 import { authController } from '../controllers/authController';
+import { otpController } from '../controllers/otpController';
 
 router.post('/login', authController);
+router.post('/otp', otpController);
 
 router.post('/login/google', authController);
 
