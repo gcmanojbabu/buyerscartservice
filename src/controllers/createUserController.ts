@@ -11,6 +11,7 @@ export const createUserController = async (data: any) => {
 
     console.log('inside createUserController');
     console.log('data', data)
+    const currentTimestamp = moment().format();
 
     let CreateUserData = {}
 
@@ -18,30 +19,29 @@ export const createUserController = async (data: any) => {
         ...CreateUserData,
 
         userId: data.userId,
-        createdAt: data.createdAt,
+        createdAt: currentTimestamp,
         createdBy: data.createdBy,
-        updatedAt: '',
-        updatedBy: '',
-        password: '',
-        image: '',
-        name: '',
-        gender: '',
+        updatedAt: data.updatedAt,
+        updatedBy: data.updatedBy,
+        password: data.password,
+        image: data.image,
+        name: data.name,
+        gender: data.gender,
         userType: data.userType,
         phoneNumber: data.phoneNumber,
-        emailId: '',
+        emailId: data.emailId,
         status: data.status,
         isPhoneNumberValidated: data.isPhoneNumberValidated,
-        isEmailIdValidated: false,
+        isEmailIdValidated: data.isEmailIdValidated,
         joinedThrough: data.joinedThrough,
-        referralCode: '',
-        referredBy: '',
+        referralCode: data.referralCode,
+        referredBy: data.referredBy,
     }
 
     // create account
     const newPost = new userdetails(CreateUserData);
     try {
         // const createUserResponse = await newPost.save();
-        // if (!createUserResponse) throw Error('Something went wrong with create account');
         // console.log('user created!',);
         // console.log('createUserResponse', createUserResponse);
 

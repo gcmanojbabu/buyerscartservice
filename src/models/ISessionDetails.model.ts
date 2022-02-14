@@ -1,7 +1,7 @@
-// const mongoose = require('mongoose');
-// const Schema = mongoose.Schema;
+const mongoose1 = require('mongoose');
+const Schema1 = mongoose1.Schema;
 
-const sessionDetailsSchema = new Schema({
+const sessionDetailsSchema = new Schema1({
     sessionDetailsId: {
         type: String,
         required: true,
@@ -42,5 +42,5 @@ const sessionDetailsSchema = new Schema({
     }
 });
 
-module.exports = mongoose.model('sessionDetails', sessionDetailsSchema)
+module.exports = mongoose1.model('sessionDetails', sessionDetailsSchema)
 

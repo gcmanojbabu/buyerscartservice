@@ -8,6 +8,7 @@ const userdetails = require('../models/IUserDetails.model')
 import { v4 as uuidv4 } from 'uuid';
 const moment = require("moment");
 const createUserController = require("../controllers/createUserController");
+const SessionController = require('./SessionController');
 
 // export const auth = async (req: Request, res: Response, next: NextFunction) => {
 //     // console.log('config.rootDir', config.rootDir)
@@ -118,7 +119,6 @@ const createUserController = require("../controllers/createUserController");
 export const authController = async (req: Request, res: Response, next: NextFunction) => {
     console.log('inside authController');
 
-    const randomId = uuidv4();
     const currentTimestamp = moment().format();
     let userData: any = {}
     // fromDB
@@ -147,23 +147,32 @@ export const authController = async (req: Request, res: Response, next: NextFunc
 
     if (!isUserExist && isOtpVerified) {
 
-        let dataForcreateUserController = {}
-        let userId = randomId
+        let createUserControllerData = {}
+        let userId = uuidv4();
 
-        dataForcreateUserController = {
-            ...dataForcreateUserController,
-
+        createUserControllerData = {
+            ...createUserControllerData,
             userId: userId,
-            createdAt: currentTimestamp,
+            createdAt: '',
             createdBy: userId,
-            userType: 'customer',
+            updatedAt: '',
+            updatedBy: '',
+            password: '',
+            image: '',
+            name: '',
+            gender: '',
+            userType: req.body.customer,
             phoneNumber: req.body.phoneNumber,
-            status: 'Created',
-            isPhoneNumberValidated: true,
-            joinedThrough: 'web',
+            emailId: '',
+            status: 'created',
+            isPhoneNumberValidated: isOtpVerified,
+            isEmailIdValidated: false,
+            joinedThrough: req.body.channel,
+            referralCode: '',
+            referredBy: '',
         }
 
-        const createUserControllerResponse = await createUserController.createUserController(dataForcreateUserController);
+        const createUserControllerResponse = await createUserController.createUserController(createUserControllerData);
         console.log('createUserControllerResponse', createUserControllerResponse);
     }
 
@@ -174,8 +183,24 @@ export const authController = async (req: Request, res: Response, next: NextFunc
     }
 
     if (isUserExist && (isPasswordValide || isOtpVerified)) {
-        console.log('create session');
+        let createSessionData = {}
 
+        createSessionData = {
+            ...createSessionData,
+            userId: userData.userId,
+            authToken: '',
+            refreshToken: '',
+            createdAt: '',
+            createdBy: userData.userId,
+            updatedAt: '',
+            updatedBy: '',
+            expiry: 1,
+            loginThrough: req.body.channel,
+            isLoggedOut: false,
+        }
+
+        const createSessionResponse = await SessionController.createSession(createSessionData)
+        console.log('createSessionResponse', createSessionResponse);
     }
 
     res.status(200).send({ status: 'Success' })

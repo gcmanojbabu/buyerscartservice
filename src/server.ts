@@ -4,12 +4,11 @@ const express = require('express');
 const logger = require('morgan');
 const bodyParser = require('body-parser');
 const cors = require('cors');
-import cookieParser = require('cookie-parser');
+const cookieParser = require('cookie-parser');
 const mongoose = require('mongoose');
-
 const config: IConfig = require('./../config/keys').config;
-import indexRouter = require('./routes/indexRouter');
-import authRouter = require('./routes/authRouter');
+const indexRouter = require('./routes/indexRouter');
+const authRouter = require('./routes/authRouter');
 import { Request, Response, NextFunction } from 'express';
 
 // Todo should add logger
