@@ -15,10 +15,10 @@ export const createSession = async (data: any) => {
     const authToken = uuidv4();
     const currentTimestamp = moment().format();
 
-    let CreateUserData = {}
+    let createUserData = {}
 
-    CreateUserData = {
-        ...CreateUserData,
+    createUserData = {
+        ...createUserData,
 
         sessionDetailsId: sessionDetailsId,
         userId: data.userId,
@@ -34,7 +34,7 @@ export const createSession = async (data: any) => {
     }
 
     // create session
-    const newPost = new sessionDetails(CreateUserData);
+    const newPost = new sessionDetails(createUserData);
     try {
         const createSessionResponse = await newPost.save();
         console.log('user created!',);
@@ -42,6 +42,7 @@ export const createSession = async (data: any) => {
 
         return true
     } catch (error) {
+        console.log('user not created!',);
         console.log(error);
         return false
     }

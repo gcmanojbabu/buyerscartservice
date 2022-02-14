@@ -9,6 +9,7 @@ import { v4 as uuidv4 } from 'uuid';
 const moment = require("moment");
 const createUserController = require("../controllers/createUserController");
 const SessionController = require('./SessionController');
+const otpController = require('./otpController');
 
 // export const auth = async (req: Request, res: Response, next: NextFunction) => {
 //     // console.log('config.rootDir', config.rootDir)
@@ -117,93 +118,130 @@ const SessionController = require('./SessionController');
 // }
 
 export const authController = async (req: Request, res: Response, next: NextFunction) => {
-    console.log('inside authController');
+    try {
+        console.log('inside authController');
 
-    const currentTimestamp = moment().format();
-    let userData: any = {}
-    // fromDB
-    let isUserExist = false
-    let isOtpVerified = false
-    let isPasswordValide = false
+        const currentTimestamp = moment().format();
+        let userData: any = {}
+        // fromDB
+        let isUserExist = false
+        let isOtpVerified = false
+        let isPasswordValide = false
+        let newUserId = uuidv4();
 
+        //checking user exist in userdetails collection
+        const checkUserExistResponse = await checkUserExist(req.body.phoneNumber, 'phoneNumber');
+        console.log('req.body.phoneNumber', req.body.phoneNumber)
+        console.log('!!checkUserExistResponse', !!checkUserExistResponse);
+        isUserExist = !!checkUserExistResponse;
 
-    //checking user exist in userdetails collection
-    const checkUserExistResponse = await checkUserExist(req.body.phoneNumber, 'phoneNumber');
-    console.log('req.body.phoneNumber', req.body.phoneNumber)
-    console.log('!!checkUserExistResponse', !!checkUserExistResponse);
-    isUserExist = !!checkUserExistResponse;
-
-    if (isUserExist) {
-        userData = checkUserExistResponse
-        console.log('userData', userData);
-    }
-
-    // Otp verification
-    if (req.body.isOtpRequested) {
-        isOtpVerified = true
-    }
-
-    // res.status(200).send({ status: 'Success' }); return true //TODO: to be removed
-
-    if (!isUserExist && isOtpVerified) {
-
-        let createUserControllerData = {}
-        let userId = uuidv4();
-
-        createUserControllerData = {
-            ...createUserControllerData,
-            userId: userId,
-            createdAt: '',
-            createdBy: userId,
-            updatedAt: '',
-            updatedBy: '',
-            password: '',
-            image: '',
-            name: '',
-            gender: '',
-            userType: req.body.customer,
-            phoneNumber: req.body.phoneNumber,
-            emailId: '',
-            status: 'created',
-            isPhoneNumberValidated: isOtpVerified,
-            isEmailIdValidated: false,
-            joinedThrough: req.body.channel,
-            referralCode: '',
-            referredBy: '',
+        if (isUserExist) {
+            userData = checkUserExistResponse
+            console.log('userData', userData);
         }
 
-        const createUserControllerResponse = await createUserController.createUserController(createUserControllerData);
-        console.log('createUserControllerResponse', createUserControllerResponse);
-    }
+        // Otp verification
+        if (req.body.isOtpRequested) {
+            let generateOtpData = {}
 
-    // password verification
-    if (req.body.password) {
-        isPasswordValide = req.body.password === userData.password ? true : false;
-        console.log('isPasswordValide', isPasswordValide);
-    }
+            generateOtpData = {
+                ...generateOtpData,
+                otpDetailsId: '',
+                userId: isUserExist ? userData.userId : newUserId,
+                createdAt: '',
+                createdBy: isUserExist ? userData.userId : newUserId,
+                updatedAt: '',
+                updatedBy: '',
+                otp: '',
+                type: 'login',
+                expiry: '5',
+                isConsumed: false,
+            }
 
-    if (isUserExist && (isPasswordValide || isOtpVerified)) {
-        let createSessionData = {}
+            const otpControllerResponse = await otpController.generateOtp(generateOtpData)
+            console.log('otpControllerResponse', otpControllerResponse);
+            if (!otpControllerResponse) {
+                console.log('Something went wrong in otpControllerResponse');
+                return false;
+            }
 
-        createSessionData = {
-            ...createSessionData,
-            userId: userData.userId,
-            authToken: '',
-            refreshToken: '',
-            createdAt: '',
-            createdBy: userData.userId,
-            updatedAt: '',
-            updatedBy: '',
-            expiry: 1,
-            loginThrough: req.body.channel,
-            isLoggedOut: false,
+
+            isOtpVerified = true // verify otp
         }
 
-        const createSessionResponse = await SessionController.createSession(createSessionData)
-        console.log('createSessionResponse', createSessionResponse);
+        // res.status(200).send({ status: 'Success' }); return true //TODO: to be removed
+
+        // create user
+        if (!isUserExist && isOtpVerified) {
+            let createUserControllerData = {}
+
+            createUserControllerData = {
+                ...createUserControllerData,
+                userId: newUserId,
+                createdAt: '',
+                createdBy: newUserId,
+                updatedAt: '',
+                updatedBy: '',
+                password: '',
+                image: '',
+                name: '',
+                gender: '',
+                userType: req.body.customer,
+                phoneNumber: req.body.phoneNumber,
+                emailId: '',
+                status: 'created',
+                isPhoneNumberValidated: isOtpVerified,
+                isEmailIdValidated: false,
+                joinedThrough: req.body.channel,
+                referralCode: '',
+                referredBy: '',
+            }
+
+            const createUserControllerResponse = await createUserController.createUserController(createUserControllerData);
+            console.log('createUserControllerResponse', createUserControllerResponse);
+            if (!createUserControllerResponse) {
+                console.log('Something went wrong in createUserControllerResponse');
+                return false;
+            }
+        }
+
+        // password verification
+        if (req.body.password) {
+            isPasswordValide = req.body.password === userData.password ? true : false;
+            console.log('isPasswordValide', isPasswordValide);
+        }
+
+        if (isUserExist && (isPasswordValide || isOtpVerified)) {
+            let createSessionData = {}
+
+            createSessionData = {
+                ...createSessionData,
+                userId: userData.userId,
+                authToken: '',
+                refreshToken: '',
+                createdAt: '',
+                createdBy: userData.userId,
+                updatedAt: '',
+                updatedBy: '',
+                expiry: 1,
+                loginThrough: req.body.channel,
+                isLoggedOut: false,
+            }
+
+            const createSessionResponse = await SessionController.createSession(createSessionData)
+            console.log('createSessionResponse', createSessionResponse);
+            if (!createSessionResponse) {
+                console.log('Something went wrong in createSessionResponse');
+                return false;
+            }
+        }
+
+        res.status(200).send({ status: 'Success' })
+    } catch (error) {
+        console.log(error);
+        res.status(400).send({ status: 'Error' })
     }
 
-    res.status(200).send({ status: 'Success' })
 }
 
 
