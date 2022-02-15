@@ -37,7 +37,7 @@ const otpDetailsSchema = new Schema2({
         required: true,
     },
     isConsumed: {
-        type: String,
+        type: Boolean,
         required: true,
     }
 });

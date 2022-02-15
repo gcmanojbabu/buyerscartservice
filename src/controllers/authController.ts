@@ -233,7 +233,6 @@ export const authController = async (req: Request, res: Response, next: NextFunc
                 console.log('Something went wrong in createUserControllerResponse');
                 return false;
             }
-
         }
 
         // Otp verification
@@ -307,10 +306,11 @@ export const checkUserExist = async (data, key: string = 'phoneNumber') => {
     console.log('inside checkUserExist');
     const getUserDetailsResponse = await userdetails.findOne({ [key]: data });
 
-    console.log('getUserDetailsResponse - ', getUserDetailsResponse);
+    console.log('getUserDetailsResponse', getUserDetailsResponse);
     // return !!getUserDetailsResponse // return as boolean
     return getUserDetailsResponse
 }
+
 
 export const getUserDetails = async () => {  // not used
     console.log('inside getUserDetails');
