@@ -14,6 +14,11 @@ const createUserController = require("../controllers/createUserController");
 const SessionController = require("./SessionController");
 const otpController = require("./otpController");
 
+// var jwt = require("jsonwebtoken");
+// var fs = require("fs");
+// var privateKey = fs.readFileSync();
+
+
 export const authController = async (
   req: Request,
   res: Response,
@@ -21,7 +26,8 @@ export const authController = async (
 ) => {
   try {
     console.log("inside authController");
-
+    let message = [];
+    let responseMessage = {};
     const currentTimestamp = moment().format();
     let userData: any = {};
     // fromDB
@@ -42,6 +48,10 @@ export const authController = async (
     if (isUserExist) {
       userData = checkUserExistResponse;
       console.log("userData", userData);
+      responseMessage = {
+        ...responseMessage,
+        checkUserExistResponse,
+      };
     }
 
     // create user
@@ -70,18 +80,19 @@ export const authController = async (
         referredBy: "",
       };
 
-      const createUserControllerResponse =
-        await createUserController.createUserController(
-          createUserControllerData
-        );
+      const createUserControllerResponse = await createUserController.createUserController(createUserControllerData);
+      if (!createUserControllerResponse) {
+        console.log("Something went wrong in createUserControllerResponse");
+        return false;
+      }
       console.log("createUserControllerResponse", createUserControllerResponse);
       if (createUserControllerResponse) {
         userData = createUserControllerResponse;
         console.log("userData", userData);
-      }
-      if (!createUserControllerResponse) {
-        console.log("Something went wrong in createUserControllerResponse");
-        return false;
+        responseMessage = {
+          ...responseMessage,
+          createUserControllerResponse,
+        };
       }
     }
 
@@ -105,20 +116,22 @@ export const authController = async (
       console.log("payload for otpResponse", payload);
       // const otpResponse = await axios.post('http://localhost:8200/api/v1/auth/otp', payload);
       const otpRequest = payload;
-      const otpResponse = new OtpGenerator().generateOtp(otpRequest);
+      const otpResponse = await new OtpGenerator().generateOtp(otpRequest);
+      console.log("otpResponse", otpResponse);
       if (!otpResponse) {
         console.log("Something went wrong in otpResponse");
         return false;
       }
+      responseMessage = {
+        ...responseMessage,
+        otpResponse,
+      };
     }
 
     if (req.body.otpDetailsId) {
       console.log("inside check otp verified");
 
-      const getOtpDetailsResponse = await getOtpDetails(
-        req.body.otpDetailsId,
-        "otpDetailsId"
-      );
+      const getOtpDetailsResponse = await getOtpDetails(req.body.otpDetailsId, "otpDetailsId");
       if (!getOtpDetailsResponse) {
         console.log("Something went wrong in getOtpDetailsResponse");
         return false;
@@ -127,12 +140,20 @@ export const authController = async (
       if (getOtpDetailsResponse.isConsumed) {
         isOtpVerified = true;
       }
+      responseMessage = {
+        ...responseMessage,
+        getOtpDetailsResponse,
+      };
     }
 
     // password verification
     if (req.body.password) {
       isPasswordValide = req.body.password === userData.password ? true : false;
       console.log("isPasswordValide", isPasswordValide);
+      responseMessage = {
+        ...responseMessage,
+        isPasswordValide,
+      };
     }
 
     // create session
@@ -153,17 +174,25 @@ export const authController = async (
         isLoggedOut: false,
       };
 
-      const createSessionResponse = await SessionController.createSession(
-        createSessionData
-      );
+      const createSessionResponse = await SessionController.createSession(createSessionData);
       console.log("createSessionResponse", createSessionResponse);
       if (!createSessionResponse) {
         console.log("Something went wrong in createSessionResponse");
         return false;
       }
+      responseMessage = {
+        ...responseMessage,
+        createSessionResponse,
+      };
     }
 
-    res.status(200).send({ status: "Success" });
+    message.push(responseMessage);
+
+    //jwt
+    // var token = jwt.sign(responseMessage, privateKey, { algorithm: "RS256" });
+    // console.log("Generated token", token);
+
+    res.status(200).send({ status: "Success", message });
   } catch (error) {
     console.log(error);
     res.status(400).send({ status: "Error" });

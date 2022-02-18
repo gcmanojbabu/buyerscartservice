@@ -7,8 +7,8 @@ import { v4 as uuidv4 } from "uuid";
 import { checkUserExist } from "./authController";
 import { OtpGenerator } from "../service/OtpGenerator";
 
-export function otpController(req: Request, res: Response, next: NextFunction) {
+export async function otpController(req: Request, res: Response, next: NextFunction) {
   const otpRequest = req.body;
-  const res1 = new OtpGenerator().generateOtp(otpRequest);
-  res.status(200).send({ status: "Success" });
+  const OtpResponse = await new OtpGenerator().generateOtp(otpRequest);
+  res.status(200).send({ status: "Success", OtpResponse });
 }

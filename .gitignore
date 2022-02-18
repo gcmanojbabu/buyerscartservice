@@ -5,3 +5,7 @@ dist
 
 client
 note
+certificates/jwt/private.key
+certificates/jwt/public.key
+README.md
+

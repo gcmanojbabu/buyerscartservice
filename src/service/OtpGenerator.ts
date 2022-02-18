@@ -10,6 +10,8 @@ export class OtpGenerator {
     try {
       console.log("inside otpController");
       console.log("req", req);
+      let message = [];
+      let responseMessage = {};
       const currentTimestamp = moment().format();
       let otpDetailsId = uuidv4();
       let isOtpVerified = false;
@@ -38,6 +40,10 @@ export class OtpGenerator {
           console.log("Something went wrong in generateOtpResponse");
           return false;
         }
+        responseMessage = {
+          ...responseMessage,
+          generateOtpResponse,
+        };
       }
 
       // verify Otp
@@ -48,7 +54,7 @@ export class OtpGenerator {
           ...verifyOtpData,
           phoneNumber: req.phoneNumber,
           otp: req.otp,
-          // otpDetailsId: otpDetailsId,
+          otpDetailsId: req.otpDetailsId,
           // userId: req.userId,
           // createdAt: '',
           // createdBy: req.userId,
@@ -59,47 +65,52 @@ export class OtpGenerator {
           // expiry: '5',
           // isConsumed: false,
         };
-        const verifyOtpResponse = await this.verifyOtp(verifyOtpData, "userId");
+        const verifyOtpResponse = await this.verifyOtp(verifyOtpData, "otpDetailsId");
         console.log("verifyOtpResponse", verifyOtpResponse);
         if (!verifyOtpResponse) {
           console.log("Something went wrong in verifyOtpResponse");
           return false;
         }
 
-        if (
-          req.otp === verifyOtpResponse.otp &&
-          !verifyOtpResponse.isConsumed
-        ) {
+        if (req.otp === verifyOtpResponse.otp && !verifyOtpResponse.isConsumed) {
           isOtpVerified = true;
           console.log("isOtpVerified", isOtpVerified);
-          let isConsumed = true; // needs to update in table
+          let isConsumed = true;
 
           console.log("verifyOtpResponse._id", verifyOtpResponse._id);
 
-          const updateOtpDetailsResponse = await this.updateOtpDetails(
-            verifyOtpResponse._id,
-            isConsumed
-          );
+          const updateOtpDetailsResponse = await this.updateOtpDetails(verifyOtpResponse._id, isConsumed);
           console.log("updateOtpDetailsResponse", updateOtpDetailsResponse);
           if (!updateOtpDetailsResponse) {
             console.log("Something went wrong in updateOtpDetailsResponse");
             return false;
           }
+          responseMessage = {
+            ...responseMessage,
+            updateOtpDetailsResponse,
+          };
         }
+        responseMessage = {
+          ...responseMessage,
+          isOtpVerified,
+        };
       }
+
+      message.push(responseMessage);
+
       return {
         date: null,
         statusCode: 200,
-        message: "Helo wolrd",
+        message
       };
       // res.status(200).send({ status: 'Success' })
-      return true;
+      // return true;
     } catch (error) {
       console.log(error);
       return {
         date: null,
         statusCode: 500,
-        message: "Helo wolrd",
+        message: "Error",
       };
       // res.status(400).send({ status: 'Error' })
       // return false
@@ -134,7 +145,7 @@ export class OtpGenerator {
       console.log("generateOtpResponse", generateOtpResponse);
       console.log("otp generated!");
 
-      return true;
+      return generateOtpResponse;
     } catch (error) {
       console.log("otp not generated!");
       console.log(error);
@@ -142,22 +153,17 @@ export class OtpGenerator {
     }
   }
 
-  verifyOtp = async (data, key: string = "userId") => {
+  verifyOtp = async (data, key: string = "otpDetailsId") => {
     console.log("inside verifyOtp");
 
-    const checkUserExistResponse = await checkUserExist(
-      data.phoneNumber,
-      "phoneNumber"
-    );
-    console.log("checkUserExistResponse.userId", checkUserExistResponse.userId);
-    if (!checkUserExistResponse.userId) {
-      console.log("Something went wrong in checkUserExistResponse.userId");
-      return false;
-    }
+    // const checkUserExistResponse = await checkUserExist(data.phoneNumber, "phoneNumber");
+    // console.log("checkUserExistResponse.userId", checkUserExistResponse.userId);
+    // if (!checkUserExistResponse.userId) {
+    //   console.log("Something went wrong in checkUserExistResponse.userId");
+    //   return false;
+    // }
 
-    const verifyOtpResponse = await otpDetails.findOne({
-      [key]: checkUserExistResponse.userId,
-    });
+    const verifyOtpResponse = await otpDetails.findOne({ [key]: data.otpDetailsId, });
 
     console.log("verifyOtpResponse", verifyOtpResponse);
     return verifyOtpResponse;
