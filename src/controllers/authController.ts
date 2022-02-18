@@ -9,14 +9,15 @@ const otpDetails = require("../models/IOtpDetails.model");
 import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
 import { OtpGenerator } from "../service/OtpGenerator";
+import { JwtToken } from "../service/jwt";
 const moment = require("moment");
 const createUserController = require("../controllers/createUserController");
 const SessionController = require("./SessionController");
 const otpController = require("./otpController");
 
-// var jwt = require("jsonwebtoken");
-// var fs = require("fs");
-// var privateKey = fs.readFileSync();
+var jwt = require("jsonwebtoken");
+var fs = require("fs");
+var privateKey = fs.readFileSync("certificates/jwt/private.key");
 
 
 export const authController = async (
@@ -188,11 +189,16 @@ export const authController = async (
 
     message.push(responseMessage);
 
-    //jwt
-    // var token = jwt.sign(responseMessage, privateKey, { algorithm: "RS256" });
-    // console.log("Generated token", token);
+    // var token = message;
+    // console.log('token', token);
+    // console.log('token[0].checkUserExistResponse', token[0].checkUserExistResponse);
+    var token = { data: "test token string" };
 
-    res.status(200).send({ status: "Success", message });
+    //jwt
+    var jwtToken = await new JwtToken().generateToken(token);
+    console.log("Generated token", jwtToken);
+
+    res.status(200).send({ status: "Success", data: { jwtToken }, message: 'authenticated successfully' });
   } catch (error) {
     console.log(error);
     res.status(400).send({ status: "Error" });
