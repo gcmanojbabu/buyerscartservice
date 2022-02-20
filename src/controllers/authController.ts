@@ -19,7 +19,6 @@ var jwt = require("jsonwebtoken");
 var fs = require("fs");
 var privateKey = fs.readFileSync("certificates/jwt/private.key");
 
-
 export const authController = async (
   req: Request,
   res: Response,
@@ -189,13 +188,38 @@ export const authController = async (
 
     message.push(responseMessage);
 
-    // var token = message;
-    // console.log('token', token);
-    // console.log('token[0].checkUserExistResponse', token[0].checkUserExistResponse);
-    var token = { data: "test token string" };
+    var token: any = message;
+    if (isUserExist) {
+      console.log('token[0].checkUserExistResponse', token[0].checkUserExistResponse.userId);
+      token = token[0].checkUserExistResponse;
+    }
+    else {
+      console.log('token[0].createUserControllerResponse', token[0].createUserControllerResponse);
+      token = token[0].createUserControllerResponse;
+    }
+    if (message[0].otpResponse.message[0].generateOtpResponse) {
+      token.otp = message[0].otpResponse.message[0].generateOtpResponse.otp
+    }
 
     //jwt
-    var jwtToken = await new JwtToken().generateToken(token);
+    var jwtToken = await new JwtToken().generateToken({
+      userData: {
+        userId: token.userId,
+        image: token.image,
+        name: token.name,
+        gender: token.gender,
+        userType: token.userType,
+        phoneNumber: token.phoneNumber,
+        emailId: token.emailId,
+        status: token.status,
+        joinedThrough: token.joinedThrough,
+        referralCode: token.referralCode,
+        iss: "http://buyerscart.in",
+      },
+      otpData: {
+        otp: message[0].otpResponse.message[0].generateOtpResponse.otp,
+      }
+    });
     console.log("Generated token", jwtToken);
 
     res.status(200).send({ status: "Success", data: { jwtToken }, message: 'authenticated successfully' });

@@ -16,18 +16,18 @@ const ob = {
   exp: 3245076362,
   iss: "http://buyerscart.in",
 };
-var token = jwt.sign(ob, privateKey, { algorithm: "RS256" });
-console.log("Generated token", token);
-// var cert = fs.readFileSync('private.key');
-// var value = jwt.sign(ob, privateKey, { algorithm: 'RS256' });
-jwt.verify(
-  token,
-  privateKey,
-  { algorithms: ["RS256"] },
-  function (err, decoded) {
-    console.log(decoded, err);
-  }
-);
+// var token = jwt.sign(ob, privateKey, { algorithm: "RS256" });
+// console.log("Generated token", token);
+// // var cert = fs.readFileSync('private.key');
+// // var value = jwt.sign(ob, privateKey, { algorithm: 'RS256' });
+// jwt.verify(
+//   token,
+//   privateKey,
+//   { algorithms: ["RS256"] },
+//   function (err, decoded) {
+//     console.log(decoded, err);
+//   }
+// );
 
 export class JwtToken {
   async generateToken(data: any) {
@@ -35,7 +35,9 @@ export class JwtToken {
       console.log("inside jwt generateToken");
       let message = [];
 
-      var token = jwt.sign(data, privateKey, { algorithm: "RS256" });
+      console.log("Final", data)
+
+      var token = jwt.sign(data, privateKey, { expiresIn: '1h' }, { algorithm: "RS256" });
 
       message.push(token);
 
