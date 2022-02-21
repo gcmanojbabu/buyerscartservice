@@ -40,7 +40,7 @@ export const createSession = async (data: any) => {
     console.log("createSessionResponse", createSessionResponse);
     console.log("session created!");
 
-    return true;
+    return createSessionResponse;
   } catch (error) {
     console.log("user not created!");
     console.log(error);

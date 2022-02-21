@@ -98,10 +98,10 @@ export const authController = async (
 
     // Otp verification
     if (req.body.isOtpRequested) {
-      let payload = {};
+      let generateOtpData = {};
 
-      payload = {
-        ...payload,
+      generateOtpData = {
+        ...generateOtpData,
         otpDetailsId: "",
         userId: userData.userId,
         createdAt: "",
@@ -113,36 +113,43 @@ export const authController = async (
         expiry: "5",
         isConsumed: false,
       };
-      console.log("payload for otpResponse", payload);
-      // const otpResponse = await axios.post('http://localhost:8200/api/v1/auth/otp', payload);
-      const otpRequest = payload;
-      const otpResponse = await new OtpGenerator().generateOtp(otpRequest);
-      console.log("otpResponse", otpResponse);
-      if (!otpResponse) {
-        console.log("Something went wrong in otpResponse");
+      console.log("generateOtpData", generateOtpData);
+      const generateOtpResponse = await new OtpGenerator().generateOtp(generateOtpData);
+      console.log("generateOtpResponse", generateOtpResponse);
+      if (!generateOtpResponse) {
+        console.log("Something went wrong in generateOtpResponse");
         return false;
       }
       responseMessage = {
         ...responseMessage,
-        otpResponse,
+        generateOtpResponse,
       };
     }
 
-    if (req.body.otpDetailsId) {
-      console.log("inside check otp verified");
+    if (req.body.otpDetailsId && req.body.otp) {
+      console.log("inside verify otp");
+      let verifyOtpData = {};
 
-      const getOtpDetailsResponse = await getOtpDetails(req.body.otpDetailsId, "otpDetailsId");
-      if (!getOtpDetailsResponse) {
-        console.log("Something went wrong in getOtpDetailsResponse");
+      verifyOtpData = {
+        ...verifyOtpData,
+        otpDetailsId: req.body.otpDetailsId,
+        otp: req.body.otp,
+      };
+      console.log("verifyOtpData", verifyOtpData);
+      const verifyOtpResponse = await new OtpGenerator().generateOtp(verifyOtpData);
+      console.log("verifyOtpResponse", verifyOtpResponse);
+      if (!verifyOtpResponse) {
+        console.log("Something went wrong in verifyOtpResponse");
         return false;
       }
 
-      if (getOtpDetailsResponse.isConsumed) {
+      if (verifyOtpResponse.message[0].isOtpVerified) {
         isOtpVerified = true;
       }
       responseMessage = {
         ...responseMessage,
-        getOtpDetailsResponse,
+        isOtpVerified: verifyOtpResponse.message[0].isOtpVerified,
+        verifyOtpResponse: verifyOtpResponse.message[0].updateOtpDetailsResponse
       };
     }
 
@@ -188,38 +195,71 @@ export const authController = async (
 
     message.push(responseMessage);
 
+    //jwt
+    let jwtTokenData = {}
+
     var token: any = message;
     if (isUserExist) {
-      console.log('token[0].checkUserExistResponse', token[0].checkUserExistResponse.userId);
+      console.log('token[0].checkUserExistResponse.userId', token[0].checkUserExistResponse.userId);
       token = token[0].checkUserExistResponse;
     }
     else {
       console.log('token[0].createUserControllerResponse', token[0].createUserControllerResponse);
       token = token[0].createUserControllerResponse;
     }
-    if (message[0].otpResponse.message[0].generateOtpResponse) {
-      token.otp = message[0].otpResponse.message[0].generateOtpResponse.otp
+
+    if (req.body.isOtpRequested) {
+      console.log('message[0].generateOtpResponse.message[0].generateOtpResponse.otp', message[0].generateOtpResponse.message[0].generateOtpResponse.otp);
+      token.otp = message[0].generateOtpResponse.message[0].generateOtpResponse.otp
+      token.otpDetailsId = message[0].generateOtpResponse.message[0].generateOtpResponse.otpDetailsId
+
+      jwtTokenData = {
+        userData: {
+          userId: token.userId,
+          image: token.image,
+          name: token.name,
+          gender: token.gender,
+          userType: token.userType,
+          phoneNumber: token.phoneNumber,
+          emailId: token.emailId,
+          status: token.status,
+          joinedThrough: token.joinedThrough,
+          referralCode: token.referralCode,
+          iss: "http://buyerscart.in",
+        },
+        otpData: {
+          otpDetailsId: token.otpDetailsId,
+          otp: token.otp,
+        }
+      }
     }
 
-    //jwt
-    var jwtToken = await new JwtToken().generateToken({
-      userData: {
-        userId: token.userId,
-        image: token.image,
-        name: token.name,
-        gender: token.gender,
-        userType: token.userType,
-        phoneNumber: token.phoneNumber,
-        emailId: token.emailId,
-        status: token.status,
-        joinedThrough: token.joinedThrough,
-        referralCode: token.referralCode,
-        iss: "http://buyerscart.in",
-      },
-      otpData: {
-        otp: message[0].otpResponse.message[0].generateOtpResponse.otp,
+    if (!req.body.isOtpRequested) {
+      console.log('message[0].createSessionResponse.sessionDetailsId', message[0].createSessionResponse.sessionDetailsId);
+      token.sessionDetailsId = message[0].createSessionResponse.sessionDetailsId
+      token.authToken = message[0].createSessionResponse.authToken
+
+      jwtTokenData = {
+        userData: {
+          userId: token.userId,
+          image: token.image,
+          name: token.name,
+          gender: token.gender,
+          userType: token.userType,
+          phoneNumber: token.phoneNumber,
+          emailId: token.emailId,
+          status: token.status,
+          joinedThrough: token.joinedThrough,
+          referralCode: token.referralCode,
+          iss: "http://buyerscart.in",
+        },
+        sessionData: {
+          sessionDetailsId: token.sessionDetailsId,
+          authToken: token.authToken,
+        }
       }
-    });
+    }
+    var jwtToken = await new JwtToken().generateToken(jwtTokenData);
     console.log("Generated token", jwtToken);
 
     res.status(200).send({ status: "Success", data: { jwtToken }, message: 'authenticated successfully' });

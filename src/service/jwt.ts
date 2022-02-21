@@ -35,7 +35,7 @@ export class JwtToken {
       console.log("inside jwt generateToken");
       let message = [];
 
-      console.log("Final", data)
+      console.log("data", data)
 
       var token = jwt.sign(data, privateKey, { expiresIn: '1h' }, { algorithm: "RS256" });
 

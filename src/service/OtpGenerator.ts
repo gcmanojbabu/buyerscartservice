@@ -52,9 +52,9 @@ export class OtpGenerator {
 
         verifyOtpData = {
           ...verifyOtpData,
-          phoneNumber: req.phoneNumber,
           otp: req.otp,
           otpDetailsId: req.otpDetailsId,
+          // phoneNumber: req.phoneNumber,
           // userId: req.userId,
           // createdAt: '',
           // createdBy: req.userId,
