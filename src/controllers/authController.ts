@@ -10,6 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
 import { OtpGenerator } from "../service/OtpGenerator";
 import { JwtToken } from "../service/jwt";
+import { Logout } from "../service/Logout";
 const moment = require("moment");
 const createUserController = require("../controllers/createUserController");
 const SessionController = require("./SessionController");
@@ -19,11 +20,14 @@ var jwt = require("jsonwebtoken");
 var fs = require("fs");
 var privateKey = fs.readFileSync("certificates/jwt/private.key");
 
-export const authController = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+export const logoutController = async (req: Request, res: Response, next: NextFunction) => {
+  console.log("inside logoutController");
+  const logoutRequest = req.body;
+  const logoutResponse = await new Logout().logout(logoutRequest);
+  res.status(logoutResponse.status).send(logoutResponse);
+}
+
+export const authController = async (req: Request, res: Response, next: NextFunction) => {
   try {
     console.log("inside authController");
     let message = [];
@@ -37,10 +41,7 @@ export const authController = async (
     let newUserId = uuidv4();
 
     //checking user exist in userdetails collection
-    const checkUserExistResponse = await checkUserExist(
-      req.body.phoneNumber,
-      "phoneNumber"
-    );
+    const checkUserExistResponse = await checkUserExist(req.body.phoneNumber, "phoneNumber");
     console.log("req.body.phoneNumber", req.body.phoneNumber);
     console.log("!!checkUserExistResponse", !!checkUserExistResponse);
     isUserExist = !!checkUserExistResponse;
@@ -146,6 +147,7 @@ export const authController = async (
       if (verifyOtpResponse.message[0].isOtpVerified) {
         isOtpVerified = true;
       }
+
       responseMessage = {
         ...responseMessage,
         isOtpVerified: verifyOtpResponse.message[0].isOtpVerified,
@@ -229,7 +231,6 @@ export const authController = async (
         },
         otpData: {
           otpDetailsId: token.otpDetailsId,
-          otp: token.otp,
         }
       }
     }

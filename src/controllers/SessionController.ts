@@ -27,7 +27,7 @@ export const createSession = async (data: any) => {
     createdBy: data.createdBy,
     updatedAt: data.updatedAt,
     updatedBy: data.updatedBy,
-    expiry: moment(currentTimestamp).add(data.expiry, "hours"),
+    expiry: moment(currentTimestamp).add(data.expiry, "hours").format(),
     loginThrough: data.loginThrough,
     isLoggedOut: data.isLoggedOut,
   };
