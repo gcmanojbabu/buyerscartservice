@@ -1,4 +1,3 @@
-
 // schema starts here
 Project dbSchema 
 {
@@ -7,8 +6,8 @@ Project dbSchema
     # Database
   '''
 }
-Table loginDetail{
-  loginDetailId varchar
+Table sessionDetails{
+  sessionDetailsId varchar
   userId varchar
   authToken varchar
   refreshToken varchar
@@ -27,7 +26,8 @@ Table userDetail{
   createdBy varchar
   updatedBy varchar
   password varchar
-  photo varchar
+  image varchar
+  name varchar
   gender genderType
   userType userType
   phoneNumber varchar
@@ -53,13 +53,17 @@ Table userAddress{
   status addressStatus
 }
 
-Table generatedOtp{
-  generatedOtpId varchar
+Table otpDetails{
+  otpDetailsId varchar
   userId varchar
+    createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
   otp int
   type varchar
   expiry timestamp
-  consumed boolean
+  isConsumed boolean
 }
 
 Enum userStatus {
@@ -92,11 +96,11 @@ Enum addressStatus {
   deleted
 }
 
-Ref: userDetail.userId > loginDetail.userId  
+Ref: userDetail.userId > sessionDetails.userId  
 Ref: userDetail.userId > userDetail.referredBy  
 Ref: userDetail.userId > userDetail.createdBy  
 Ref: userDetail.userId > userDetail.updatedBy  
-Ref: userDetail.userId > generatedOtp.userId  
+Ref: userDetail.userId > otpDetails.userId  
 Ref: userDetail.userId > userAddress.userId  
 
 
