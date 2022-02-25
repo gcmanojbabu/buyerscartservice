@@ -14,6 +14,7 @@ export const config: IConfig = {
     secretKey: 'aisohd*!(*@NASJDSADasodjasdG(*@!&#ashd',
     prefixURL: '/api/v1',
     authAppPrefixURL: '/api/v1/auth',
+    productAppPrefixURL: '/api/v1/product',
     rootDir: path.join(__dirname, '../')
   }
 };

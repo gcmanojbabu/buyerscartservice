@@ -1,5 +1,5 @@
-// schema starts here
-Project dbSchema 
+// schema starts here https://dbdiagram.io/d/6206532085022f4ee57abc03
+Project dbSchema  
 {
   database_type: ''
   Note: '''
@@ -66,7 +66,51 @@ Table otpDetails{
   isConsumed boolean
 }
 
+Table productDetails{
+  productId varchar
+  name varchar
+  desc varchar
+  media array
+  discountId varchar
+  categoryId varchar
+  status varchar
+  relatedProductsId array
+  addonDetails array
+  variation variation
+  sellerId varchar
+  createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
+  }
+  
+Table categoryDetails{
+  categoryId varchar
+  name varchar
+  desc varchar
+  status varchar
+  createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
+  }
+
+Table discountDetails{
+  discountId varchar
+  name varchar
+  actualName varchar
+  desc varchar
+  status varchar
+  discountPercentage varchar
+  validTill varchar
+  createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
+  }
+
 Enum userStatus {
+  created
   deleted
   active
   inActive
@@ -94,6 +138,11 @@ Enum addressStatus {
   primary
   active
   deleted
+}
+
+Enum variation{
+  size
+  colour
 }
 
 Ref: userDetail.userId > sessionDetails.userId  

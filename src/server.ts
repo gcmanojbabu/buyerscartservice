@@ -9,6 +9,7 @@ const mongoose = require('mongoose');
 const config: IConfig = require('./../config/keys').config;
 const indexRouter = require('./routes/indexRouter');
 const authRouter = require('./routes/authRouter');
+const productRouter = require('./routes/productRouter');
 import { Request, Response, NextFunction } from 'express';
 
 // Todo should add logger
@@ -51,6 +52,7 @@ app.use(function (req, res, next) {
 
 app.use(config.APP_LEVEL_CONFIG.prefixURL, indexRouter);
 app.use(config.APP_LEVEL_CONFIG.authAppPrefixURL, authRouter);
+app.use(config.APP_LEVEL_CONFIG.productAppPrefixURL, productRouter);
 
 const PORT = process.env.PORT || config.APP_LEVEL_CONFIG.port;
 var listener = app.listen(PORT, function () {

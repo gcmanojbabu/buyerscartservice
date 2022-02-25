@@ -1,0 +1,59 @@
+const mongoose3 = require("mongoose");
+const Schema3 = mongoose3.Schema;
+
+const productDetailsSchema = new Schema1({
+  productId: {
+    type: String,
+    required: true,
+  },
+  name: {
+    type: String,
+    required: true,
+  },
+  desc: {
+    type: String,
+    required: true,
+  },
+  media: {
+    type: String,
+  },
+  discountId: {
+    type: String,
+  },
+  categoryId: {
+    type: String,
+  },
+  status: {
+    type: String,
+    required: true,
+  },
+  relatedProductsId: {
+    type: String,
+  },
+  addonDetails: {
+    type: String,
+  },
+  variation: {
+    type: String,
+  },
+  sellerId: {
+    type: String,
+    required: true,
+  },
+  createdAt: {
+    type: String,
+    required: true,
+  },
+  updatedAt: {
+    type: String,
+  },
+  createdBy: {
+    type: String,
+    required: true,
+  },
+  updatedBy: {
+    type: String,
+  },
+});
+
+module.exports = mongoose3.model("productDetails", productDetailsSchema);
