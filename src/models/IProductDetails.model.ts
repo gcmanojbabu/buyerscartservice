@@ -1,13 +1,21 @@
 const mongoose3 = require("mongoose");
 const Schema3 = mongoose3.Schema;
 
-const productDetailsSchema = new Schema1({
+const productDetailsSchema = new Schema3({
   productId: {
     type: String,
     required: true,
   },
   name: {
     type: String,
+    required: true,
+  },
+  price: {
+    type: String,
+    required: true,
+  },
+  information: {
+    type: Object,
     required: true,
   },
   desc: {
@@ -34,7 +42,7 @@ const productDetailsSchema = new Schema1({
     type: String,
   },
   variation: {
-    type: String,
+    type: Object,
   },
   sellerId: {
     type: String,
