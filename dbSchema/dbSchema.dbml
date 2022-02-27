@@ -109,6 +109,31 @@ Table discountDetails{
   updatedBy varchar
   }
 
+Table cartDetails{
+  cartId varchar
+  userId varchar
+  productId varchar
+  quantity varchar
+  createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
+  }
+
+Table mediaDetails{
+  mediaId varchar
+  url varchar
+  desc varchar
+  isAuthenticatedImage varchar
+  mediaType varchar
+  status varchar
+  createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
+  }
+
+
 Enum userStatus {
   created
   deleted

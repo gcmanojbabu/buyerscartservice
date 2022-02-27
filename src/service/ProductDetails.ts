@@ -28,7 +28,7 @@ export class ProductDetails {
         media: data.media,
         discountId: data.discountId,
         categoryId: data.categoryId,
-        status: data.status,
+        status: "CREATED",
         relatedProductsId: data.relatedProductsId,
         addonDetails: data.addonDetails,
         variation: data.variation,
@@ -38,9 +38,7 @@ export class ProductDetails {
         updatedAt: '',
         updatedBy: '',
       };
-      const addProductResponse = await this.addProductInDB(
-        addProductData
-      );
+      const addProductResponse = await this.addProductInDB(addProductData);
       console.log("addProductResponse", addProductResponse);
       if (!addProductResponse) {
         console.log("Something went wrong in addProductResponse");
@@ -68,7 +66,7 @@ export class ProductDetails {
     }
   }
 
-  async getProduct(data: any) {
+  async getProductById(data: any) {
     try {
       console.log("inside getProduct");
       console.log("data", data);
@@ -77,6 +75,38 @@ export class ProductDetails {
       const currentTimestamp = moment().format();
 
       // get product
+      let getProductByIdData = {};
+
+      getProductByIdData = {
+        ...getProductByIdData,
+        productId: data.productId,
+        // name: data.name,
+        // price: data.price,
+        // desc: data.desc,
+        // information: data.information,
+        // media: data.media,
+        // discountId: data.discountId,
+        // categoryId: data.categoryId,
+        // status: "CREATED",
+        // relatedProductsId: data.relatedProductsId,
+        // addonDetails: data.addonDetails,
+        // variation: data.variation,
+        // sellerId: data.sellerId,
+        // createdAt: currentTimestamp,
+        // createdBy: data.userId,
+        // updatedAt: '',
+        // updatedBy: '',
+      };
+      const getProductByIdResponse = await this.getProductByIdFromDB(getProductByIdData, 'productId');
+      console.log("getProductByIdResponse", getProductByIdResponse);
+      if (!getProductByIdResponse) {
+        console.log("Something went wrong in getProductByIdResponse");
+        return false;
+      }
+      responseMessage = {
+        ...responseMessage,
+        getProductByIdResponse,
+      };
 
       message.push(responseMessage);
 
@@ -109,6 +139,25 @@ export class ProductDetails {
       console.log("product added!");
 
       return addProductResponse;
+    } catch (error) {
+      console.log("product not added!");
+      console.log(error);
+      return false;
+    }
+  }
+
+  async getProductByIdFromDB(data, key: string = "productId") {
+    console.log("inside getProductByIdFromDB");
+    console.log("data", data);
+    const currentTimestamp = moment().format();
+
+    // add product in DB
+    try {
+      const getProductByIdFromDBResponse = await productDetails.findOne({ [key]: data.productId });
+      console.log("getProductByIdFromDBResponse", getProductByIdFromDBResponse);
+      console.log("Got product details!");
+
+      return getProductByIdFromDBResponse;
     } catch (error) {
       console.log("product not added!");
       console.log(error);

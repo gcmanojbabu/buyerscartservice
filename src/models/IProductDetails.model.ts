@@ -11,7 +11,7 @@ const productDetailsSchema = new Schema3({
     required: true,
   },
   price: {
-    type: String,
+    type: Number,
     required: true,
   },
   information: {

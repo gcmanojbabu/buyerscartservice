@@ -7,8 +7,17 @@ import { v4 as uuidv4 } from "uuid";
 import { checkUserExist } from "./authController";
 import { ProductDetails } from "../service/ProductDetails";
 
-export async function productDetailsController(req: Request, res: Response, next: NextFunction) {
-  const productDetailsRequest = req.body;
-  const productDetailsResponse = await new ProductDetails().addProduct(productDetailsRequest);
-  res.status(200).send({ status: "Success", productDetailsResponse });
+export async function addProductController(req: Request, res: Response, next: NextFunction) {
+  const addProductRequest = req.body;
+  const addProductResponse = await new ProductDetails().addProduct(addProductRequest);
+
+  res.status(200).send({ status: "Success", addProductResponse });
+}
+
+export async function getProductByIdController(req: Request, res: Response, next: NextFunction) {
+  console.log('inside getProductByIdController')
+  const getProductByIdRequest = req.body;
+  const getProductByIdResponse = await new ProductDetails().getProductById(getProductByIdRequest);
+
+  res.status(200).send({ status: "Success", getProductByIdResponse });
 }

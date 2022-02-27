@@ -103,8 +103,6 @@ export class OtpGenerator {
         statusCode: 200,
         message
       };
-      // res.status(200).send({ status: 'Success' })
-      // return true;
     } catch (error) {
       console.log(error);
       return {
@@ -112,8 +110,6 @@ export class OtpGenerator {
         statusCode: 500,
         message: "Error",
       };
-      // res.status(400).send({ status: 'Error' })
-      // return false
     }
   }
 

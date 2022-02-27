@@ -1,7 +1,9 @@
 const router = require('express').Router();
 
-import { productDetailsController } from '../controllers/productDetailsController';
+import { addProductController, getProductByIdController } from '../controllers/productDetailsController';
 
-router.post('/add', productDetailsController);
+router.post('/add', addProductController);
+
+router.post('/getById', getProductByIdController);
 
 module.exports = router;
