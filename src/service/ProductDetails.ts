@@ -68,7 +68,7 @@ export class ProductDetails {
 
   async getProductById(data: any) {
     try {
-      console.log("inside getProduct");
+      console.log("inside getProductById");
       console.log("data", data);
       let message = [];
       let responseMessage = {};
@@ -125,6 +125,49 @@ export class ProductDetails {
     }
   }
 
+  async getProducts(data: any) {
+    try {
+      console.log("inside getProducts");
+      console.log("data", data);
+      let message = [];
+      let responseMessage = {};
+      const currentTimestamp = moment().format();
+
+      // get multiple getProducts
+      let getProductsData = {};
+
+      getProductsData = {
+        ...getProductsData,
+        productIds: data.productIds,
+      };
+      const getProductsResponse = await this.getProductsFromDB(getProductsData, 'productId');
+      console.log("getProductsResponse", getProductsResponse);
+      if (!getProductsResponse) {
+        console.log("Something went wrong in getProductsResponse");
+        return false;
+      }
+      responseMessage = {
+        ...responseMessage,
+        getProductsResponse,
+      };
+
+      message.push(responseMessage);
+
+      return {
+        date: null,
+        statusCode: 200,
+        message
+      };
+    } catch (error) {
+      console.log(error);
+      return {
+        date: null,
+        statusCode: 500,
+        message: "Error",
+      };
+    }
+  }
+
 
   async addProductInDB(data: any) {
     console.log("inside addProductInDB");
@@ -159,7 +202,36 @@ export class ProductDetails {
 
       return getProductByIdFromDBResponse;
     } catch (error) {
-      console.log("product not added!");
+      console.log("Unable to got product details!");
+      console.log(error);
+      return false;
+    }
+  }
+
+  async getProductsFromDB(data, key: string = "productId") {
+    console.log("inside getProductsFromDB");
+    console.log("data", data);
+    const currentTimestamp = moment().format();
+
+    // add product in DB
+    try {
+      let productsIds = []
+      data.productIds.forEach(element => {
+        productsIds.push(element.productId)
+      })
+      console.log('productsIds', productsIds)
+
+      const getProductsFromDBResponse = await productDetails.find({
+        [key]: {
+          "$in": productsIds
+        }
+      });
+      console.log("getProductsFromDBResponse", getProductsFromDBResponse);
+      console.log("Got products details!");
+
+      return getProductsFromDBResponse;
+    } catch (error) {
+      console.log("Unable to got products details!");
       console.log(error);
       return false;
     }

@@ -21,3 +21,11 @@ export async function getProductByIdController(req: Request, res: Response, next
 
   res.status(200).send({ status: "Success", getProductByIdResponse });
 }
+
+export async function getProductsController(req: Request, res: Response, next: NextFunction) {
+  console.log('inside getProductsController')
+  const getProductsRequest = req.body;
+  const getProductsResponse = await new ProductDetails().getProducts(getProductsRequest);
+
+  res.status(200).send({ status: "Success", getProductsResponse });
+}
