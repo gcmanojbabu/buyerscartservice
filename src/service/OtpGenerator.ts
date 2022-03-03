@@ -128,7 +128,7 @@ export class OtpGenerator {
       createdBy: data.createdBy,
       updatedAt: data.updatedAt,
       updatedBy: data.updatedBy,
-      otp: "125467", // needs to be generated
+      otp: "123456", // needs to be generated
       type: data.type,
       expiry: moment(currentTimestamp).add(data.expiry, "minutes"),
       isConsumed: data.isConsumed,

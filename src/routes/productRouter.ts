@@ -4,7 +4,8 @@ import { addProductController, getProductByIdController, getProductsController }
 
 router.post('/add', addProductController);
 
-router.post('/getById', getProductByIdController);
+// router.post('/getById', getProductByIdController);
+router.get('/getById/:prodcutId', getProductByIdController);
 
 router.post('/get', getProductsController);
 

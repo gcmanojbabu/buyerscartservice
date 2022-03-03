@@ -10,7 +10,7 @@ export const config: IConfig = {
     port: 8200,
     enableUIStaticFolder: false,
     environment: 'development',
-    whitelist: 'http://localhost:3000',
+    whitelist: '*',
     secretKey: 'aisohd*!(*@NASJDSADasodjasdG(*@!&#ashd',
     prefixURL: '/api/v1',
     authAppPrefixURL: '/api/v1/auth',

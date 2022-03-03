@@ -200,7 +200,7 @@ export const authController = async (req: Request, res: Response, next: NextFunc
     //jwt
     let jwtTokenData = {}
 
-    var token: any = message;
+    let token: any = message;
     if (isUserExist) {
       console.log('token[0].checkUserExistResponse.userId', token[0].checkUserExistResponse.userId);
       token = token[0].checkUserExistResponse;
@@ -251,13 +251,13 @@ export const authController = async (req: Request, res: Response, next: NextFunc
           emailId: token.emailId,
           status: token.status,
           joinedThrough: token.joinedThrough,
-          referralCode: token.referralCode,
-          iss: "http://buyerscart.in",
+          referralCode: token.referralCode
         },
         sessionData: {
           sessionDetailsId: token.sessionDetailsId,
-          authToken: token.authToken,
-        }
+          authToken: token.authToken
+        },
+        iss: "http://buyerscart.in"
       }
     }
     var jwtToken = await new JwtToken().generateToken(jwtTokenData);
@@ -266,7 +266,7 @@ export const authController = async (req: Request, res: Response, next: NextFunc
     res.status(200).send({ status: "Success", data: { jwtToken }, message: 'authenticated successfully' });
   } catch (error) {
     console.log(error);
-    res.status(400).send({ status: "Error" });
+    res.status(500).send({ status: "Error" });
   }
 };
 

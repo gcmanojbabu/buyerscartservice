@@ -51,18 +51,10 @@ export class ProductDetails {
 
       message.push(responseMessage);
 
-      return {
-        date: null,
-        statusCode: 200,
-        message
-      };
+      return { message };
     } catch (error) {
       console.log(error);
-      return {
-        date: null,
-        statusCode: 500,
-        message: "Error",
-      };
+      return { message: "Error" };
     }
   }
 
@@ -110,18 +102,10 @@ export class ProductDetails {
 
       message.push(responseMessage);
 
-      return {
-        date: null,
-        statusCode: 200,
-        message
-      };
+      return { message };
     } catch (error) {
       console.log(error);
-      return {
-        date: null,
-        statusCode: 500,
-        message: "Error",
-      };
+      return { message: "Error" };
     }
   }
 
@@ -153,18 +137,10 @@ export class ProductDetails {
 
       message.push(responseMessage);
 
-      return {
-        date: null,
-        statusCode: 200,
-        message
-      };
+      return { message };
     } catch (error) {
       console.log(error);
-      return {
-        date: null,
-        statusCode: 500,
-        message: "Error",
-      };
+      return { message: "Error" };
     }
   }
 
