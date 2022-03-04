@@ -23,7 +23,7 @@ const productDetailsSchema = new Schema3({
     required: true,
   },
   media: {
-    type: String,
+    type: Object,
   },
   discountId: {
     type: String,
