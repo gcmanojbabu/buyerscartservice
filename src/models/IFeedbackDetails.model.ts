@@ -40,4 +40,4 @@ const feedbackDetailsSchema = new Schema6({
   },
 });
 
-module.exports = mongoose6.model("productDetails", feedbackDetailsSchema);
+module.exports = mongoose6.model("feedbackDetails", feedbackDetailsSchema);

@@ -189,7 +189,7 @@ export class ProductDetails {
     console.log("data", data);
     const currentTimestamp = moment().format();
 
-    // add product in DB
+    // get product in DB
     try {
       let productsIds = []
       data.productIds.forEach(element => {

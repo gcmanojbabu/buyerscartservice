@@ -21,15 +21,12 @@ export async function addProductController(req: Request, res: Response, next: Ne
 
 export async function getProductByIdController(req: Request, res: Response, next: NextFunction) {
   console.log('inside getProductByIdController')
-  console.log('req.params.prodcutId', req.params.prodcutId)
+  console.log('req.params.productId', req.params.productId)
   const getProductByIdRequest = {
-    productId: req.params.prodcutId
+    productId: req.params.productId
   }
 
-  // const getProductByIdRequest = req.body
   const getProductByIdResponse = await new ProductDetails().getProductById(getProductByIdRequest);
-
-  // res.status(200).send({ status: "Success", getProductByIdResponse });
 
   try {
     let responseData: any = getProductByIdResponse;
