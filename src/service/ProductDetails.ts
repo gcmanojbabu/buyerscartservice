@@ -144,6 +144,40 @@ export class ProductDetails {
     }
   }
 
+  async getProductsBySearch(data: any) {
+    try {
+      console.log("inside getProductsBySearch");
+      console.log("data", data);
+      let message = [];
+      let responseMessage = {};
+
+      // get multiple products by search term
+      let getProductsData = {};
+
+      getProductsData = {
+        ...getProductsData,
+        searchTerm: data.searchTerm,
+      };
+      const getProductsBySearchResponse = await this.getProductsBySearchFromDB(getProductsData);
+      console.log("getProductsBySearchResponse", getProductsBySearchResponse);
+      if (!getProductsBySearchResponse) {
+        console.log("Something went wrong in getProductsBySearchResponse");
+        return false;
+      }
+      responseMessage = {
+        ...responseMessage,
+        getProductsBySearchResponse,
+      };
+
+      message.push(responseMessage);
+
+      return { message };
+    } catch (error) {
+      console.log(error);
+      return { message: "Error" };
+    }
+  }
+
 
   async addProductInDB(data: any) {
     console.log("inside addProductInDB");
@@ -189,7 +223,7 @@ export class ProductDetails {
     console.log("data", data);
     const currentTimestamp = moment().format();
 
-    // get product in DB
+    // get products from DB
     try {
       let productsIds = []
       data.productIds.forEach(element => {
@@ -213,4 +247,26 @@ export class ProductDetails {
     }
   }
 
+  async getProductsBySearchFromDB(data) {
+    console.log("inside getProductsBySearchFromDB");
+    console.log("data", data);
+
+    // get products from DB
+    try {
+
+      const getProductsFromDBResponse = await productDetails.find({
+        tags: {
+          "$in": data.searchTerm //FIXME:  needs to search
+        }
+      });
+      console.log("getProductsFromDBResponse", getProductsFromDBResponse);
+      console.log("Got products details!");
+
+      return getProductsFromDBResponse;
+    } catch (error) {
+      console.log("Unable to got products details!");
+      console.log(error);
+      return false;
+    }
+  }
 }

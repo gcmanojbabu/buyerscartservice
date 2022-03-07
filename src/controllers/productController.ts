@@ -65,3 +65,44 @@ export async function getProductsController(req: Request, res: Response, next: N
 
   res.status(200).send({ status: "Success", getProductsResponse });
 }
+
+export async function getProductsBySearchController(req: Request, res: Response, next: NextFunction) {
+  console.log('inside getProductsBySearchController')
+  const getProductsBySearchRequest = req.body;
+  const getProductsBySearchResponse = await new ProductDetails().getProductsBySearch(getProductsBySearchRequest);
+  try {
+    let responseData: any = getProductsBySearchResponse;
+    console.log('responseData', responseData)
+
+    console.log('token.message[0].getProductsBySearchResponse', responseData.message[0].getProductsBySearchResponse);
+    responseData = responseData.message[0].getProductsBySearchResponse
+    console.log('responseData2', responseData)
+
+    let temp = []
+    responseData.forEach((element, index) => {
+      element = {
+        productId: element.productId,
+        name: element.name,
+        price: element.price,
+        information: element.information,
+        desc: element.desc,
+        media: element.media,
+        discountId: element.discountId,
+        categoryId: element.categoryId,
+        status: element.status,
+        relatedProductsId: element.relatedProductsId,
+        addonDetails: element.addonDetails,
+        variation: element.variation,
+        sellerId: element.sellerId,
+      }
+      console.log('element', element)
+      temp.push(element)
+    })
+    responseData = temp
+
+    res.status(200).send({ status: "Success", data: responseData, message: 'got product details successfully' });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({ status: "Error" });
+  }
+}
