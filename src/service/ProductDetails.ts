@@ -15,6 +15,15 @@ export class ProductDetails {
       const currentTimestamp = moment().format();
       let productId = uuidv4();
 
+      // set productId fro variation
+      let variation = data.variation
+      Object.keys(variation).map((element: any) => {
+        variation[element].map((element2: any) => {
+          element2.productId = uuidv4()
+        })
+      })
+      console.log('variation', variation)
+
       // add product
       let addProductData = {};
 
@@ -72,22 +81,6 @@ export class ProductDetails {
       getProductByIdData = {
         ...getProductByIdData,
         productId: data.productId,
-        // name: data.name,
-        // price: data.price,
-        // desc: data.desc,
-        // information: data.information,
-        // media: data.media,
-        // discountId: data.discountId,
-        // categoryId: data.categoryId,
-        // status: "CREATED",
-        // relatedProductsId: data.relatedProductsId,
-        // addonDetails: data.addonDetails,
-        // variation: data.variation,
-        // sellerId: data.sellerId,
-        // createdAt: currentTimestamp,
-        // createdBy: data.userId,
-        // updatedAt: '',
-        // updatedBy: '',
       };
       const getProductByIdResponse = await this.getProductByIdFromDB(getProductByIdData, 'productId');
       console.log("getProductByIdResponse", getProductByIdResponse);
