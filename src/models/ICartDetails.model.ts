@@ -2,66 +2,40 @@ const mongoose7 = require("mongoose");
 const Schema7 = mongoose7.Schema;
 
 const cartDetailsSchema = new Schema7({
+  cartId: {
+    type: String,
+    required: true,
+  },
   userId: {
     type: String,
+    required: true,
+  },
+  productId: {
+    type: String,
+    required: true,
+  },
+  quantity: {
+    type: String,
+    required: true,
+  },
+  status: {
+    type: String,
+    enum: ["CREATED", "REMOVED", "ACTIVE", "DEACTIVATED", "DELETED"],
     required: true,
   },
   createdAt: {
     type: String,
     required: true,
   },
+  updatedAt: {
+    type: String,
+  },
   createdBy: {
     type: String,
     required: true,
   },
-  updatedAt: {
-    type: String,
-  },
   updatedBy: {
     type: String,
   },
-  password: {
-    type: String,
-  },
-  image: {
-    type: String,
-  },
-  name: {
-    type: String,
-  },
-  gender: {
-    type: String,
-  },
-  userType: {
-    type: String,
-    required: true,
-  },
-  phoneNumber: {
-    type: String,
-  },
-  emailId: {
-    type: String,
-  },
-  status: {
-    type: String,
-    enum: ["CREATED", "ACTIVE", "DEACTIVATED", "DELETED"],
-    required: true,
-  },
-  isPhoneNumberValidated: {
-    type: Boolean,
-  },
-  isEmailIdValidated: {
-    type: Boolean,
-  },
-  joinedThrough: {
-    type: String,
-    required: true,
-  },
-  referralCode: {
-    type: String,
-  },
-  referredBy: {
-    type: String,
-  },
 });
-module.exports = mongoose7.model("userdetails", userDetailsSchema);
+module.exports = mongoose7.model("cartdetails", cartDetailsSchema);

@@ -195,7 +195,6 @@ export class ProductDetails {
   async getProductByIdFromDB(data, key: string = "productId") {
     console.log("inside getProductByIdFromDB");
     console.log("data", data);
-    const currentTimestamp = moment().format();
 
     // add product in DB
     try {
@@ -214,7 +213,6 @@ export class ProductDetails {
   async getProductsFromDB(data, key: string = "productId") {
     console.log("inside getProductsFromDB");
     console.log("data", data);
-    const currentTimestamp = moment().format();
 
     // get products from DB
     try {
