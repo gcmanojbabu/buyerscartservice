@@ -54,16 +54,6 @@ export class OtpGenerator {
           ...verifyOtpData,
           otp: req.otp,
           otpDetailsId: req.otpDetailsId,
-          // phoneNumber: req.phoneNumber,
-          // userId: req.userId,
-          // createdAt: '',
-          // createdBy: req.userId,
-          // updatedAt: '',
-          // updatedBy: '',
-          // otp: '',
-          // type: 'login',
-          // expiry: '5',
-          // isConsumed: false,
         };
         const verifyOtpResponse = await this.verifyOtp(verifyOtpData, "otpDetailsId");
         console.log("verifyOtpResponse", verifyOtpResponse);

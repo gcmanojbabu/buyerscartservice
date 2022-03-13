@@ -33,12 +33,19 @@ export async function getCartController(req: Request, res: Response, next: NextF
     console.log('responseData', responseData)
 
     let temp = []
-    responseData.forEach((element, index) => {
+    await responseData.forEach((element, index) => {
       element = {
-        cartId: element.cartId,
-        userId: element.userId,
-        productId: element.productId,
-        quantity: element.quantity,
+        cartId: element.element.cartId,
+        userId: element.element.userId,
+        productId: element.element.productId,
+        quantity: element.element.quantity,
+        name: element.productDetails.name,
+        price: element.productDetails.price,
+        media: element.productDetails.media,
+        discountId: element.productDetails.discountId,
+        categoryId: element.productDetails.categoryId,
+        status: element.productDetails.status,
+        variation: element.productDetails.variation,
       }
       console.log('element', element)
       temp.push(element)

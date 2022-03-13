@@ -1,5 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
 import { checkUserExist } from "../controllers/authController";
+import { ProductDetails } from "./ProductDetails";
 
 const moment = require("moment");
 const productDetails = require("../models/IProductDetails.model");
@@ -58,6 +59,7 @@ export class CartDetails {
       console.log("data", data);
       let message = [];
       let responseMessage = {};
+      let temp = []
 
       // get cart
       let getCartData = {};
@@ -66,17 +68,40 @@ export class CartDetails {
         ...getCartData,
         userId: data.userId,
       };
-      const getCartResponse = await this.getCartFromDB(getCartData, 'userId');
+      let getCartResponse = await this.getCartFromDB(getCartData, 'userId');
       console.log("getCartResponse", getCartResponse);
       if (!getCartResponse) {
         console.log("Something went wrong in getCartResponse");
         return false;
       }
+
+      //  getCartResponse.forEach(async (element, index) => {
+      for (let index = 0; index < getCartResponse.length; index++) {
+        const element = getCartResponse[index];
+        console.log('element1', element)
+        const getProductForCart = {
+          productId: element.productId
+        }
+
+        const getProductForCartResponse: any = await new ProductDetails().getProductById(getProductForCart);
+        console.log("getProductForCartResponse", getProductForCartResponse);
+        if (!getProductForCartResponse) {
+          console.log("Something went wrong in getProductForCartResponse");
+          return false;
+        }
+        const temp2 = {
+          element,
+          productDetails: getProductForCartResponse.message[0].getProductByIdResponse
+        }
+        console.log('temp2', temp2)
+        temp.push(temp2)
+      }
+      getCartResponse = temp
+
       responseMessage = {
         ...responseMessage,
         getCartResponse,
       };
-
       message.push(responseMessage);
 
       return { message };
@@ -114,7 +139,7 @@ export class CartDetails {
     try {
       const getCartFromDBResponse = await cartDetails.find({ [key]: data.userId });
       console.log("getCartFromDBResponse", getCartFromDBResponse);
-      console.log("Got product details!");
+      console.log("Got cart details!");
 
       return getCartFromDBResponse;
     } catch (error) {
@@ -124,4 +149,4 @@ export class CartDetails {
     }
   }
 
-}
+} 

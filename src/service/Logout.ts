@@ -34,7 +34,7 @@ export class Logout {
     console.log("inside checkLoggedin");
     const checkLoggedinResponse = await sessionDetails.findOne({ [key]: data });
 
-    console.log("  checkLoggedinResponse", checkLoggedinResponse);
+    console.log("checkLoggedinResponse", checkLoggedinResponse);
     return checkLoggedinResponse;
   };
 }
