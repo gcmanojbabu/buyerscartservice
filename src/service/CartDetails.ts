@@ -111,6 +111,46 @@ export class CartDetails {
     }
   }
 
+  async updateCart(data: any) {
+    try {
+      console.log("inside updateCart");
+      console.log("data", data);
+      let message = [];
+      let responseMessage = {};
+      const currentTimestamp = moment().format();
+
+      // get cart
+      let updateCartData = {};
+
+      updateCartData = {
+        ...updateCartData,
+        cartId: data.cartId,
+        quantity: data.quantity,
+        status: 'CREATED',
+        updatedAt: currentTimestamp,
+        updatedBy: data.userId,
+      };
+      let updateCartResponse = await this.updateCartInDB(updateCartData);
+      console.log("updateCartResponse", updateCartResponse);
+      if (!updateCartResponse) {
+        console.log("Something went wrong in updateCartResponse");
+        return false;
+      }
+
+      responseMessage = {
+        ...responseMessage,
+        updateCartResponse,
+      };
+      message.push(responseMessage);
+
+      return { message };
+    } catch (error) {
+      console.log(error);
+      return { message: "Error" };
+    }
+  }
+
+
   async addCartInDB(data: any) {
     console.log("inside addCartInDB");
     console.log("data", data);
@@ -149,4 +189,28 @@ export class CartDetails {
     }
   }
 
+  async updateCartInDB(data: any) {
+    console.log("inside updateCartInDB");
+    console.log("data", data);
+
+    // update cart in DB
+    try {
+      const updateCartResponse = await cartDetails.findOneAndUpdate({
+        cartId: data.cartId
+      }, {
+        quantity: data.quantity,
+        status: data.status,
+        updatedAt: data.status,
+        updatedBy: data.userId,
+      }, { new: true })
+      console.log("updateCartResponse", updateCartResponse);
+      console.log("cart updated!");
+
+      return updateCartResponse;
+    } catch (error) {
+      console.log("cart not updated!");
+      console.log(error);
+      return false;
+    }
+  }
 } 

@@ -59,3 +59,32 @@ export async function getCartController(req: Request, res: Response, next: NextF
     res.status(500).send({ status: "Error" });
   }
 }
+
+export async function updateCartController(req: Request, res: Response, next: NextFunction) {
+  console.log('inside updateCartController')
+  const updateCartRequest = req.body;
+
+  const updateCartResponse = await new CartDetails().updateCart(updateCartRequest);
+
+  try {
+    let responseData: any = updateCartResponse;
+
+    console.log('token.message[0].updateCartResponse', responseData.message[0].updateCartResponse);
+    responseData = responseData.message[0].updateCartResponse
+    console.log('responseData', responseData)
+
+    responseData = {
+      cartId: responseData.cartId,
+      userId: responseData.userId,
+      productId: responseData.productId,
+      quantity: responseData.quantity,
+      status: responseData.status,
+    }
+
+    res.status(200).send({ status: "Success", data: responseData, message: 'updated cart details successfully' });
+  }
+  catch (error) {
+    console.log(error);
+    res.status(500).send({ status: "Error" });
+  }
+}

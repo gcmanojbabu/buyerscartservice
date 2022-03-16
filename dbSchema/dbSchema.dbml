@@ -3,7 +3,7 @@ Project dbSchema
 {
   database_type: ''
   Note: '''
-    # Database
+    # Database schema
   '''
 }
 Table sessionDetails{
@@ -73,7 +73,7 @@ Table productDetails{
   media array
   discountId varchar
   categoryId varchar
-  status varchar
+  status productStatus
   relatedProductsId array
   addonDetails array
   variation variation
@@ -114,6 +114,7 @@ Table cartDetails{
   userId varchar
   productId varchar
   quantity varchar
+  status varchar
   createdAt timestamp
   updatedAt timestamp
   createdBy varchar
@@ -133,8 +134,56 @@ Table mediaDetails{
   updatedBy varchar
   }
 
+Table feedbackDetails{
+  feedbackId varchar
+  userId  varchar
+  productId varchar
+  status varchar
+  message varchar
+  rating varchar
+  feedbackFrom varchar
+  media array
+  createdAt timestamp
+  updatedAt timestamp
+  createdBy varchar
+  updatedBy varchar
+  }
+  
+Table orderDetails{
+  orderId varchar
+  userId varchar
+  totalAmount varchar
+  paymentId varchar
+  status varchar
+  orderinfo orderinfos
+  createdAt varchar
+  updatedAt varchar
+  createdBy varchar
+  updatedBy varchar
+}
+
+Table orderItemDetails{
+  orderItemId varchar
+  orderId varchar
+  userId varchar
+  productId varchar
+  quantity varchar
+  productPrice varchar
+  status varchar
+  createdAt varchar
+  updatedAt varchar
+  createdBy varchar
+  updatedBy varchar
+}
 
 Enum userStatus {
+  created
+  deleted
+  active
+  inActive
+}
+
+Enum productStatus {
   created
   deleted
   active
@@ -168,6 +217,17 @@ Enum addressStatus {
 Enum variation{
   size
   colour
+}
+
+Enum orderinfos{
+  name
+  phoneNumber
+  shippingAddress
+  city
+  zipcode
+  deliveryType
+  subtotal
+  deliveryFee
 }
 
 Ref: userDetail.userId > sessionDetails.userId  
