@@ -1,7 +1,7 @@
 const mongoose5 = require("mongoose");
 const Schema5 = mongoose5.Schema;
 
-const discountDetailsSchema = new Schema1({
+const discountDetailsSchema = new Schema5({
   discountId: {
     type: String,
     required: true,

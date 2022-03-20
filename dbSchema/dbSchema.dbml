@@ -230,12 +230,12 @@ Enum orderinfos{
   deliveryFee
 }
 
-Ref: userDetail.userId > sessionDetails.userId  
-Ref: userDetail.userId > userDetail.referredBy  
-Ref: userDetail.userId > userDetail.createdBy  
-Ref: userDetail.userId > userDetail.updatedBy  
-Ref: userDetail.userId > otpDetails.userId  
-Ref: userDetail.userId > userAddress.userId  
+// Ref: userDetail.userId > sessionDetails.userId  
+// Ref: userDetail.userId > userDetail.referredBy  
+// Ref: userDetail.userId > userDetail.createdBy  
+// Ref: userDetail.userId > userDetail.updatedBy  
+// Ref: userDetail.userId > otpDetails.userId  
+// Ref: userDetail.userId > userAddress.userId  
 
 
 

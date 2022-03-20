@@ -1,7 +1,7 @@
 const mongoose4 = require("mongoose");
 const Schema4 = mongoose4.Schema;
 
-const categoryDetailsSchema = new Schema1({
+const categoryDetailsSchema = new Schema4({
   categoryId: {
     type: String,
     required: true,
