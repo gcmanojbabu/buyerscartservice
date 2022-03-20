@@ -3,7 +3,7 @@ const router = require('express').Router();
 import { addProductController, getProductByIdController, getProductsBySearchController, getProductsController } from '../controllers/productController';
 import { addFeedbackController, getFeedbacksByIdController } from '../controllers/feedbackController';
 import { addCartController, getCartController, updateCartController } from '../controllers/cartController';
-import { addOrderController } from '../controllers/orderController';
+import { addOrderController, getOrdersController } from '../controllers/orderController';
 
 // product
 router.post('/add', addProductController);
@@ -22,5 +22,6 @@ router.post('/updateCart', updateCartController);
 
 // order
 router.post('/addOrder', addOrderController);
+router.post('/getOrder', getOrdersController);
 
 module.exports = router;

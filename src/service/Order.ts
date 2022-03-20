@@ -175,6 +175,63 @@ export class Order {
     }
   }
 
+  async getOrders(data: any) {
+    try {
+      console.log("inside getOrders");
+      console.log("data", data);
+      let message = [];
+      let responseMessage = {};
+      let temp = []
+
+      // get orders
+      let getOrdersData = {};
+
+      getOrdersData = {
+        ...getOrdersData,
+        userId: data.userId,
+      };
+      let getOrdersResponse = await this.getOrdersFromDB(getOrdersData, 'userId');
+      console.log("getOrdersResponse", getOrdersResponse);
+      if (!getOrdersResponse) {
+        console.log("Something went wrong in getOrdersResponse");
+        return false;
+      }
+
+      // get orderItems
+      for (let index = 0; index < getOrdersResponse.length; index++) {
+        const element = getOrdersResponse[index];
+        console.log('element', element)
+        const getOrderItems = {
+          orderId: element.orderId
+        }
+
+        const getOrderItemsResponse: any = await this.getOrderitemsFromDB(getOrderItems, 'orderId');
+        console.log("getOrderItemsResponse", getOrderItemsResponse);
+        if (!getOrderItemsResponse) {
+          console.log("Something went wrong in getOrderItemsResponse");
+          return false;
+        }
+        const temp2 = {
+          orderDetails: element,
+          OrderItems: getOrderItemsResponse
+        }
+        console.log('temp2', temp2)
+        temp.push(temp2)
+      }
+      getOrdersResponse = temp
+
+      responseMessage = getOrdersResponse
+
+      message.push(responseMessage);
+
+      return { message };
+    } catch (error) {
+      console.log(error);
+      return { message: "Error" };
+    }
+  }
+
+
   async addOrderInDB(data: any) {
     console.log("inside addOrderInDB");
     console.log("data", data);
@@ -208,6 +265,42 @@ export class Order {
       return addorderResponse;
     } catch (error) {
       console.log("orderItems not added!");
+      console.log(error);
+      return false;
+    }
+  }
+
+  async getOrdersFromDB(data, key: string = "userId") {
+    console.log("inside getOrdersFromDB");
+    console.log("data", data);
+
+    // get orders from DB
+    try {
+      const getOrdersFromDBResponse = await orderDetails.find({ [key]: data.userId });
+      console.log("getOrdersFromDBResponse", getOrdersFromDBResponse);
+      console.log("Got orders details!");
+
+      return getOrdersFromDBResponse;
+    } catch (error) {
+      console.log("Unable to got orders details!");
+      console.log(error);
+      return false;
+    }
+  }
+
+  async getOrderitemsFromDB(data, key: string = "orderId") {
+    console.log("inside getOrderitemsFromDB");
+    console.log("data", data);
+
+    // get orderitems from DB
+    try {
+      const getOrderitemsFromDBResponse = await orderItemDetails.find({ [key]: data.orderId });
+      console.log("getOrderitemsFromDBResponse", getOrderitemsFromDBResponse);
+      console.log("Got orders details!");
+
+      return getOrderitemsFromDBResponse;
+    } catch (error) {
+      console.log("Unable to got orders details!");
       console.log(error);
       return false;
     }
