@@ -1,18 +1,20 @@
 import { IConfig } from './../src/models/IConfig.model';
+const path = require('path');
 
 export const config: IConfig = {
   DBSERVICE: {
     mongoConnectionString:
-      'mongodb+srv://billingAppDev:y9MQiqzAA4YxUOjh@billingcluster.55rmy.mongodb.net/billingWebApp?retryWrites=true&w=majority'
+      'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDB?retryWrites=true&w=majority'
   },
   APP_LEVEL_CONFIG: {
-    port: 8501,
+    port: 8200,
     enableUIStaticFolder: false,
     environment: 'production',
-    whitelist: 'https://billing-indentity-service.herokuapp.com',
-    secretKey: 'aisasdjsadjoi765&^*&^asd*@!&#ashd',
-    prefixURL: '/api/v1'
-    authAppPrefixURL: '/code-shades/billing-app/identity-services/api/v1',
-
+    whitelist: '*',
+    secretKey: 'aisohd*!(*@NASJDSADasodjasdG(*@!&#ashd',
+    prefixURL: '/api/v1',
+    authAppPrefixURL: '/api/v1/auth',
+    productAppPrefixURL: '/api/v1/product',
+    rootDir: path.join(__dirname, '../')
   }
 };
