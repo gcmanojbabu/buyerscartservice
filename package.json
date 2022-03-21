@@ -7,7 +7,8 @@
     "start": "nodemon src/server.ts",
     "dev": "set TZ='IST' && concurrently \"npm start\" \"npm run client\" ",
     "client": "npm start --prefix client",
-    "build": "tsc -p ."
+    "build": "tsc -p .",
+            "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false && cd client && npm install && npm run build"
   },
   "author": "manojbabugcm@gmail.com",
   "license": "",
@@ -37,7 +38,8 @@
     "@types/morgan": "^1.9.2",
     "@types/node": "^14.14.31",
     "nodemon": "^2.0.7",
-    "ts-node-dev": "^1.1.6",
+    "ts-++
+    -dev": "^1.1.6",
     "typescript": "^4.2.4"
   }
 }
