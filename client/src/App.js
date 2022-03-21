@@ -28,7 +28,7 @@ export default function App() {
           ></Route>
           <Route path='cart' element={<CartScreen />}></Route>
           <Route path='checkout' element={<CheckoutScreen />}></Route>
-          <Route path="orders" element={<OrdersScreen />}></Route>
+          {/* <Route path="orders" element={<OrdersScreen />}></Route> */}
           <Route path='*' element={<HomeScreen />}></Route>
         </Routes>
         <FooterLayout />
