@@ -15,18 +15,18 @@ before_script:
 
 stages:
   - test
-  - production
+  - staging
 
 sast:
   stage: test
 include:
   - template: Security/SAST.gitlab-ci.yml
 
-production:
+staging:
   type: deploy
-  stage: Production
+  stage: Staging
   image: ruby:latest
   script:
     - dpl --provider=heroku --app=$HEROKU_APP_PRODUCTION --api-key=$HEROKU_API_KEY_PRODUCTION
   only:
-    - main
+    - master
