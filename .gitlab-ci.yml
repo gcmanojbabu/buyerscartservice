@@ -29,4 +29,4 @@ staging:
   script:
     - dpl --provider=heroku --app=$HEROKU_APP_PRODUCTION --api-key=$HEROKU_API_KEY_PRODUCTION
   only:
-    - master
+    - main
