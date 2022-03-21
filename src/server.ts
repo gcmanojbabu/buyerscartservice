@@ -54,6 +54,20 @@ app.use(config.APP_LEVEL_CONFIG.prefixURL, indexRouter);
 app.use(config.APP_LEVEL_CONFIG.authAppPrefixURL, authRouter);
 app.use(config.APP_LEVEL_CONFIG.productAppPrefixURL, productRouter);
 
+
+// for production routing
+if (process.env.NODE_ENV === 'production') {
+  app.use(express.static('client/build/'));
+  const path = require('path');
+  app.get('*', (req, res) => {
+    res.sendFile(
+      path.resolve(__dirname, 'client', 'build', 'index.html')
+    );
+  });
+}
+
+
+
 const PORT = process.env.PORT || config.APP_LEVEL_CONFIG.port;
 var listener = app.listen(PORT, function () {
   console.log('Server Started on port ' + listener.address().port);
