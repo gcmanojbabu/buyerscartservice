@@ -15,14 +15,14 @@ before_script:
 
 stages:
   - test
-  - main
+  - production
 
 sast:
   stage: test
 include:
   - template: Security/SAST.gitlab-ci.yml
 
-main:
+production:
   type: deploy
   stage: Production
   image: ruby:latest
