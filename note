@@ -1,0 +1,194 @@
+remove return false added for null check
+
+Getin flow
+enter p.number
+click req otp
+/auth/login api will be called
+send otp
+enter otp 
+click submit
+/auth/login api will be called
+otp verified 
+session will be created
+
+expiry
+password
+jwt
+axios
+updatedAt
+
+isConsumed is updated but return as false
+
+issue: get otp calls handleLogInSubmit
+
+Product1
+{
+    "productId": "",
+    "name": "Wood Engarving | Photo on Wood | with Carved Messages",
+    "price": 700,
+    "desc": "Gift your dear one a unique gift Made Of Natural Wood, Which Is Quite Solid With Light Wooden Pattern on the occasion of their Birthday and make it memorable. It would be a great gifting experience because this Is One Of The Most Memorable Unique Gifts. You have to just order and select from our sizes suitable to you and send your good quality photo having less shadow to us",
+    "information": {
+        "material": "wood",
+        "dimensions": "18 x 12 x 5 cm; 200 g"
+    },
+    "media": "",
+    "discountId": "",
+    "categoryId": "",
+    "status": "",
+    "relatedProductsId": "",
+    "addonDetails": "",
+    "variation": {
+        "size": [
+            {
+                "key": "small",
+                "displayName": "Small size"
+            },
+            {
+                "key": "medium",
+                "displayName": "Medium size"
+            }
+        ],
+        "colour": [
+            {
+                "key": "brown",
+                "displayName": "brown colour"
+            }
+        ]
+    },
+    "sellerId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0",
+    "userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0"
+}
+
+Products2
+{
+    "productId": "",
+    "name": "Photo Engarved Keychains | Acrylic Engarving Keychain | Customisable Photo and Messages",
+    "price": 500,
+    "desc": "Keychain with Photo and name. It'S A Cute Little Gift. This Rectangular shaped Key Ring can be personalized to include your favourite photo and name anything you like. Perfect gift for your loved ones. Keep Your Favorite Picture With You At All Times On This well Designed Personalised Keychain!.",
+    "information": {
+        "material": "plastic",
+        "dimensions": "8.89 x 6.35 x 5.08 cm; 100 g",
+        "shape": "rectangle",
+    },
+    "media": "",
+    "discountId": "",
+    "categoryId": "",
+    "status": "",
+    "relatedProductsId": "",
+    "addonDetails": "",
+    "variation": [
+        {
+            "productId": "fadsdfsadfsd-fasd-ds-fsdf",
+            "colorCode": "#fff",
+            "size": "Small",
+            "displayName":"Small with white color",
+        },
+        {
+            "productId": "",
+            "colorCode": "#fff",
+            "size": "Small",
+            "displayName":"Small with white color"
+        },
+        {
+            "productId": "",
+            "colorCode": "#fff",
+            "size": "Small",
+            "displayName":"Small with white color"
+        }
+    ],
+    "sellerId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0",
+    "userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0"
+}
+
+// get multiple products
+{
+    "productIds": [
+        {
+            "productId": "9c4eb1ef-09d2-4dde-ad24-f2533261c31a"
+        },
+        {
+            "productId": "490364d1-59ed-4bd0-8cf3-782106419fd5"
+        }
+    ],
+    "userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0"
+}
+
+onhover not working in product page
+needs to set default vallue for Colour and size
+back to top issue
+breadcrumb arrow issue in product page
+get product id from url   this.props.get.history..
+
+{
+"userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0",
+"productId": "9c4eb1ef-09d2-4dde-ad24-f2533261c31a",
+"status": "",
+"message": "Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est...",
+"rating": "3",
+"feedbackFrom": "productPage",
+"media": "",
+}
+
+{
+    productId: ''
+    colorCode: '#fff',
+    size: 'Small',
+    displayName:'Small with white color'
+}
+
+Varient issue
+productId hgdhfh-gh-fghf-ghf-dghf
+varient[{id ffdsgdfsg-d-fgf-dgfd}, {id ffdsgdfsg-d-fgf-dgfd}, {id ffdsgdfsg-d-fgf-dgfd}]
+
+
+
+Table cartDetails{
+  cartId
+  userId
+  productId
+  variationProductId
+  quantity
+  status
+  createdAt
+  updatedAt
+  createdBy
+  updatedBy
+  }
+
+
+  "variation": {
+        "size": [
+            {
+                "productId": "",
+                "name": "medium",
+                "displayName": "medium"
+            },
+            {
+                "productId": "",
+                "name": "large",
+                "displayName": "large"
+            }
+        ],
+        "colour": [
+            {
+                "productId": "",
+                "name": "black",
+                "displayName": "black",
+                "colourCode": "#000000"
+            },
+            {   
+                "productId": "",
+                "name": "transparent",
+                "displayName": "transparent",
+                "colourCode": "#FFFFFF"
+            }
+        ]
+    },
+
+needs to change class to functional compoenent
+1 interceptor 
+2 auth token and name in session storage
+3 send in header
+
+Needs to fix cart page
+
