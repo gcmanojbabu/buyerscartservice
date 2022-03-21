@@ -33,6 +33,7 @@ export default function App() {
         </Routes>
         <FooterLayout />
 
+
         {/* <Test></Test> */}
         {/* <BannerComponent></BannerComponent> */}
         {/* <HomeScreen></HomeScreen> */}
