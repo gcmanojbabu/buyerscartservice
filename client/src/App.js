@@ -11,7 +11,7 @@ import { BrowserRouter, Router, Routes, Route, Link } from 'react-router-dom';
 import ProductScreen from 'screens/ProductScreen/ProductScreen';
 import CartScreen from 'screens/CartScreen/CartScreen';
 import CheckoutScreen from 'screens/CheckoutScreen/CheckoutScreen';
-// import OrdersScreen from 'screens/OrdersScreen/OrdersScreen';
+import OrdersScreen from 'screens/OrdersScreen/OrdersScreen';
 
 export default function App() {
   return (
@@ -28,11 +28,10 @@ export default function App() {
           ></Route>
           <Route path='cart' element={<CartScreen />}></Route>
           <Route path='checkout' element={<CheckoutScreen />}></Route>
-          {/* <Route path="orders" element={<OrdersScreen />}></Route> */}
+          <Route path="orders" element={<OrdersScreen />}></Route>
           <Route path='*' element={<HomeScreen />}></Route>
         </Routes>
         <FooterLayout />
-
 
         {/* <Test></Test> */}
         {/* <BannerComponent></BannerComponent> */}

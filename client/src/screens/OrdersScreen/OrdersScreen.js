@@ -20,21 +20,11 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { useNavigate } from "react-router-dom";
 
-export default function CheckoutScreen(props) {
+export default function OrdersScreen(props) {
   const navigate = useNavigate();
-  const [cartDetails, setCartDetails] = useState([{
-    cartId: '',
-    quantity: '',
-    name: '',
-    productId: '',
-    price: '',
-    discountId: '',
-    categoryId: '',
-    status: '',
-    relatedProductsId: '',
-    addonDetails: '',
-    variation: '',
-    sellerId: '',
+  const [orderDetails, setOrderDetails] = useState([{
+    orderDetails: {},
+    OrderItems: []
   }])
   const [subtotal, setSubtotal] = useState('')
   const [deliveryFee, setDeliveryFee] = useState('')
@@ -45,43 +35,16 @@ export default function CheckoutScreen(props) {
   })
   const [isLoggedin, setIsLoggedin] = useState(true)  // from Headerlayout
 
-  const [checkoutFormObj, setCheckoutFormObj] = useState({  // from Headerlayout
-    name: '',
-    phoneNumber: '',
-    shippingAddress: '',
-    city: '',
-    zipcode: '',
-    deliveryType: 'COD',
-  })
-
   useEffect(() => {
     const fetchData = async () => {
       try {
-        // get getCartDetails
-        let temp = [];
-        console.log('getCartDetailsResponse1')
-        const getCartDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getCart/', loginFormObj)
-        console.log('getCartDetailsResponse2')
-        console.log('getCartDetailsResponse', getCartDetailsResponse)
-        getCartDetailsResponse.data.data.map((element, index) => {
-          temp.push(element)
-        })
+        // get orderDetails
+        console.log('getOrderDetailsResponse1')
+        const getOrderDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getOrder/', loginFormObj)
+        console.log('getOrderDetailsResponse2')
+        console.log('getOrderDetailsResponse', getOrderDetailsResponse)
 
-        setCartDetails(temp)
-        console.log('cartDetails', cartDetails)
-        console.log('temp', temp)
-
-        // get subtotal
-        let subtotalTemp = 0
-        let deliveryFeeTemp = 0 // from DB
-        let totalTemp = 0 // from DB
-        temp.map((element, index) => {  // change temp to cart details
-          subtotalTemp += element.price
-        })
-        totalTemp = subtotalTemp + deliveryFeeTemp
-        setSubtotal(subtotalTemp.toString())
-        setDeliveryFee(deliveryFeeTemp.toString())
-        setTotal(totalTemp.toString())
+        setOrderDetails(getOrderDetailsResponse)
 
       } catch (error) {
         console.error(error.message);
@@ -96,36 +59,62 @@ export default function CheckoutScreen(props) {
     navigate(-1) // use history or uselocation
   }
 
-  const handleCheckoutFormChange = (e) => {
-    console.log('inside handleCheckoutFormChange')
-    let tempObj = JSON.parse(JSON.stringify(checkoutFormObj))
-    tempObj[e.target.name] = e.target.value
-    setCheckoutFormObj(tempObj)
-    console.log('checkoutFormObj', checkoutFormObj)
-  }
 
-  const handleCheckoutFormSubmit = async (e) => {
-    console.log('inside handleCheckoutFormSubmit')
-    e.preventDefault();
-    let tempObj = JSON.parse(JSON.stringify(checkoutFormObj))
-    const addOrderData = {
-      userId: loginFormObj.userId,
-      name: tempObj.name,
-      phoneNumber: tempObj.phoneNumber,
-      shippingAddress: tempObj.shippingAddress,
-      city: tempObj.city,
-      zipcode: tempObj.zipcode,
-      deliveryType: tempObj.deliveryType,
-    }
-    console.log('addOrderData', addOrderData)
-    console.log('addOrderResponse1')
-    const addOrderResponse = await axios.post('http://localhost:8200/api/v1/product/addOrder/', addOrderData)
-    console.log('addOrderResponse2')
-    console.log('addOrderResponse', addOrderResponse);
-
-  }
   return (
     <>
+      {/* <!-- Order products Modal--> */}
+      <div className="modal fade" id="order-details">
+        <div className="modal-dialog modal-lg modal-dialog-scrollable">
+          <div className="modal-content">
+            <div className="modal-header">
+              <h5 className="modal-title">Order No - 34VB5540K83</h5>
+              <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div className="modal-body pb-0">
+              {/* <!-- Item--> */}
+              <div className="d-sm-flex justify-content-between mb-4 pb-3 pb-sm-2 border-bottom">
+                <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="shop-single-v1.html" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
+                  <div className="ps-sm-4 pt-2">
+                    <h3 className="product-title fs-base mb-2"><a href="shop-single-v1.html">Women Colorblock Sneakers</a></h3>
+                    <div className="fs-sm"><span className="text-muted me-2">Size:</span>8.5</div>
+                    <div className="fs-sm"><span className="text-muted me-2">Color:</span>White &amp; Blue</div>
+                    <div className="fs-lg text-accent pt-2">$154.<small>00</small></div>
+                  </div>
+                </div>
+                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                  <div className="text-muted mb-2">Quantity:</div>1
+                </div>
+                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                  <div className="text-muted mb-2">Subtotal</div>$154.<small>00</small>
+                </div>
+              </div>
+              {/* <!-- Item--> */}
+              <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom">
+                <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="shop-single-v1.html" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
+                  <div className="ps-sm-4 pt-2">
+                    <h3 className="product-title fs-base mb-2"><a href="shop-single-v1.html">TH Jeans City Backpack</a></h3>
+                    <div className="fs-sm"><span className="text-muted me-2">Brand:</span>Tommy Hilfiger</div>
+                    <div className="fs-sm"><span className="text-muted me-2">Color:</span>Khaki</div>
+                    <div className="fs-lg text-accent pt-2">$79.<small>50</small></div>
+                  </div>
+                </div>
+                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                  <div className="text-muted mb-2">Quantity:</div>1
+                </div>
+                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                  <div className="text-muted mb-2">Subtotal</div>$79.<small>50</small>
+                </div>
+              </div>
+            </div>
+            {/* <!-- Footer--> */}
+            <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
+              <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ 265</span></div>
+              <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ 22</span></div>
+              <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span className="fs-lg">₹ 297</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
       <main className="page-wrapper">
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
@@ -136,9 +125,7 @@ export default function CheckoutScreen(props) {
                   <li className="breadcrumb-item"><a className="text-nowrap" href="index.html"><i className="ci-home"></i>Home</a></li>
                   <li className="breadcrumb-item text-nowrap"><a href="shop-grid-ls.html">Shop</a>
                   </li>
-                  <li className="breadcrumb-item text-nowrap"><a href="shop-grid-ls.html">Cart</a>
-                  </li>
-                  <li className="breadcrumb-item text-nowrap active" aria-current="page">Checkout</li>
+                  <li className="breadcrumb-item text-nowrap active" aria-current="page">Order</li>
                 </ol>
               </nav>
             </div>
@@ -147,75 +134,83 @@ export default function CheckoutScreen(props) {
             </div>
           </div>
         </div>
+
         <div className="container pb-5 mb-2 mb-md-4">
           <div className="row">
-            {/* <!-- List of items--> */}
             <section className="col-lg-12">
+              {/* <!-- Orders list--> */}
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Details</h2>
                 <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#fe696a' }}
                   onClick={handleBack}><i className="ci-arrow-left me-2"></i>Continue shopping</a>
               </div>
-              <div className="rounded-3 shadow-lg mt-4 mb-5">
-                <form className="needs-validation px-3 px-sm-4 px-xl-5 pt-sm-1 pb-4 pb-sm-5" noValidate>
-                  <div className="row pb-4 pt-3">
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-name">Your name<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="text" required id="fd-name" onChange={handleCheckoutFormChange} name="name" value={checkoutFormObj.name} />
-                      <div className="invalid-feedback">Please enter your name!</div>
-                    </div>
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-phone">Phone Number<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="number" required id="fd-phone" onChange={handleCheckoutFormChange} name="phoneNumber" value={checkoutFormObj.phoneNumber} />
-                      <div className="invalid-feedback">Please enter your phone Number!</div>
-                    </div>
-                  </div>
-                  {/* <h2 className="h5 pb-3">Delivery address</h2> */}
-                  <div className="row mb-4">
-                    <div className="col-12 mb-4">
-                      <label className="form-label mb-3" htmlFor="fd-comments">Shipping Address</label>
-                      <textarea className="form-control" rows="5" id="fd-comments" onChange={handleCheckoutFormChange} name="shippingAddress" value={checkoutFormObj.shippingAddress}  ></textarea>
-                    </div>
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-address">City<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="text" placeholder="" required
-                        id="fd-address" onChange={handleCheckoutFormChange} name="city" value={checkoutFormObj.city} />
-                      <div className="invalid-feedback">Please enter city!</div>
-                    </div>
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-address">Zipcode<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="number" placeholder="" required
-                        id="fd-address" onChange={handleCheckoutFormChange} name="zipcode" value={checkoutFormObj.zipcode} />
-                      <div className="invalid-feedback">Please enter zipcode!</div>
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="col-sm-6 mb-4 mb-sm-0">
-                      <h2 className="h5 pb-2">Delivery</h2>
-                      <div className="form-check form-check-inline mb-3">
-                        <input className="form-check-input" type="radio" checked={checkoutFormObj.deliveryType === 'COD'} id="cash" onChange={handleCheckoutFormChange} name="deliveryType" value='COD' />
-                        <label className="form-check-label" htmlFor="cash">Cash on delivery</label>
-                      </div>
-                      <div className="form-check form-check-inline mb-3">
-                        <input className="form-check-input" type="radio" id="cash" disabled checked={checkoutFormObj.deliveryType === 'payOnline'} onChange={handleCheckoutFormChange} name="deliveryType" value='payOnline' />
-                        <label className="form-check-label" htmlFor="cash">Pay Online</label>
-                      </div>
-                      <button className="btn btn-primary d-block w-100 mt-3" type="submit" onClick={handleCheckoutFormSubmit}>Place Order</button>
-                    </div>
-                    <div className="col-sm-6">
-                      <div className="d-fle flex-column h-100 rounded-3 bg-secondary px-3 px-sm-4 py-4">
-                        <h2 className="h5 pb-3">Your total</h2>
-                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Subtotal:</span><span
-                          className="text-heading">₹ {subtotal}</span></div>
-                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Delivery:</span><span
-                          className="text-heading">₹ {deliveryFee}</span></div>
-                        <div className="d-flex justify-content-between fs-md mb-2"><span>Total:</span><span
-                          className="text-heading fw-medium">₹ {total}</span></div>
-                      </div>
-                    </div>
-                  </div>
-                </form>
+              <div className="table-responsive fs-md mb-4">
+                <table className="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Order #</th>
+                      <th>Date Purchased</th>
+                      <th>Status</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">34VB5540K83</a></td>
+                      <td className="py-3">May 21, 2019</td>
+                      <td className="py-3"><span className="badge bg-info m-0">Ordered</span></td>
+                      <td className="py-3">$358.75</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">78A643CD409</a></td>
+                      <td className="py-3">December 09, 2018</td>
+                      <td className="py-3"><span className="badge bg-danger m-0">Canceled</span></td>
+                      <td className="py-3"><span>$760.50</span></td>
+                    </tr>
+                    <tr>
+                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">112P45A90V2</a></td>
+                      <td className="py-3">October 15, 2018</td>
+                      <td className="py-3"><span className="badge bg-warning m-0">Delayed</span></td>
+                      <td className="py-3">$1,264.00</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">28BA67U0981</a></td>
+                      <td className="py-3">July 19, 2018</td>
+                      <td className="py-3"><span className="badge bg-success m-0">Delivered</span></td>
+                      <td className="py-3">$198.35</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">502TR872W2</a></td>
+                      <td className="py-3">April 04, 2018</td>
+                      <td className="py-3"><span className="badge bg-success m-0">Delivered</span></td>
+                      <td className="py-3">$2,133.90</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">47H76G09F33</a></td>
+                      <td className="py-3">March 30, 2018</td>
+                      <td className="py-3"><span className="badge bg-success m-0">Delivered</span></td>
+                      <td className="py-3">$86.40</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
+              {/* <!-- Pagination--> */}
+              <nav className="d-flex justify-content-between pt-2" aria-label="Page navigation">
+                <ul className="pagination">
+                  <li className="page-item"><a className="page-link" href="#"><i className="ci-arrow-left me-2"></i>Prev</a></li>
+                </ul>
+                <ul className="pagination">
+                  <li className="page-item d-sm-none"><span className="page-link page-link-static">1 / 5</span></li>
+                  <li className="page-item active d-none d-sm-block" aria-current="page"><span className="page-link">1<span className="visually-hidden">(current)</span></span></li>
+                  <li className="page-item d-none d-sm-block"><a className="page-link" href="#">2</a></li>
+                  <li className="page-item d-none d-sm-block"><a className="page-link" href="#">3</a></li>
+                  <li className="page-item d-none d-sm-block"><a className="page-link" href="#">4</a></li>
+                  <li className="page-item d-none d-sm-block"><a className="page-link" href="#">5</a></li>
+                </ul>
+                <ul className="pagination">
+                  <li className="page-item"><a className="page-link" href="#" aria-label="Next">Next<i className="ci-arrow-right ms-2"></i></a></li>
+                </ul>
+              </nav>
             </section>
           </div>
         </div >

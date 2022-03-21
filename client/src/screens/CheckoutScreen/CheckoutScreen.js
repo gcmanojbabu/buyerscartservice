@@ -207,7 +207,7 @@ export default function CheckoutScreen(props) {
                         <h2 className="h5 pb-3">Your total</h2>
                         <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Subtotal:</span><span
                           className="text-heading">₹ {subtotal}</span></div>
-                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Delivery:</span><span
+                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Delivery Fee:</span><span
                           className="text-heading">₹ {deliveryFee}</span></div>
                         <div className="d-flex justify-content-between fs-md mb-2"><span>Total:</span><span
                           className="text-heading fw-medium">₹ {total}</span></div>
