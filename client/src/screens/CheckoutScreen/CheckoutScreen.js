@@ -93,7 +93,7 @@ export default function CheckoutScreen(props) {
 
   const handleBack = () => {
     console.log('inside handleBack')
-    navigate(-1) // use history or uselocation
+    navigate(-1)
   }
 
   const handleCheckoutFormChange = (e) => {
