@@ -57,7 +57,7 @@ export class Order {
       let temp = 0
       await getCartResponse.map((element, index) => {
         console.log('element', element)
-        subtotal += element.price
+        subtotal = subtotal + (element.price * Number(element.quantity))
       })
       total = subtotal + deliveryFee
 

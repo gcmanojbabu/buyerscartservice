@@ -63,7 +63,7 @@ export default function CartScreen(props) {
         // get subtotal
         let subtotalTemp = 0
         temp.map((element, index) => {  // change temp to cart details
-          subtotalTemp += element.price
+          subtotalTemp = subtotalTemp + (element.price * Number(element.quantity))
         })
         setSubtotal(subtotalTemp.toString())
 

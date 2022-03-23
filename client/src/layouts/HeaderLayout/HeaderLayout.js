@@ -250,10 +250,10 @@ export default class HeaderLayout extends Component {
             <div className="navbar navbar-expand-lg navbar-light">
               <div className="container">
                 <Link className="navbar-brand d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/"}  >
-                  <img src='/img/logo-dark.png' width="142" alt="Cartzilla" />
+                  <img src='/img/logo-dark.png' width="142" alt="BuyersCart" />
                 </Link>
                 <Link className="navbar-brand d-sm-none me-2" to={"/"}  >
-                  <img src="img/logo-icon.png" width="74" alt="Cartzilla" />
+                  <img src="img/logo-icon.png" width="74" alt="BuyersCart" />
                 </Link>
                 {/* <!-- Search--> */}
                 <div className="input-group d-none d-lg-flex flex-nowrap mx-4">

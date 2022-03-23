@@ -44,8 +44,7 @@ export default function OrdersScreen(props) {
         console.log('getOrderDetailsResponse2')
         console.log('getOrderDetailsResponse', getOrderDetailsResponse)
 
-        setOrderDetails(getOrderDetailsResponse)
-
+        setOrderDetails(getOrderDetailsResponse.data.data)
       } catch (error) {
         console.error(error.message);
       }
@@ -56,65 +55,13 @@ export default function OrdersScreen(props) {
 
   const handleBack = () => {
     console.log('inside handleBack')
-    navigate(-1) // use history or uselocation
+    console.log('orderDetails', orderDetails)
+    // navigate(-1) // uncomment
   }
-
 
   return (
     <>
-      {/* <!-- Order products Modal--> */}
-      <div className="modal fade" id="order-details">
-        <div className="modal-dialog modal-lg modal-dialog-scrollable">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h5 className="modal-title">Order No - 34VB5540K83</h5>
-              <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div className="modal-body pb-0">
-              {/* <!-- Item--> */}
-              <div className="d-sm-flex justify-content-between mb-4 pb-3 pb-sm-2 border-bottom">
-                <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="shop-single-v1.html" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
-                  <div className="ps-sm-4 pt-2">
-                    <h3 className="product-title fs-base mb-2"><a href="shop-single-v1.html">Women Colorblock Sneakers</a></h3>
-                    <div className="fs-sm"><span className="text-muted me-2">Size:</span>8.5</div>
-                    <div className="fs-sm"><span className="text-muted me-2">Color:</span>White &amp; Blue</div>
-                    <div className="fs-lg text-accent pt-2">$154.<small>00</small></div>
-                  </div>
-                </div>
-                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                  <div className="text-muted mb-2">Quantity:</div>1
-                </div>
-                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                  <div className="text-muted mb-2">Subtotal</div>$154.<small>00</small>
-                </div>
-              </div>
-              {/* <!-- Item--> */}
-              <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom">
-                <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="shop-single-v1.html" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
-                  <div className="ps-sm-4 pt-2">
-                    <h3 className="product-title fs-base mb-2"><a href="shop-single-v1.html">TH Jeans City Backpack</a></h3>
-                    <div className="fs-sm"><span className="text-muted me-2">Brand:</span>Tommy Hilfiger</div>
-                    <div className="fs-sm"><span className="text-muted me-2">Color:</span>Khaki</div>
-                    <div className="fs-lg text-accent pt-2">$79.<small>50</small></div>
-                  </div>
-                </div>
-                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                  <div className="text-muted mb-2">Quantity:</div>1
-                </div>
-                <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                  <div className="text-muted mb-2">Subtotal</div>$79.<small>50</small>
-                </div>
-              </div>
-            </div>
-            {/* <!-- Footer--> */}
-            <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
-              <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ 265</span></div>
-              <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ 22</span></div>
-              <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span className="fs-lg">₹ 297</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+
       <main className="page-wrapper">
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
@@ -155,42 +102,50 @@ export default function OrdersScreen(props) {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">34VB5540K83</a></td>
-                      <td className="py-3">May 21, 2019</td>
-                      <td className="py-3"><span className="badge bg-info m-0">Ordered</span></td>
-                      <td className="py-3">$358.75</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">78A643CD409</a></td>
-                      <td className="py-3">December 09, 2018</td>
-                      <td className="py-3"><span className="badge bg-danger m-0">Canceled</span></td>
-                      <td className="py-3"><span>$760.50</span></td>
-                    </tr>
-                    <tr>
-                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">112P45A90V2</a></td>
-                      <td className="py-3">October 15, 2018</td>
-                      <td className="py-3"><span className="badge bg-warning m-0">Delayed</span></td>
-                      <td className="py-3">$1,264.00</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">28BA67U0981</a></td>
-                      <td className="py-3">July 19, 2018</td>
-                      <td className="py-3"><span className="badge bg-success m-0">Delivered</span></td>
-                      <td className="py-3">$198.35</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">502TR872W2</a></td>
-                      <td className="py-3">April 04, 2018</td>
-                      <td className="py-3"><span className="badge bg-success m-0">Delivered</span></td>
-                      <td className="py-3">$2,133.90</td>
-                    </tr>
-                    <tr>
-                      <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">47H76G09F33</a></td>
-                      <td className="py-3">March 30, 2018</td>
-                      <td className="py-3"><span className="badge bg-success m-0">Delivered</span></td>
-                      <td className="py-3">$86.40</td>
-                    </tr>
+                    {orderDetails.map((element, index) => {
+                      return <tr key={index}>
+                        {/* <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href="#order-details" data-bs-toggle="modal">{index + 1}</a></td> */}
+                        <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href={'#' + 'order-details' + index} data-bs-toggle="modal">{index + 1}</a></td>
+                        <td className="py-3">{moment(element.orderDetails.createdAt).format('DD MMM YYYY, h:mm a')}</td>
+                        <td className="py-3"><span className="badge bg-info m-0">{element.orderDetails.status === 'CREATED' ? 'Ordered' : element.orderDetails.status}</span></td>
+                        <td className="py-3">₹ {element?.orderDetails?.Amount?.total}</td>
+                        <td className="modal fade" id={'order-details' + index}>
+                          <div className="modal-dialog modal-lg modal-dialog-scrollable">
+                            <div className="modal-content">
+                              <div className="modal-header">
+                                <h5 className="modal-title">Order No - 34VB5540K83</h5>
+                                <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <div className="modal-body pb-0">
+                                {/* <!-- Item--> */}
+                                {element.OrderItems.map((OrderItemsElement, index2) => {
+                                  return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2}>
+                                    <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="#" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
+                                      <div className="ps-sm-4 pt-2">
+                                        <h3 className="product-title fs-base mb-2"><a href="#">{OrderItemsElement.productId}</a></h3>
+                                        <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
+                                      </div>
+                                    </div>
+                                    <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                                      <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
+                                    </div>
+                                    <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                                      <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
+                                    </div>
+                                  </div>
+                                })}
+                              </div>
+                              {/* <!-- Footer--> */}
+                              <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
+                                <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ {element?.orderDetails?.Amount?.subtotal}</span></div>
+                                <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ {element?.orderDetails?.Amount?.deliveryFee}</span></div>
+                                <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span className="fs-lg">₹ {element?.orderDetails?.Amount?.total}</span></div>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    })}
                   </tbody>
                 </table>
               </div>
