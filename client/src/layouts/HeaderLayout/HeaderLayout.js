@@ -1,9 +1,9 @@
 import React, { Component } from "react";
-import Background from "assets/img/intro/intro-hero.jpg";
-import slide01 from "assets/img/grocery/slider/slide01.jpg";
-import slide02 from "assets/img/grocery/slider/slide02.jpg";
-import steps01 from "assets/img/grocery/steps/01.png";
-import product01 from "assets/img/grocery/catalog/01.jpg";
+// import Background from "assets/img/intro/intro-hero.jpg";
+// import slide01 from "assets/img/grocery/slider/slide01.jpg";
+// import slide02 from "assets/img/grocery/slider/slide02.jpg";
+// import steps01 from "assets/img/grocery/steps/01.png";
+// import product01 from "assets/img/grocery/catalog/01.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 import LoginScreen from "screens/LoginScreen/LoginScreen";
@@ -11,6 +11,7 @@ import HomeScreen from "screens/HomeScreen/HomeScreen";
 import { Grid, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
+import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
 
 export default class HeaderLayout extends Component {
 
@@ -250,10 +251,10 @@ export default class HeaderLayout extends Component {
             <div className="navbar navbar-expand-lg navbar-light">
               <div className="container">
                 <Link className="navbar-brand d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/"}  >
-                  <img src='/img/logo-dark.png' width="142" alt="BuyersCart" />
+                  <img src={BuyersCartlogo1} width="142" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
                 </Link>
                 <Link className="navbar-brand d-sm-none me-2" to={"/"}  >
-                  <img src="img/logo-icon.png" width="74" alt="BuyersCart" />
+                  <img src={BuyersCartlogo1} width="74" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
                 </Link>
                 {/* <!-- Search--> */}
                 <div className="input-group d-none d-lg-flex flex-nowrap mx-4">
@@ -261,16 +262,16 @@ export default class HeaderLayout extends Component {
                   <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" />
                   <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
                     <option>All categories</option>
-                    <option>Computers</option>
-                    <option>Smartphones</option>
-                    <option>TV, Video, Audio</option>
-                    <option>Cameras</option>
-                    <option>Headphones</option>
-                    <option>Wearables</option>
-                    <option>Printers</option>
-                    <option>Video Games</option>
-                    <option>Home Music</option>
-                    <option>Data Storage</option>
+                    {/* <option>Computers</option>
+                      <option>Smartphones</option>
+                      <option>TV, Video, Audio</option>
+                      <option>Cameras</option>
+                      <option>Headphones</option>
+                      <option>Wearables</option>
+                      <option>Printers</option>
+                      <option>Video Games</option>
+                      <option>Home Music</option>
+                      <option>Data Storage</option> */}
                   </select>
                 </div>
                 {/* <!-- Toolbar--> */}
@@ -296,12 +297,12 @@ export default class HeaderLayout extends Component {
                       <i className="navbar-tool-icon ci-search"></i>
                     </div>
                   </a>
-                  <a className="navbar-tool d-none d-lg-flex" href="#">
+                  {/* <a className="navbar-tool d-none d-lg-flex" href="#">
                     <span className="navbar-tool-tooltip">Wishlist</span>
                     <div className="navbar-tool-icon-box">
                       <i className="navbar-tool-icon ci-heart"></i>
                     </div>
-                  </a>
+                  </a> */}
                   <a
                     className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
                     href="#signin-modal"
@@ -328,10 +329,10 @@ export default class HeaderLayout extends Component {
                       <span className="navbar-tool-label">3</span>
                       <i className="navbar-tool-icon ci-cart"></i>
                     </Link>
-                    <Link to={"/cart"} className="navbar-tool-text">
-                      <small>My Cart</small>$25.00
-                    </Link>
-                    <div className="dropdown-menu dropdown-menu-end">
+                    {/* <Link to={"/cart"} className="navbar-tool-text">
+                      My Cart
+                    </Link> */}
+                    {/* <div className="dropdown-menu dropdown-menu-end">
                       <div
                         className="widget widget-cart px-3 pt-2 pb-3"
                         style={{ width: "20rem" }}
@@ -451,7 +452,7 @@ export default class HeaderLayout extends Component {
                           </a>
                         </div>
                       </div>
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>

@@ -1,9 +1,10 @@
 import React, { Component } from "react";
 import Background from "assets/img/intro/intro-hero.jpg";
-import slide01 from "assets/img/grocery/slider/slide01.jpg";
-import slide02 from "assets/img/grocery/slider/slide02.jpg";
+import slide01 from "assets/img/slider/slide01.jpg";
+import slide02 from "assets/img/slider/slide02.jpg";
+import slide022 from "assets/img/slider/slide022.jpg";
 import steps01 from "assets/img/grocery/steps/01.png";
-import product01 from "assets/img/grocery/catalog/01.jpg";
+// import product01 from "assets/img/grocery/catalog/01.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 import LoginScreen from "screens/LoginScreen/LoginScreen";
@@ -24,11 +25,45 @@ export default class HomeScreen extends Component {
               {/* <!-- Content--> */}
               {/* <!-- Slider--> */}
 
+              <div className="card" data-background="image" style={{
+                backgroundImage: `url(${slide022})`,
+                backgroundPosition: 'right',
+                backgroundSize: 'cover',
+                backgroundRepeat: 'no-repeat',
+                height: '500px'
+              }}>
+                <div className="card-body">
+                  <div
+                    className="rounded-3 px-md-5 text-center text-xl-start"
+                  // style={{ backgroundColor: "#59c879" }}
+                  >
+                    <div
+                      className="d-xl-flex justify-content-between align-items-center px-4 px-sm-5 mx-auto"
+                      style={{ maxWidth: "1226px" }}
+                    >
+                      <div
+                        className="py-5 me-xl-4 mx-auto mx-xl-0"
+                        style={{ maxWidth: "1200px" }}
+                      >
+                        <h2 className="h1 text-light">
+                          Get products directly from rural manufacturers
+                        </h2>
+                        <p className="text-light pb-4">
+                        </p>
+                        <h5 className="text-light pb-3">
+                          Take a look at Customisable gift and etc.
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
               {/* carousel */}
-              <div id="carouselExampleInterval" className="carousel slide carousel-fade" data-ride="carousel">
+              {/* <div id="carouselExampleInterval" className="carousel slide carousel-fade" data-ride="carousel">
                 <div className="carousel-inner">
                   <div className="carousel-item active" data-interval="10000">
-                    {/* <!-- Slide 1--> */}
+
                     <div>
                       <div
                         className="rounded-3 px-md-5 text-center text-xl-start"
@@ -87,7 +122,6 @@ export default class HomeScreen extends Component {
                     </div>
                   </div>
                   <div className="carousel-item" data-interval="2000">
-                    {/* <!-- Slide 2--> */}
                     <div>
                       <div
                         className="rounded-3 px-md-5 text-center text-xl-start"
@@ -154,7 +188,7 @@ export default class HomeScreen extends Component {
                   <span className="carousel-control-next-icon" aria-hidden="true"></span>
                   <span className="sr-only">Next</span>
                 </a>
-              </div>
+              </div> */}
 
               {/* <!-- How it works--> */}
               <section className="container pt-4 mb-4 mb-md-5">
@@ -203,8 +237,7 @@ export default class HomeScreen extends Component {
                             alt="Grocery collected"
                           />
                           <p className="mb-3 pt-1">
-                            A personal assistant collects the products from your
-                            list
+                            Manufacturer collects the products from your list
                           </p>
                         </div>
                       </div>

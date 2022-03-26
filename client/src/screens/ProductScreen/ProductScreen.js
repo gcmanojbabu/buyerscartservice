@@ -232,7 +232,9 @@ export default class ProductScreen extends Component {
                             <a className="product-gallery-thumblist-item" href="#third"><img src={product03} alt="Product thumb" /></a>
                             <a className="product-gallery-thumblist-item" href="#fourth"><img src={product04} alt="Product thumb" /></a>
                             <a className="product-gallery-thumblist-item video-item" href="https://www.youtube.com/watch?v=nrQevwouWn0">
-                              <div className="product-gallery-thumblist-item-text"><i className="ci-video"></i>Video</div></a></div>
+                              <div className="product-gallery-thumblist-item-text"><i className="ci-video"></i>Video</div>
+                            </a>
+                          </div>
                         </div>
                       </div>
                       {/* <!-- Product details--> */}
@@ -267,7 +269,7 @@ export default class ProductScreen extends Component {
                           </div>
                           <div className="d-flex mb-4">
                             {/* <div className="w-100 me-3"> */}
-                            <button className="btn btn-secondary d-block w-100" type="button"><i className="ci-heart fs-lg me-2"></i><span className='d-none d-sm-inline'>Add to </span>Wishlist</button>
+                            {/* <button className="btn btn-secondary d-block w-100" type="button"><i className="ci-heart fs-lg me-2"></i><span className='d-none d-sm-inline'>Add to </span>Wishlist</button> */}
                             {/* </div> */}
                           </div>
                         </div>

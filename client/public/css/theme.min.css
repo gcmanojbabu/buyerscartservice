@@ -1961,6 +1961,8 @@ progress {
   color: #7d879c;
 }
 .form-control {
+  /* height hard coded */
+  height: 44.5px;
   display: block;
   width: 100%;
   padding: 0.625rem 1rem;

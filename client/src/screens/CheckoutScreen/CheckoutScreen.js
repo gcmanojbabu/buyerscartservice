@@ -51,7 +51,7 @@ export default function CheckoutScreen(props) {
     shippingAddress: '',
     city: '',
     zipcode: '',
-    deliveryType: 'COD',
+    deliveryType: 'payOnline',
   })
 
   useEffect(() => {
@@ -193,12 +193,12 @@ export default function CheckoutScreen(props) {
                     <div className="col-sm-6 mb-4 mb-sm-0">
                       <h2 className="h5 pb-2">Delivery</h2>
                       <div className="form-check form-check-inline mb-3">
-                        <input className="form-check-input" type="radio" checked={checkoutFormObj.deliveryType === 'COD'} id="cash" onChange={handleCheckoutFormChange} name="deliveryType" value='COD' />
-                        <label className="form-check-label" htmlFor="cash">Cash on delivery</label>
+                        <input className="form-check-input" type="radio" id="cash" checked={checkoutFormObj.deliveryType === 'payOnline'} onChange={handleCheckoutFormChange} name="deliveryType" value='payOnline' />
+                        <label className="form-check-label" htmlFor="cash">Pay Online</label>
                       </div>
                       <div className="form-check form-check-inline mb-3">
-                        <input className="form-check-input" type="radio" id="cash" disabled checked={checkoutFormObj.deliveryType === 'payOnline'} onChange={handleCheckoutFormChange} name="deliveryType" value='payOnline' />
-                        <label className="form-check-label" htmlFor="cash">Pay Online</label>
+                        <input className="form-check-input" type="radio" disabled checked={checkoutFormObj.deliveryType === 'COD'} id="cash" onChange={handleCheckoutFormChange} name="deliveryType" value='COD' />
+                        <label className="form-check-label" htmlFor="cash">Cash on delivery</label>
                       </div>
                       <button className="btn btn-primary d-block w-100 mt-3" type="submit" onClick={handleCheckoutFormSubmit}>Place Order</button>
                     </div>

@@ -4,6 +4,7 @@ import { addProductController, getProductByIdController, getProductsBySearchCont
 import { addFeedbackController, getFeedbacksByIdController } from '../controllers/feedbackController';
 import { addCartController, getCartController, updateCartController } from '../controllers/cartController';
 import { addOrderController, getOrdersController } from '../controllers/orderController';
+import { imageController } from '../controllers/ImageController';
 
 // product
 router.post('/add', addProductController);
@@ -23,5 +24,8 @@ router.post('/updateCart', updateCartController);
 // order
 router.post('/addOrder', addOrderController);
 router.post('/getOrder', getOrdersController);
+
+// image
+router.post('/image', imageController);
 
 module.exports = router;

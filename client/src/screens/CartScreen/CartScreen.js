@@ -170,7 +170,7 @@ export default function CartScreen(props) {
                     <h2 className="h6 mb-3 pb-1">Subtotal</h2>
                     <h3 className="fw-normal">₹ {subtotal}</h3>
                   </div>
-                  <div className="mb-3 mb-4">
+                  {/* <div className="mb-3 mb-4">
                     <label className="form-label mb-3" htmlFor="order-comments"><span
                       className="badge bg-info fs-xs me-2">Note</span><span className="fw-medium">Additional
                         comments</span></label>
@@ -235,7 +235,8 @@ export default function CartScreen(props) {
                         </div>
                       </div>
                     </div>
-                  </div><a className="btn btn-primary btn-shadow d-block w-100 mt-4" href="checkout-details.html"><i
+                  </div> */}
+                  <a className="btn btn-primary btn-shadow d-block w-100 mt-4" href="checkout-details.html"><i
                     className="ci-card fs-lg me-2"></i>Proceed to Checkout</a>
                 </div>
               </div>
