@@ -1,5 +1,5 @@
 import React, { Component, useState } from "react";
-// import Background from "assets/img/intro/intro-hero.jpg";
+// // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/grocery/slider/slide01.jpg";
 // import slide02 from "assets/img/grocery/slider/slide02.jpg";
 // import steps01 from "assets/img/grocery/steps/01.png";
@@ -29,7 +29,10 @@ export default function FooterLayout(props) {
     <>
       <div>
         {/* <!-- Footer--> */}
-        <footer className="footer  pt-5" style={{ backgroundColor: '#353c46' }}>
+        <footer className="footer  pt-5" style={{
+          backgroundColor: '#353c46',
+          // marginTop: 'auto'
+        }}>
           <div className="px-lg-3 pt-2 pb-4">
             <div className="mx-auto px-3 justify-content-between" style={{ maxWidth: "80rem" }}>
               <div className="row">

@@ -14,7 +14,6 @@ import { Feedback } from "../service/Feedback";
 
 export async function addFeedbackController(req: Request, res: Response, next: NextFunction) {
   const addFeedbackRequest = req.body;
-  console.log('req.params.productId', req.params.productId)
   console.log('addFeedbackRequest', addFeedbackRequest)
   const addFeedbackResponse = await new Feedback().addFeedback(addFeedbackRequest);
 

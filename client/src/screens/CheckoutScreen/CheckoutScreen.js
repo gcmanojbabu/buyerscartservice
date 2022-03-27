@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Background from "assets/img/intro/intro-hero.jpg";
+// import Background from "assets/img/intro/intro-hero.jpg";
 import slide01 from "assets/img/grocery/slider/slide01.jpg";
 import slide02 from "assets/img/grocery/slider/slide02.jpg";
 import steps01 from "assets/img/grocery/steps/01.png";
@@ -153,8 +153,8 @@ export default function CheckoutScreen(props) {
             <section className="col-lg-12">
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Details</h2>
-                <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#fe696a' }}
-                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Continue shopping</a>
+                <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
+                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</a>
               </div>
               <div className="rounded-3 shadow-lg mt-4 mb-5">
                 <form className="needs-validation px-3 px-sm-4 px-xl-5 pt-sm-1 pb-4 pb-sm-5" noValidate>

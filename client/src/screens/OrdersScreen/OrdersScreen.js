@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Background from "assets/img/intro/intro-hero.jpg";
+// import Background from "assets/img/intro/intro-hero.jpg";
 import slide01 from "assets/img/grocery/slider/slide01.jpg";
 import slide02 from "assets/img/grocery/slider/slide02.jpg";
 import steps01 from "assets/img/grocery/steps/01.png";
@@ -88,8 +88,8 @@ export default function OrdersScreen(props) {
               {/* <!-- Orders list--> */}
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Details</h2>
-                <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#fe696a' }}
-                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Continue shopping</a>
+                <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
+                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</a>
               </div>
               <div className="table-responsive fs-md mb-4">
                 <table className="table table-hover mb-0">

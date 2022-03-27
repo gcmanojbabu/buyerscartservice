@@ -12,6 +12,7 @@ import ProductScreen from 'screens/ProductScreen/ProductScreen';
 import CartScreen from 'screens/CartScreen/CartScreen';
 import CheckoutScreen from 'screens/CheckoutScreen/CheckoutScreen';
 import OrdersScreen from 'screens/OrdersScreen/OrdersScreen';
+import ProductScreenTest from 'screens/ProductScreen/ProductScreenTest';
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
           <Route path='cart' element={<CartScreen />}></Route>
           <Route path='checkout' element={<CheckoutScreen />}></Route>
           <Route path="orders" element={<OrdersScreen />}></Route>
+          <Route path="image" element={<ProductScreenTest />}></Route>
           <Route path='*' element={<HomeScreen />}></Route>
         </Routes>
         <FooterLayout />

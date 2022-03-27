@@ -11,54 +11,24 @@ var privateKey = fs.readFileSync("certificates/jwt/private.key");
 import { checkUserExist } from "./authController";
 import { JwtToken } from "../service/jwt";
 import { Feedback } from "../service/Feedback";
+import { HandleImage } from "../service/HandleImage";
+const multer = require("multer");
+const upload = multer({ dest: "public/files" });
 
 export async function imageController(req: Request, res: Response, next: NextFunction) {
   const addFeedbackRequest = req.body;
-  console.log('req.params.productId', req.params.productId)
-  console.log('addFeedbackRequest', addFeedbackRequest)
-  const addFeedbackResponse = await new Feedback().addFeedback(addFeedbackRequest);
+  console.log('req', req)
+  console.log('req.body', req.body)
+  // console.log('req.file', req.file)
+  // console.log('addFeedbackRequest', addFeedbackRequest)
+  const addFeedbackResponse = await new HandleImage().addImage(addFeedbackRequest);
+  // console.log(req.file)
+  upload.single("myFile"), (req, res) => {
+    // Stuff to be added later
+    console.log(req.file);
+    console.log('req.file', req.file)
+  }
+
 
   res.status(200).send({ status: "Success", addFeedbackResponse });
 }
-
-// export async function getFeedbacksByIdController(req: Request, res: Response, next: NextFunction) {
-//   console.log('inside getFeedbacksByIdController')
-//   console.log('req.params.productId', req.params.productId)
-//   const getFeedbackByIdRequest = {
-//     productId: req.params.productId
-//   }
-
-//   const getFeedbacksByIdResponse = await new Feedback().getFeedbacks(getFeedbackByIdRequest);
-//   console.log('getFeedbacksByIdResponse', getFeedbacksByIdResponse)
-//   try {
-//     let responseData: any = getFeedbacksByIdResponse;
-//     console.log('responseData', responseData)
-
-//     console.log('token.message[0].getFeedbacksResponse', responseData.message[0].getFeedbacksResponse);
-//     responseData = responseData.message[0].getFeedbacksResponse
-//     console.log('responseData2', responseData)
-
-//     let temp = []
-//     responseData.forEach((element, index) => {
-//       element = {
-//         feedbackId: element.feedbackId,
-//         userId: element.userId,
-//         productId: element.productId,
-//         status: element.status,
-//         message: element.message,
-//         rating: element.rating,
-//         media: element.media,
-//         createdAt: element.createdAt,
-//       }
-//       console.log('element', element)
-//       temp.push(element)
-//     })
-//     responseData = temp
-
-//     res.status(200).send({ status: "Success", data: responseData, message: 'got Feedback details successfully' });
-//   }
-//   catch (error) {
-//     console.log(error);
-//     res.status(500).send({ status: "Error" });
-//   }
-// }

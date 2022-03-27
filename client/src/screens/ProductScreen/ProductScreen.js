@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import Background from "assets/img/intro/intro-hero.jpg";
+// import Background from "assets/img/intro/intro-hero.jpg";
 import slide01 from "assets/img/grocery/slider/slide01.jpg";
 import slide02 from "assets/img/grocery/slider/slide02.jpg";
 import steps01 from "assets/img/grocery/steps/01.png";
@@ -193,18 +193,16 @@ export default class ProductScreen extends Component {
                 <nav aria-label="breadcrumb">
                   <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: 'unset' }}>
                     <li className="breadcrumb-item"><a className="text-nowrap" href="index.html"><i className="ci-home"></i>Home</a></li>
-                    <li className="breadcrumb-item text-nowrap"><a href="#">Shop</a>
-                    </li>
-                    <li className="breadcrumb-item text-nowrap active" aria-current="page">Product Page v.2</li>
+                    <li className="breadcrumb-item text-nowrap active" aria-current="page">Shop</li>
                   </ol>
                 </nav>
               </div>
               <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
                 <h1 className="h3 text-light mb-2">{productDetails.name}</h1>
-                <div>
+                {/* <div>
                   <div className="star-rating"><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star"></i>
                   </div><span className="d-inline-block fs-sm text-white opacity-70 align-middle mt-1 ms-1">74 Reviews</span>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -264,8 +262,8 @@ export default class ProductScreen extends Component {
 
                           <div className="d-flex align-items-center pt-2 pb-4">
                             {productDetails.status !== 'NOTAVAILABLE' ?
-                              <button className="btn btn-primary btn-shadow d-block w-100" type="button"><i className="ci-cart fs-lg me-2"></i>Add to Cart</button> :
-                              <button className="btn btn-primary btn-shadow d-block w-100" disabled type="button"><i className="ci-cart fs-lg me-2"></i>Add to Cart</button>}
+                              <button className="btn btn-primary d-block w-100" type="button"><i className="ci-cart fs-lg me-2"></i>Add to Cart</button> :
+                              <button className="btn btn-primary d-block w-100" disabled type="button"><i className="ci-cart fs-lg me-2"></i>Add to Cart</button>}
                           </div>
                           <div className="d-flex mb-4">
                             {/* <div className="w-100 me-3"> */}
@@ -424,7 +422,7 @@ export default class ProductScreen extends Component {
                                   <textarea className="form-control" rows="6" required id="review-text" name="message" value={feedbackFormObj.message} onChange={this.handleFeedbackChange}></textarea>
                                   <div className="invalid-feedback">Please write a review!</div>
                                 </div>
-                                <button className="btn btn-primary btn-shadow d-block w-100" type="submit" onClick={this.handleFeedbackSubmit} >Submit a Review</button>
+                                <button className="btn btn-primary d-block w-100" type="submit" onClick={this.handleFeedbackSubmit} >Submit a Review</button>
                               </Form>
                             </div>
                           </div>

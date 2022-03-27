@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-// import Background from "assets/img/intro/intro-hero.jpg";
+// // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/grocery/slider/slide01.jpg";
 // import slide02 from "assets/img/grocery/slider/slide02.jpg";
 // import steps01 from "assets/img/grocery/steps/01.png";
@@ -235,7 +235,7 @@ export default class HeaderLayout extends Component {
 
                     <div className="container">
                       <div className="row">
-                        <button className="btn btn-primary btn-shadow d-block w-100" type="submit" onClick={this.handleLogInSubmit} > Submit </button>
+                        <button className="btn btn-primary d-block w-100" type="submit" onClick={this.handleLogInSubmit} > Submit </button>
                       </div>
                     </div>
                     {/* </form> */}
@@ -259,7 +259,7 @@ export default class HeaderLayout extends Component {
                 {/* <!-- Search--> */}
                 <div className="input-group d-none d-lg-flex flex-nowrap mx-4">
                   <i className="ci-search position-absolute top-50 start-0 translate-middle-y ms-3"></i>
-                  <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" />
+                  <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} />
                   <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
                     <option>All categories</option>
                     {/* <option>Computers</option>
