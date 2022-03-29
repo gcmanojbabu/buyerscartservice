@@ -36,6 +36,7 @@ export default class HeaderLayout extends Component {
       },
       errors: {},
       dataFromApi: {},
+      searchTerm: '',
     }
   }
 
@@ -142,6 +143,15 @@ export default class HeaderLayout extends Component {
 
     console.log('loggedout');
   }
+
+  handleSearchChange = (e) => {
+    const tempObj = this.state.loginFormObj;
+    tempObj[e.target.name] = e.target.value;
+
+    this.setState({ loginFormObj: tempObj })
+    console.log(tempObj);
+  }
+
   render() {
     const { loginFormObj } = this.state;
     const { errors } = this.state;

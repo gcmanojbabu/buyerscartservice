@@ -245,11 +245,11 @@ export class ProductDetails {
     // get products from DB
     try {
 
-      const getProductsFromDBResponse = await productDetails.find({
-        tags: {
-          "$in": data.searchTerm //FIXME:  needs to search
-        }
-      });
+      // const getProductsFromDBResponse = await productDetails.find({ "name": { $regex: data.searchTerm } });
+      const getProductsFromDBResponse = await productDetails.find(
+        { $or: [{ name: { $regex: data.searchTerm } }, { desc: { $regex: data.searchTerm } }, { $caseSensitive: false }] }
+      );
+
       console.log("getProductsFromDBResponse", getProductsFromDBResponse);
       console.log("Got products details!");
 

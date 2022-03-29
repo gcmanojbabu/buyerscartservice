@@ -36,7 +36,7 @@ export default function ProductsListScreen() { // to arrow
         let temp = [];
         console.log('productsDetailsResponse1')
         const productsDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getBySearch/', {
-          "searchTerm": "Keychains",
+          "searchTerm": "keychain", // TODO: from search bar
           "userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0"
         })
         console.log('productsDetailsResponse2')
@@ -109,37 +109,11 @@ export default function ProductsListScreen() { // to arrow
                       <option>Popularity</option>
                       <option>Low - Hight Price</option>
                       <option>High - Low Price</option>
-                      <option>Average Rating</option>
-                      <option>A - Z Order</option>
-                      <option>Z - A Order</option>
                     </select>
                     <span className="fs-sm text-light opacity-75 text-nowrap ms-2 d-none d-md-block">
                       of 287 products
                     </span>
                   </div>
-                </div>
-                <div className="d-flex pb-3">
-                  <a className="nav-link-style nav-link-light me-3" href="#">
-                    <i className="ci-arrow-left"></i>
-                  </a>
-                  <span className="fs-md text-light">1 / 5</span>
-                  <a className="nav-link-style nav-link-light ms-3" href="#">
-                    <i className="ci-arrow-right"></i>
-                  </a>
-                </div>
-                <div className="d-none d-sm-flex pb-3">
-                  <a
-                    className="btn btn-icon nav-link-style nav-link-light me-2"
-                    href="shop-grid-ls.html"
-                  >
-                    <i className="ci-view-grid"></i>
-                  </a>
-                  <a
-                    className="btn btn-icon nav-link-style bg-light text-dark disabled opacity-100"
-                    href="#"
-                  >
-                    <i className="ci-view-list"></i>
-                  </a>
                 </div>
               </div>
 
@@ -269,7 +243,7 @@ export default function ProductsListScreen() { // to arrow
                 <div className="py-4 my-2 my-md-0 py-md-5 px-4 ms-md-3 text-center text-sm-start">
                   <h4 className="fs-lg fw-light mb-2">Converse All Star</h4>
                   <h3 className="mb-4">Make Your Day Comfortable</h3>
-                  <a className="btn btn-primary btn-shadow btn-sm" href="#">
+                  <a className="btn btn-primary btn-sm" href="#">
                     Shop Now
                   </a>
                 </div>

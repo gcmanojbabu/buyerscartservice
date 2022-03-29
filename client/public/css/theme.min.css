@@ -29,7 +29,7 @@
   --bs-gray-800: #373f50;
   --bs-gray-900: #2b3445;
   --bs-primary: #007fff;
-  --bs-accent: #4e54c8;
+  --bs-accent: #007fff;
   --bs-secondary: #f3f5f9;
   --bs-success: #42d697;
   --bs-info: #69b3fe;
@@ -1994,7 +1994,7 @@ progress {
 .form-control:focus {
   color: #4b566b;
   background-color: #fff;
-  border-color: #ffb4b5;
+  border-color: #007fff;
   outline: 0;
   box-shadow: inset 0 1px 2px transparent,
     0 0.375rem 0.625rem -0.3125rem #0048b3;
@@ -2244,7 +2244,7 @@ textarea.form-control-lg {
   }
 }
 .form-select:focus {
-  border-color: #ffb4b5;
+  border-color: #007fff;
   outline: 0;
   box-shadow: inset 0 1px 2px transparent, 0 0 0 0 rgba(0, 127, 255, 0.25);
 }
@@ -2310,7 +2310,7 @@ textarea.form-control-lg {
   filter: none;
 }
 .form-check-input:focus {
-  border-color: #ffb4b5;
+  border-color: #007fff;
   outline: 0;
   box-shadow: 0 0 0 0 rgba(0, 127, 255, 0.25);
 }
@@ -2900,8 +2900,8 @@ fieldset:disabled .btn {
 }
 .btn-accent {
   color: #fff;
-  background-color: #4e54c8;
-  border-color: #4e54c8;
+  background-color: #007fff;
+  border-color: #007fff;
   box-shadow: unset;
 }
 .btn-accent:hover {
@@ -2935,8 +2935,8 @@ fieldset:disabled .btn {
 .btn-accent:disabled,
 .btn-accent.disabled {
   color: #fff;
-  background-color: #4e54c8;
-  border-color: #4e54c8;
+  background-color: #007fff;
+  border-color: #007fff;
 }
 .btn-secondary {
   color: #000;
@@ -3253,13 +3253,13 @@ fieldset:disabled .btn {
   background-color: transparent;
 }
 .btn-outline-accent {
-  color: #4e54c8;
-  border-color: #4e54c8;
+  color: #007fff;
+  border-color: #007fff;
 }
 .btn-outline-accent:hover {
   color: #fff;
-  background-color: #4e54c8;
-  border-color: #4e54c8;
+  background-color: #007fff;
+  border-color: #007fff;
 }
 .btn-check:focus + .btn-outline-accent,
 .btn-outline-accent:focus {
@@ -3271,8 +3271,8 @@ fieldset:disabled .btn {
 .btn-outline-accent.active,
 .btn-outline-accent.dropdown-toggle.show {
   color: #fff;
-  background-color: #4e54c8;
-  border-color: #4e54c8;
+  background-color: #007fff;
+  border-color: #007fff;
 }
 .btn-check:checked + .btn-outline-accent:focus,
 .btn-check:active + .btn-outline-accent:focus,
@@ -3283,7 +3283,7 @@ fieldset:disabled .btn {
 }
 .btn-outline-accent:disabled,
 .btn-outline-accent.disabled {
-  color: #4e54c8;
+  color: #007fff;
   background-color: transparent;
 }
 .btn-outline-secondary {
@@ -6434,11 +6434,11 @@ fieldset:disabled .btn {
   color: #007fff;
 }
 .link-accent {
-  color: #4e54c8;
+  color: #007fff;
 }
 .link-accent:hover,
 .link-accent:focus {
-  color: #4e54c8;
+  color: #007fff;
 }
 .link-secondary {
   color: #f3f5f9;
@@ -7735,7 +7735,7 @@ fieldset:disabled .btn {
   color: #007fff !important;
 }
 .text-accent {
-  color: #4e54c8 !important;
+  color: #007fff !important;
 }
 .text-secondary {
   color: #f3f5f9 !important;
@@ -12040,7 +12040,7 @@ button:focus {
   display: inline-block;
   width: 1em;
   margin-left: -1em;
-  color: #4e54c8;
+  color: #007fff;
   font-weight: bold;
   content: "•";
 }
@@ -12854,7 +12854,7 @@ div.code-toolbar > .toolbar > .toolbar-item > button > span {
 .token.property,
 .token.symbol,
 .token.tag {
-  color: #4e54c8;
+  color: #007fff;
 }
 .token.cdata,
 .token.comment,
@@ -15674,8 +15674,8 @@ a.nav-link:hover .media-tab-media {
   background-color: rgba(78, 84, 200, 0.2);
 }
 .list-group-item-accent.active {
-  background-color: #4e54c8 !important;
-  border-color: #4e54c8;
+  background-color: #007fff !important;
+  border-color: #007fff;
   box-shadow: none;
 }
 .list-group-item-action.list-group-item-secondary:hover,
@@ -16242,15 +16242,15 @@ a.nav-link:hover .media-tab-media {
   margin-right: 0;
 }
 .ct-line {
-  stroke: #4e54c8 !important;
+  stroke: #007fff !important;
   stroke-width: 0.125rem;
 }
 .ct-point {
-  stroke: #4e54c8 !important;
+  stroke: #007fff !important;
   stroke-width: 0.625rem;
 }
 .ct-bar {
-  stroke: #4e54c8 !important;
+  stroke: #007fff !important;
   stroke-width: 0.625rem;
 }
 .ct-chart-pie .ct-label {

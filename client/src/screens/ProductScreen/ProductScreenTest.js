@@ -96,31 +96,69 @@ export default function ProductScreenTest(props) {
     console.log(this.state.selectedFile);
   }
 
-  const uploadImage = async (cartId, index, e) => {
-    console.log('inside uploadImage')
+  // const uploadImage = async (cartId, index, e) => {
+  //   console.log('inside uploadImage')
 
-    try {
-      console.log('uploadImageResponse1')
+  //   try {
+  //     console.log('uploadImageResponse1')
 
-      const uploadImageResponse = await axios.post('http://localhost:8200/api/v1/product/image/', {
+  //     const uploadImageResponse = await axios.post('http://localhost:8200/api/v1/product/image/', {
+  //       "userId": "d8e44e86-2960-4ee2-b27b-c840fd606aa8"
+  //     })
+  //     console.log('uploadImageResponse2')
+  //     console.log('uploadImageResponse', uploadImageResponse)
 
+  //   } catch (error) {
+  //     console.error(error.message);
+  //   }
+  // }
+  const [userInfo, setuserInfo] = useState({
+    file: [],
+    filepreview: null,
+  });
+
+  const handleInputChange = (event) => {
+    setuserInfo({
+      ...userInfo,
+      file: event.target.files[0],
+      filepreview: URL.createObjectURL(event.target.files[0]),
+    });
+  }
+
+  const [isSucces, setSuccess] = useState(null);
+
+  const submit = async () => {
+    console.log('inside submit')
+    const formdata = new FormData()
+    formdata.append('avatar', userInfo.file);
+    const delay = (ms) => new Promise(res => setTimeout(res, 2000));
+    console.log('formdata', formdata)
+    axios.post("http://localhost:8200/api/v1/product/image/", formdata, {
+      headers: { "Content-Type": "multipart/form-data" }
+    })
+      .then(res => { // then print response status
+        console.warn(res);
+        if (res.data.success === 1) {
+          setSuccess("Image upload successfully")
+        }
       })
-      console.log('uploadImageResponse2')
-      console.log('uploadImageResponse', uploadImageResponse)
-
-    } catch (error) {
-      console.error(error.message);
-    }
   }
 
   return (
     <>
-      <main className="admin">
-        <div className="admin__upload-file">
-          <form action="#" encType="multipart/form-data" method="post">
-            <input type="file" className="admin__input" id="myFile" name="myFile" onChange={onFileChange} />
-            <button onClick={uploadImage}>Submit</button>
-          </form>
+      <main className="">
+        <div className="formdesign" style={{ height: '500px', width: '500px' }}>
+          {isSucces !== null ? <h4> {isSucces} </h4> : null}
+          <div className="form-row">
+            <label className="text-white">Select Image :</label>
+            <input type="file" className="form-control" name="upload_file" onChange={handleInputChange} />
+          </div>
+
+          <button type="submit" onClick={() => submit()}>Submit</button>
+
+          {userInfo.filepreview !== null ?
+            <img className="previewimg" src={userInfo.filepreview} alt="UploadImage" />
+            : null}
         </div>
       </main>
     </>

@@ -50,9 +50,9 @@ export default function CartScreen(props) {
         let temp = [];
         console.log('getCartDetailsResponse1')
         const getCartDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getCart/', loginFormObj)
-        console.log('getCartDetailsResponse2')
         console.log('getCartDetailsResponse', getCartDetailsResponse)
-        getCartDetailsResponse.data.data.map((element, index) => {
+        console.log('getCartDetailsResponse2')
+        getCartDetailsResponse.data.data.forEach((element, index) => {
           temp.push(element)
         })
 
