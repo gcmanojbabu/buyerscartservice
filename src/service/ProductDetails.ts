@@ -260,4 +260,5 @@ export class ProductDetails {
       return false;
     }
   }
+
 }
