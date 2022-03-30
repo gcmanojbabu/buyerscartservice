@@ -21,7 +21,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { useNavigate } from "react-router-dom";
 
-export default function ProductScreenTest(props) {
+export default function ProductScreenAdmin(props) {
   const navigate = useNavigate();
   const [cartDetails, setCartDetails] = useState([{
     cartId: '',

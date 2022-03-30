@@ -33,11 +33,12 @@ export default function HeaderLayout(props) {
     authToken: ''
   })
   const [errors, setErrors] = useState({})
-  const [dataFromApi, setDataFromApi] = useState([])
+  const [dataFromApi, setDataFromApi] = useState({})
   const [searchTerm, setSearchTerm] = useState('')
 
   const handleLogInChange = (e) => {
-    const tempObj = this.state.loginFormObj;
+    const tempObj = loginFormObj;
+    console.log(tempObj);
     tempObj[e.target.name] = e.target.value;
 
     setLoginFormObj(tempObj)
@@ -47,13 +48,12 @@ export default function HeaderLayout(props) {
   const handleGetOtp = async (e) => {
     console.log('inside handleGetOtp')
     e.preventDefault();
-    let { loginFormObj } = this.state;
     loginFormObj.isOtpRequested = true
-    this.setState({ loginFormObj });
-    console.log('this.state.loginFormObj', this.state.loginFormObj);
+    setLoginFormObj(loginFormObj);
+    console.log('loginFormObj', loginFormObj);
 
     console.log('getOtpResponse1')
-    const getOtpResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/login', this.state.loginFormObj)
+    const getOtpResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/login', loginFormObj)
     console.log('getOtpResponse2')
     console.log('getOtpResponse', getOtpResponse);
     const token = getOtpResponse.data.data.jwtToken.message[0]
@@ -62,32 +62,30 @@ export default function HeaderLayout(props) {
     console.log('myDecodedToken', myDecodedToken);
     console.log('isMyTokenExpired', isMyTokenExpired);
     if (!isMyTokenExpired) {
-      this.setState({ dataFromApi: myDecodedToken });
+      setDataFromApi(myDecodedToken)
     }
-    console.log('this.state.dataFromApi, ', this.state.dataFromApi);
+    console.log('dataFromApi, ', dataFromApi);
 
   }
 
   const handleLogInSubmit = async (e) => {
     console.log('inside handleLogInSubmit')
     e.preventDefault();
-    let { loginFormObj } = this.state;
-    let { sessionData } = this.state;
     loginFormObj.isOtpRequested = false
     if (!loginFormObj.password) {
-      loginFormObj.userId = this.state.dataFromApi.userData.userId
-      loginFormObj.otpDetailsId = this.state.dataFromApi.otpData.otpDetailsId
+      loginFormObj.userId = dataFromApi.userData.userId
+      loginFormObj.otpDetailsId = dataFromApi.otpData.otpDetailsId
     }
     if (loginFormObj.password) {
       loginFormObj.userId = ''
       loginFormObj.otpDetailsId = ''
     }
 
-    this.setState({ loginFormObj });
-    console.log('this.state.loginFormObj, ', this.state.loginFormObj);
+    setLoginFormObj(loginFormObj);
+    console.log('loginFormObj, ', loginFormObj);
 
     console.log('createSessionResponse1')
-    const createSessionResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/login', this.state.loginFormObj)
+    const createSessionResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/login', loginFormObj)
     console.log('createSessionResponse2')
     console.log('createSessionResponse', createSessionResponse);
 
@@ -97,31 +95,30 @@ export default function HeaderLayout(props) {
     console.log('myDecodedToken', myDecodedToken);
     console.log('isMyTokenExpired', isMyTokenExpired);
     if (!isMyTokenExpired) {
-      this.setState({ dataFromApi: myDecodedToken });
-      this.setState({ isLoggedin: true })
+      setDataFromApi(myDecodedToken);
+      setIsLoggedin(true)
     }
-    console.log('this.state.dataFromApi, ', this.state.dataFromApi);
+    console.log('dataFromApi, ', dataFromApi);
 
-    sessionData.sessionDetailsId = this.state.dataFromApi.sessionData.sessionDetailsId
-    sessionData.authToken = this.state.dataFromApi.sessionData.authToken
+    sessionData.sessionDetailsId = dataFromApi.sessionData.sessionDetailsId
+    sessionData.authToken = dataFromApi.sessionData.authToken
 
-    this.setState({ sessionData });
-    console.log('this.state.sessionData, ', this.state.sessionData);
+    setSessionData(sessionData);
+    console.log('sessionData, ', sessionData);
 
     document.getElementById("btn-close-signModel").click();
 
   }
 
   const handleLogout = async () => {
-    this.setState({ isLoggedin: false })
-    let { loginFormObj } = this.state;
-    let { sessionData } = this.state;
+    setIsLoggedin(false)
 
     const logoutResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/logout', {
       userId: loginFormObj.userId,
       sessionDetailsId: sessionData.sessionDetailsId
     })
     console.log('logoutResponse', logoutResponse);
+
 
     loginFormObj.userId = ''
     loginFormObj.phoneNumber = ''
@@ -130,21 +127,21 @@ export default function HeaderLayout(props) {
     loginFormObj.isOtpRequested = false
     loginFormObj.otpDetailsId = ''
     loginFormObj.otp = ''
-    this.setState({ loginFormObj });
+    setIsLoggedin(loginFormObj);
 
     sessionData.sessionDetailsId = ''
     sessionData.authToken = ''
 
-    this.setState({ sessionData });
+    setSessionData(sessionData);
 
     console.log('loggedout');
   }
 
   const handleSearchChange = (e) => {
-    const tempObj = this.state.loginFormObj;
+    const tempObj = loginFormObj;
     tempObj[e.target.name] = e.target.value;
 
-    this.setState({ loginFormObj: tempObj })
+    setLoginFormObj(tempObj)
     console.log(tempObj);
   }
 
@@ -195,7 +192,7 @@ export default function HeaderLayout(props) {
               </div>
               <div className="modal-body tab-content py-4">
                 <Form
-                  // onSubmit={this.handleLogInSubmit}
+                  // onSubmit={handleLogInSubmit}
                   className="needs-validation tab-pane fade show active"
                   autoComplete="off"
                   noValidate
@@ -209,14 +206,14 @@ export default function HeaderLayout(props) {
                   > */}
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-email">Phone number</label>
-                    <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={this.handleLogInChange} />
+                    <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
                     <div className="invalid-feedback"> Please provide a valid Phone number.</div>
                   </div>
 
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-otp">Enter OTP</label>
-                    <button className="btn btn-link btn-shadow fs-sm" onClick={this.handleGetOtp} > Get OTP </button>
-                    <input className="form-control" type="text" id="si-otp" placeholder="Enter OTP" name="otp" value={loginFormObj.otp} onChange={this.handleLogInChange} />
+                    <button className="btn btn-link btn-shadow fs-sm" onClick={handleGetOtp} > Get OTP </button>
+                    <input className="form-control" type="text" id="si-otp" placeholder="Enter OTP" name="otp" value={loginFormObj.otp} onChange={handleLogInChange} />
                     <div className="invalid-feedback"> Please provide a valid OTP.</div>
                   </div>
 
@@ -227,7 +224,7 @@ export default function HeaderLayout(props) {
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-password">Password</label>
                     <div className="password-toggle">
-                      <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={this.handleLogInChange} autoComplete="off" />
+                      <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
                       <label className="password-toggle-btn" aria-label="Show/hide password" >
                         <input className="password-toggle-check" type="checkbox" />
                         <span className="password-toggle-indicator"></span>
@@ -237,7 +234,7 @@ export default function HeaderLayout(props) {
 
                   <div className="container">
                     <div className="row">
-                      <button className="btn btn-primary d-block w-100" type="submit" onClick={this.handleLogInSubmit} > Submit </button>
+                      <button className="btn btn-primary d-block w-100" type="submit" onClick={handleLogInSubmit} > Submit </button>
                     </div>
                   </div>
                   {/* </form> */}
@@ -313,7 +310,7 @@ export default function HeaderLayout(props) {
                   <div className="navbar-tool-icon-box">
                     <i className="navbar-tool-icon ci-user"></i>
                   </div>
-                  {this.state.isLoggedin ?
+                  {isLoggedin ?
                     <div className="navbar-tool-text ms-n3" display='none' >
                       My Account
                     </div>
@@ -323,7 +320,7 @@ export default function HeaderLayout(props) {
                     </div>
                   }
                 </a>
-                {this.state.isLoggedin && <button className="btn btn-link" type="button" onClick={this.handleLogout}>Logout</button>}
+                {isLoggedin && <button className="btn btn-link" type="button" onClick={handleLogout}>Logout</button>}
                 <div className="navbar-tool dropdown ms-3">
                   <Link to={"/cart"}
                     className="navbar-tool-icon-box bg-secondary dropdown-toggle"
