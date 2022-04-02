@@ -35,7 +35,7 @@ export default function ProductsListScreen() { // to arrow
       try {
         let temp = [];
         console.log('productsDetailsResponse1')
-        const productsDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getBySearch/', {
+        const productsDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getBySearch/', {
           "searchTerm": "keychain", // TODO: from search bar
           "userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0"
         })
@@ -79,7 +79,7 @@ export default function ProductsListScreen() { // to arrow
                     className="breadcrumb-item text-nowrap active"
                     aria-current="page"
                   >
-                    List left sidebar
+                    Product
                   </li>
                 </ol>
               </nav>
@@ -111,7 +111,7 @@ export default function ProductsListScreen() { // to arrow
                       <option>High - Low Price</option>
                     </select>
                     <span className="fs-sm text-light opacity-75 text-nowrap ms-2 d-none d-md-block">
-                      of 287 products
+                      {/* of 287 products */}
                     </span>
                   </div>
                 </div>

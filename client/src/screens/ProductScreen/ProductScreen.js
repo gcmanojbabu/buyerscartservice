@@ -19,7 +19,7 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 export default class ProductScreen extends Component {
   constructor(props) {

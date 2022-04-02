@@ -18,10 +18,10 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 export default function OrdersScreen(props) {
-  const navigate = useNavigate();
+  // import { useNavigate } from "react-router-dom";
   const [orderDetails, setOrderDetails] = useState([{
     orderDetails: {},
     OrderItems: []
@@ -56,7 +56,7 @@ export default function OrdersScreen(props) {
   const handleBack = () => {
     console.log('inside handleBack')
     console.log('orderDetails', orderDetails)
-    // navigate(-1) // uncomment
+    // // navigate(-1) // uncomment
   }
 
   return (

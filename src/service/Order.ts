@@ -79,7 +79,7 @@ export class Order {
         userId: data.userId,
         Amount: Amount,
         paymentId: paymentId,
-        status: 'CREATED',
+        status: 'ORDERED',
         orderInfo: {
           name: data.name,
           phoneNumber: data.phoneNumber,

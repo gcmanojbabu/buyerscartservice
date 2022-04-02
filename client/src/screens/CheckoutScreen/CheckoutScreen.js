@@ -18,10 +18,10 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 export default function CheckoutScreen(props) {
-  const navigate = useNavigate();
+  // import { useNavigate } from "react-router-dom";
   const [cartDetails, setCartDetails] = useState([{
     cartId: '',
     quantity: '',
@@ -93,7 +93,7 @@ export default function CheckoutScreen(props) {
 
   const handleBack = () => {
     console.log('inside handleBack')
-    navigate(-1)
+    // navigate(-1)
   }
 
   const handleCheckoutFormChange = (e) => {

@@ -1,4 +1,4 @@
-import React, { Component, useState } from "react";
+import React, { Component, useEffect, useState } from "react";
 // // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/grocery/slider/slide01.jpg";
 // import slide02 from "assets/img/grocery/slider/slide02.jpg";
@@ -12,7 +12,7 @@ import { Grid, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
-
+import { setAuthToken } from "helpers/handleAuthToken";
 
 export default function HeaderLayout(props) {
 
@@ -41,9 +41,10 @@ export default function HeaderLayout(props) {
     console.log(tempObj);
     tempObj[e.target.name] = e.target.value;
 
-    setLoginFormObj(tempObj)
+    setLoginFormObj({ ...tempObj })
     console.log(tempObj);
   }
+
 
   const handleGetOtp = async (e) => {
     console.log('inside handleGetOtp')
@@ -53,10 +54,13 @@ export default function HeaderLayout(props) {
     console.log('loginFormObj', loginFormObj);
 
     console.log('getOtpResponse1')
-    const getOtpResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/login', loginFormObj)
+    const getOtpResponse = await axios.post('http://localhost:8200/api/v1/auth/login', loginFormObj)
     console.log('getOtpResponse2')
     console.log('getOtpResponse', getOtpResponse);
     const token = getOtpResponse.data.data.jwtToken.message[0]
+
+
+
     const myDecodedToken = decodeToken(token);
     const isMyTokenExpired = isExpired(token);
     console.log('myDecodedToken', myDecodedToken);
@@ -85,13 +89,14 @@ export default function HeaderLayout(props) {
     console.log('loginFormObj, ', loginFormObj);
 
     console.log('createSessionResponse1')
-    const createSessionResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/login', loginFormObj)
+    const createSessionResponse = await axios.post('http://localhost:8200/api/v1/auth/login', loginFormObj)
     console.log('createSessionResponse2')
     console.log('createSessionResponse', createSessionResponse);
 
     const token = createSessionResponse.data.data.jwtToken.message[0]
     const myDecodedToken = decodeToken(token);
     const isMyTokenExpired = isExpired(token);
+    setAuthToken(token)
     console.log('myDecodedToken', myDecodedToken);
     console.log('isMyTokenExpired', isMyTokenExpired);
     if (!isMyTokenExpired) {
@@ -113,7 +118,7 @@ export default function HeaderLayout(props) {
   const handleLogout = async () => {
     setIsLoggedin(false)
 
-    const logoutResponse = await axios.post('http://192.168.0.9:8200/api/v1/auth/logout', {
+    const logoutResponse = await axios.post('http://localhost:8200/api/v1/auth/logout', {
       userId: loginFormObj.userId,
       sessionDetailsId: sessionData.sessionDetailsId
     })
@@ -138,11 +143,11 @@ export default function HeaderLayout(props) {
   }
 
   const handleSearchChange = (e) => {
-    const tempObj = loginFormObj;
-    tempObj[e.target.name] = e.target.value;
+    // const tempObj = loginFormObj;
+    // tempObj[e.target.name] = e.target.value;
 
-    setLoginFormObj(tempObj)
-    console.log(tempObj);
+    // setLoginFormObj(tempObj)
+    // console.log(tempObj);
   }
 
   return (
@@ -218,7 +223,7 @@ export default function HeaderLayout(props) {
                   </div>
 
                   <div className="mb-3 d-flex flex-wrap justify-content-between">
-                    <label className="form-label"> OR </label>
+                    <label className="form-label"> <strong>OR</strong> </label>
                   </div>
 
                   <div className="mb-3">
@@ -305,6 +310,7 @@ export default function HeaderLayout(props) {
                 <a
                   className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
                   href="#signin-modal"
+                  id="loginModal"
                   data-bs-toggle="modal"
                 >
                   <div className="navbar-tool-icon-box">
@@ -471,7 +477,6 @@ export default function HeaderLayout(props) {
               </div>
             </div>
           </div>
-
 
         </header>
       </div>

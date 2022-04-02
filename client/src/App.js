@@ -7,39 +7,36 @@ import HeaderLayout from './layouts/HeaderLayout/HeaderLayout';
 import HomeScreen from './screens/HomeScreen/HomeScreen';
 import LoginScreen from './screens/LoginScreen/LoginScreen';
 import ProductsListScreen from './screens/ProductsListScreen/ProductsListScreen';
-import { BrowserRouter, Router, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Router, Switch, Route, Link } from 'react-router-dom';
 import ProductScreen from 'screens/ProductScreen/ProductScreen';
 import CartScreen from 'screens/CartScreen/CartScreen';
 import CheckoutScreen from 'screens/CheckoutScreen/CheckoutScreen';
 import OrdersScreen from 'screens/OrdersScreen/OrdersScreen';
 import ProductScreenAdmin from 'screens/Admin/ProductScreenAdmin';
+import withAuthHoc from 'hoc/WithAuthLayout';
 
 export default function App() {
   return (
     <>
       <BrowserRouter>
         <HeaderLayout />
-        <Routes>
-          <Route path='login' element={<LoginScreen />}></Route>
-          <Route path='productsList' element={<ProductsListScreen />}></Route>
+        <Switch>
+          {/* <Route path='/login' exact component={LoginScreen}></Route> */}
+          <Route path='/productlist' exact component={(ProductsListScreen)}></Route>
           <Route
             exact
             path='/product/:productId'
-            element={<ProductScreen />}
+            component={ProductScreen}
           ></Route>
-          <Route path='cart' element={<CartScreen />}></Route>
-          <Route path='checkout' element={<CheckoutScreen />}></Route>
-          <Route path="orders" element={<OrdersScreen />}></Route>
-          <Route path="admin" element={<ProductScreenAdmin />}></Route>
-          <Route path='*' element={<HomeScreen />}></Route>
-        </Routes>
+
+          <Route path='/cart' component={withAuthHoc(CartScreen)}></Route>
+          <Route path='/checkout' component={withAuthHoc(CheckoutScreen)}></Route>
+          <Route path="/orders" component={withAuthHoc(OrdersScreen)}></Route>
+          {/* <Route path="/admin" component={ProductScreenAdmin}></Route> */}
+          <Route path='*' component={HomeScreen}></Route>
+        </Switch>
         <FooterLayout />
 
-        {/* <Test></Test> */}
-        {/* <BannerComponent></BannerComponent> */}
-        {/* <HomeScreen></HomeScreen> */}
-        {/* <LoginScreen></LoginScreen> */}
-        {/* <ProductsListScreen></ProductsListScreen> */}
       </BrowserRouter>
     </>
   );

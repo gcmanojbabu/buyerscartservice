@@ -19,10 +19,11 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
+import CartService from "services/CartService";
 
 export default function CartScreen(props) {
-  const navigate = useNavigate();
+  // import { useNavigate } from "react-router-dom";
   const [cartDetails, setCartDetails] = useState([{
     cartId: '',
     quantity: '',
@@ -49,9 +50,9 @@ export default function CartScreen(props) {
         // get getCartDetails
         let temp = [];
         console.log('getCartDetailsResponse1')
-        const getCartDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getCart/', loginFormObj)
+        const getCartDetailsResponse = await CartService.getCartList(loginFormObj)
         console.log('getCartDetailsResponse', getCartDetailsResponse)
-        console.log('getCartDetailsResponse2')
+        // console.log('getCartDetailsResponse2')
         getCartDetailsResponse.data.data.forEach((element, index) => {
           temp.push(element)
         })
@@ -67,7 +68,6 @@ export default function CartScreen(props) {
         })
         setSubtotal(subtotalTemp.toString())
 
-
       } catch (error) {
         console.error(error.message);
       }
@@ -77,7 +77,7 @@ export default function CartScreen(props) {
 
   const handleBack = () => {
     console.log('inside handleBack')
-    navigate(-1) // use history or uselocation
+    // navigate(-1) // use history or uselocation
   }
 
   const handleQuantity = async (cartId, index, e) => {

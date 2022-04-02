@@ -12,38 +12,35 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Grid, Snackbar, Stack, TextField } from "@mui/material";
+import { Alert, Button, Container, FormLabel, Grid, Snackbar, Stack, TextareaAutosize, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
+import { InputUnstyled } from "@mui/base";
 
 export default function ProductScreenAdmin(props) {
-  const navigate = useNavigate();
-  const [cartDetails, setCartDetails] = useState([{
-    cartId: '',
-    quantity: '',
-    name: '',
-    productId: '',
-    price: '',
-    discountId: '',
-    categoryId: '',
-    status: '',
-    relatedProductsId: '',
-    addonDetails: '',
-    variation: '',
-    sellerId: '',
-  }])
-  const [subtotal, setSubtotal] = useState('')
+  const [productsDetails, setProductsDetails] = useState({
+    name: "",
+    price: "",
+    desc: "",
+    information: "",
+    media: "",
+    discountId: "",
+    categoryId: "",
+    status: "",
+    relatedProductsId: "",
+    addonDetails: "",
+    variation: "",
+    sellerId: "",
+  })
   const [loginFormObj, setLoginFormObj] = useState({  // from Headerlayout
     userId: 'd8e44e86-2960-4ee2-b27b-c840fd606aa8',
   })
   const [isLoggedin, setIsLoggedin] = useState(true)  // from Headerlayout
-
-  const [selectedFile, setSelectedFile] = useState(null)
 
   // useEffect(() => {
   //   const fetchData = async () => {
@@ -77,49 +74,14 @@ export default function ProductScreenAdmin(props) {
   //   fetchData();
   // }, []);
 
-  const onFileChange = (e) => {
-    console.log('inside onFileChange')
-    setSelectedFile({ selectedFile: e.target.files[0] });
-    console.log('selectedFile', selectedFile)
-  }
-
-  const onFileUpload = () => {
-    console.log('inside onFileUpload')
-    const formData = new FormData();
-
-    formData.append(
-      "myFile",
-      this.state.selectedFile,
-      this.state.selectedFile.name
-    );
-
-    console.log(this.state.selectedFile);
-  }
-
-  // const uploadImage = async (cartId, index, e) => {
-  //   console.log('inside uploadImage')
-
-  //   try {
-  //     console.log('uploadImageResponse1')
-
-  //     const uploadImageResponse = await axios.post('http://localhost:8200/api/v1/product/image/', {
-  //       "userId": "d8e44e86-2960-4ee2-b27b-c840fd606aa8"
-  //     })
-  //     console.log('uploadImageResponse2')
-  //     console.log('uploadImageResponse', uploadImageResponse)
-
-  //   } catch (error) {
-  //     console.error(error.message);
-  //   }
-  // }
-  const [userInfo, setuserInfo] = useState({
+  const [productImage, setProductImage] = useState({
     file: [],
     filepreview: null,
   });
 
-  const handleInputChange = (event) => {
-    setuserInfo({
-      ...userInfo,
+  const handleFileChange = (event) => {
+    setProductImage({
+      ...productImage,
       file: event.target.files[0],
       filepreview: URL.createObjectURL(event.target.files[0]),
     });
@@ -127,12 +89,11 @@ export default function ProductScreenAdmin(props) {
 
   const [isSucces, setSuccess] = useState(null);
 
-  const submit = async () => {
-    console.log('inside submit')
+  const handleFileSubmit = async () => {
+    console.log('inside handleFileSubmit')
     const formdata = new FormData()
-    formdata.append('avatar', userInfo.file);
-    const delay = (ms) => new Promise(res => setTimeout(res, 2000));
-    console.log('formdata', formdata)
+    formdata.append('productImageThumb', productImage.file);
+    // const delay = (ms) => new Promise(res => setTimeout(res, 2000));
     axios.post("http://localhost:8200/api/v1/product/image/", formdata, {
       headers: { "Content-Type": "multipart/form-data" }
     })
@@ -142,23 +103,94 @@ export default function ProductScreenAdmin(props) {
           setSuccess("Image upload successfully")
         }
       })
+    console.log('formdata', formdata)
+  }
+
+  const handleChange = (e) => {
+    console.log('inside handleChange')
+    const tempObj = productsDetails;
+    tempObj[e.target.name] = e.target.value;
+    console.log('tempObj', tempObj)
+
+    setProductsDetails({
+      ...tempObj
+    })
+  }
+
+  const handleProductSubmit = async (e) => {
+    console.log('inside handleProductSubmit')
+
+
+
+    const handleProductResponse = await axios.post('http://localhost:8200/api/v1/product/add/', {
+      ...productsDetails,
+      userId: loginFormObj.userId
+    })
+    console.log('handleProductResponse', handleProductResponse)
+      ``
   }
 
   return (
     <>
-      <main className="">
-        <div className="formdesign" style={{ height: '500px', width: '500px' }}>
+      {/* <main className="">
+        <div className="formdesign" style={{ height: '200px', width: '500px' }}>
           {isSucces !== null ? <h4> {isSucces} </h4> : null}
           <div className="form-row">
             <label className="text-white">Select Image :</label>
-            <input type="file" className="form-control" name="upload_file" onChange={handleInputChange} />
+            <input type="file" className="form-control" name="upload_file" onChange={handleFileChange} />
           </div>
-
-          <button type="submit" onClick={() => submit()}>Submit</button>
-
-          {userInfo.filepreview !== null ?
-            <img className="previewimg" src={userInfo.filepreview} alt="UploadImage" />
+          <button type="submit" onClick={() => handleFileSubmit()}>Submit</button>
+          {productImage.filepreview !== null ?
+            <img className="previewimg" src={productImage.filepreview} alt="UploadImage" />
             : null}
+        </div>
+      </main> */}
+
+      <main className="page-wrapper">
+        <div>
+          <Container>
+            <h1>Add Product</h1>
+            <Grid container spacing={2}>
+              <Grid item xs={12}>
+                <TextField fullWidth id="standard-basic" label="name" variant="standard" name="name" type="text" value={productsDetails.name} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField fullWidth id="standard-basic" label="price" variant="standard" name="price" type="text" value={productsDetails.price} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <FormLabel component="legend">desc</FormLabel>
+                <TextareaAutosize placeholder="desc" style={{ width: '100%' }} name="desc" value={productsDetails.desc} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <FormLabel component="legend">information</FormLabel>
+                <TextareaAutosize placeholder="information" style={{ width: '100%' }} name="information" value={productsDetails.information} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <FormLabel component="legend">addonDetails</FormLabel>
+                <TextareaAutosize placeholder="addonDetails" style={{ width: '100%' }} name="addonDetails" value={productsDetails.addonDetails} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <FormLabel component="legend">variation</FormLabel>
+                <TextareaAutosize placeholder="variation" style={{ width: '100%' }} name="variation" value={productsDetails.variation} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <TextField fullWidth id="standard-basic" label="sellerId" variant="standard" name="sellerId" type="text" value={productsDetails.sellerId} onChange={handleChange} />
+              </Grid>
+              <Grid item xs={12}>
+                <Grid item xs={12} sm={6}>
+                  <FormLabel component="legend">Add Product Image</FormLabel>
+                  <InputUnstyled className="form-control" type='file' onChange={handleFileChange} />
+                  {productImage.filepreview !== null ?
+                    <img className="previewimg" src={productImage.filepreview} alt="AddProductImage" />
+                    : null}
+                </Grid>
+                <div className='d-flex justify-content-end'>
+                  <Button variant="contained" type="submit" onClick={handleProductSubmit}>Add Products</Button>
+                  <Button variant="contained" type="submit" onClick={handleFileSubmit}>Add Image</Button>
+                </div>
+              </Grid>
+            </Grid>
+          </Container>
         </div>
       </main>
     </>
