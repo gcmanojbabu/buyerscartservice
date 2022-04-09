@@ -96,7 +96,7 @@ export default class ProductScreen extends Component {
     let feedbackDetails = [];
 
     console.log('productDetailsResponse1')
-    const productDetailsResponse = await axios.get('http://localhost:8200/api/v1/product/' + productIdFromUrl)
+    const productDetailsResponse = await axios.get(process.env.REACT_APP_BASE_URL + '/product/' + productIdFromUrl)
     console.log('productDetailsResponse2')
     console.log('productDetailsResponse', productDetailsResponse)
 
@@ -117,7 +117,7 @@ export default class ProductScreen extends Component {
     console.log('this.state.productDetails', this.state.productDetails);
 
     console.log('feedbackDetailsResponse1')
-    const feedbackDetailsResponse = await axios.get('http://localhost:8200/api/v1/product/getFeedbacks/' + productIdFromUrl)
+    const feedbackDetailsResponse = await axios.get(process.env.REACT_APP_BASE_URL + '/product/getFeedbacks/' + productIdFromUrl)
     console.log('feedbackDetailsResponse2')
     console.log('feedbackDetailsResponse', feedbackDetailsResponse)
 
@@ -147,7 +147,7 @@ export default class ProductScreen extends Component {
       feedbackFormObj.productId = this.state.productId
 
       console.log('addFeedbackResponse1')
-      const addFeedbackResponse = await axios.post('http://localhost:8200/api/v1/product/addFeedback/', this.state.feedbackFormObj)
+      const addFeedbackResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/addFeedback/', this.state.feedbackFormObj)
       console.log('addFeedbackResponse2')
       console.log('addFeedbackResponse', addFeedbackResponse);
 

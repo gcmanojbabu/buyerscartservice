@@ -40,7 +40,7 @@ export default function OrdersScreen(props) {
       try {
         // get orderDetails
         console.log('getOrderDetailsResponse1')
-        const getOrderDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getOrder/', loginFormObj)
+        const getOrderDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getOrder/', loginFormObj)
         console.log('getOrderDetailsResponse2')
         console.log('getOrderDetailsResponse', getOrderDetailsResponse)
 

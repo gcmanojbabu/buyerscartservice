@@ -32,7 +32,7 @@ export default class HomeScreen extends Component {
                 backgroundPosition: 'right',
                 backgroundSize: 'cover',
                 backgroundRepeat: 'no-repeat',
-                height: '500px'
+                height: '400px'
               }}>
                 <div className="card-body">
                   <div
@@ -53,7 +53,7 @@ export default class HomeScreen extends Component {
                         <p className="text-light pb-4">
                         </p>
                         <h5 className="text-light pb-3">
-                          Take a look at Customisable gift and etc.
+                          Take a look at Customisable gifts and etc.
                         </h5>
                       </div>
                     </div>

@@ -85,7 +85,7 @@ export default function CartScreen(props) {
 
     try {
       console.log('updateCartDetailsResponse1')
-      const updateCartDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/updateCart/', {
+      const updateCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/updateCart/', {
         cartId: cartId,
         userId: loginFormObj.userId,
         quantity: e.target.value,

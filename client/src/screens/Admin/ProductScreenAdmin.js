@@ -48,7 +48,7 @@ export default function ProductScreenAdmin(props) {
   //       // get getCartDetails
   //       let temp = [];
   //       console.log('getCartDetailsResponse1')
-  //       const getCartDetailsResponse = await axios.post('http://localhost:8200/api/v1/product/getCart/', loginFormObj)
+  //       const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', loginFormObj)
   //       console.log('getCartDetailsResponse2')
   //       console.log('getCartDetailsResponse', getCartDetailsResponse)
   //       getCartDetailsResponse.data.data.map((element, index) => {
@@ -122,7 +122,7 @@ export default function ProductScreenAdmin(props) {
 
 
 
-    const handleProductResponse = await axios.post('http://localhost:8200/api/v1/product/add/', {
+    const handleProductResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/add/', {
       ...productsDetails,
       userId: loginFormObj.userId
     })

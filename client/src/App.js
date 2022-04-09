@@ -14,6 +14,7 @@ import CheckoutScreen from 'screens/CheckoutScreen/CheckoutScreen';
 import OrdersScreen from 'screens/OrdersScreen/OrdersScreen';
 import ProductScreenAdmin from 'screens/Admin/ProductScreenAdmin';
 import withAuthHoc from 'hoc/WithAuthLayout';
+import AuthScreen from 'screens/AuthScreen/AuthScreen';
 
 export default function App() {
   return (
@@ -22,7 +23,7 @@ export default function App() {
         <HeaderLayout />
         <Switch>
           {/* <Route path='/login' exact component={LoginScreen}></Route> */}
-          <Route path='/productlist' exact component={(ProductsListScreen)}></Route>
+          <Route path='/productlist' exact component={ProductsListScreen}></Route>
           <Route
             exact
             path='/product/:productId'
@@ -32,6 +33,7 @@ export default function App() {
           <Route path='/cart' component={withAuthHoc(CartScreen)}></Route>
           <Route path='/checkout' component={withAuthHoc(CheckoutScreen)}></Route>
           <Route path="/orders" component={withAuthHoc(OrdersScreen)}></Route>
+          <Route path="/auth" component={AuthScreen}></Route>
           {/* <Route path="/admin" component={ProductScreenAdmin}></Route> */}
           <Route path='*' component={HomeScreen}></Route>
         </Switch>

@@ -57,7 +57,7 @@ export default class HeaderLayout extends Component {
     console.log('this.state.loginFormObj', this.state.loginFormObj);
 
     console.log('getOtpResponse1')
-    const getOtpResponse = await axios.post('http://localhost:8200/api/v1/auth/login', this.state.loginFormObj)
+    const getOtpResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/login', this.state.loginFormObj)
     console.log('getOtpResponse2')
     console.log('getOtpResponse', getOtpResponse);
     const token = getOtpResponse.data.data.jwtToken.message[0]
@@ -91,7 +91,7 @@ export default class HeaderLayout extends Component {
     console.log('this.state.loginFormObj, ', this.state.loginFormObj);
 
     console.log('createSessionResponse1')
-    const createSessionResponse = await axios.post('http://localhost:8200/api/v1/auth/login', this.state.loginFormObj)
+    const createSessionResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/login', this.state.loginFormObj)
     console.log('createSessionResponse2')
     console.log('createSessionResponse', createSessionResponse);
 
@@ -121,7 +121,7 @@ export default class HeaderLayout extends Component {
     let { loginFormObj } = this.state;
     let { sessionData } = this.state;
 
-    const logoutResponse = await axios.post('http://localhost:8200/api/v1/auth/logout', {
+    const logoutResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/logout', {
       userId: loginFormObj.userId,
       sessionDetailsId: sessionData.sessionDetailsId
     })

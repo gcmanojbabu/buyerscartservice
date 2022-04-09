@@ -1,4 +1,5 @@
 import { getLocalStorageItem, removeLocalStorageItem, setLocalStorageItem } from "./localStorage";
+import { isExpired, decodeToken } from "react-jwt";
 
 export const getAuthToken = () => {
     try {
@@ -8,38 +9,53 @@ export const getAuthToken = () => {
     }
 };
 
+export const getToken = () => {
+    try {
+        return decodeToken(getLocalStorageItem('authUserToken'));
+    } catch (error) {
+        return undefined;
+    }
+};
+
+
 export const setAuthToken = (token) => {
     setLocalStorageItem("authUserToken", token);
 };
 
-export const getEmail = () => {
-    return getAuthToken() && getAuthToken().email ? getAuthToken().email : null;
+export const getPhoneNumber = () => {
+    return getAuthToken() && getToken().userData.phoneNumber ? getToken().userData.phoneNumber : null;
 };
 
-export const getClientId = () => {
-    return getAuthToken() && getAuthToken().clientId ? getAuthToken().clientId : null;
+export const getUserId = () => {
+    return getAuthToken() && getToken().userData.userId ? getToken().userData.userId : null;
 };
 
 export const getSessionTime = () => {
-    return getAuthToken() && getAuthToken().exp;
+    return getAuthToken() && getToken().exp;
+};
+
+export const getSessionId = () => {
+    return getAuthToken() && getToken().exp;
+};
+
+export const getUserSessionId = () => {
+    return getAuthToken() && getToken().sessionData.sessionDetailsId ? getToken().sessionData.sessionDetailsId : null;
 };
 
 export const getUserName = () => {
-    return getAuthToken() && getAuthToken().name ? getAuthToken().name : null;
+    return getAuthToken() && getToken().userData.name ? getToken().userData.name : null;
 };
-
 
 export const logout = () => {
     removeLocalStorageItem('authUserToken')
 };
 
-
 export const isValidToken = () => {
     return (
         getAuthToken() &&
         getUserName() &&
-        getEmail() &&
-        getClientId() &&
+        getPhoneNumber() &&
+        getUserId() &&
         getSessionTime()
     );
 };
@@ -50,4 +66,3 @@ export const isTokenExpired = () => {
     }
     return false;
 };
-

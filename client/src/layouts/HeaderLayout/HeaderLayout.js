@@ -8,11 +8,12 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Grid, TextField } from "@mui/material";
+import { Avatar, Box, Grid, IconButton, Menu, MenuItem, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
-import { setAuthToken } from "helpers/handleAuthToken";
+import { getUserSessionId, setAuthToken } from "helpers/handleAuthToken";
+import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
 
 export default function HeaderLayout(props) {
 
@@ -28,13 +29,28 @@ export default function HeaderLayout(props) {
     otpDetailsId: '',
     otp: '',
   })
-  const [sessionData, setSessionData] = useState({
-    sessionDetailsId: '',
-    authToken: ''
-  })
+  // const [sessionData, setSessionData] = useState({
+  //   sessionDetailsId: '',
+  //   authToken: ''
+  // })
   const [errors, setErrors] = useState({})
   const [dataFromApi, setDataFromApi] = useState({})
   const [searchTerm, setSearchTerm] = useState('')
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+
+        if (getUserSessionId()) {
+          setIsLoggedin(true)
+        }
+
+      } catch (error) {
+        console.error(error.message);
+      }
+    }
+    fetchData();
+  }, []);
 
   const handleLogInChange = (e) => {
     const tempObj = loginFormObj;
@@ -45,7 +61,6 @@ export default function HeaderLayout(props) {
     console.log(tempObj);
   }
 
-
   const handleGetOtp = async (e) => {
     console.log('inside handleGetOtp')
     e.preventDefault();
@@ -54,12 +69,10 @@ export default function HeaderLayout(props) {
     console.log('loginFormObj', loginFormObj);
 
     console.log('getOtpResponse1')
-    const getOtpResponse = await axios.post('http://localhost:8200/api/v1/auth/login', loginFormObj)
+    const getOtpResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/login', loginFormObj)
     console.log('getOtpResponse2')
     console.log('getOtpResponse', getOtpResponse);
     const token = getOtpResponse.data.data.jwtToken.message[0]
-
-
 
     const myDecodedToken = decodeToken(token);
     const isMyTokenExpired = isExpired(token);
@@ -89,7 +102,7 @@ export default function HeaderLayout(props) {
     console.log('loginFormObj, ', loginFormObj);
 
     console.log('createSessionResponse1')
-    const createSessionResponse = await axios.post('http://localhost:8200/api/v1/auth/login', loginFormObj)
+    const createSessionResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/login', loginFormObj)
     console.log('createSessionResponse2')
     console.log('createSessionResponse', createSessionResponse);
 
@@ -105,25 +118,26 @@ export default function HeaderLayout(props) {
     }
     console.log('dataFromApi, ', dataFromApi);
 
-    sessionData.sessionDetailsId = dataFromApi.sessionData.sessionDetailsId
-    sessionData.authToken = dataFromApi.sessionData.authToken
+    // sessionData.sessionDetailsId = dataFromApi.sessionData.sessionDetailsId
+    // sessionData.authToken = dataFromApi.sessionData.authToken
 
-    setSessionData(sessionData);
-    console.log('sessionData, ', sessionData);
+    // setSessionData(sessionData);
+    // console.log('sessionData, ', sessionData);
 
     document.getElementById("btn-close-signModel").click();
-
   }
 
   const handleLogout = async () => {
+    console.log('inside handleLogout')
     setIsLoggedin(false)
+    console.log('isLoggedin', isLoggedin)
 
-    const logoutResponse = await axios.post('http://localhost:8200/api/v1/auth/logout', {
+    const logoutResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/logout', {
       userId: loginFormObj.userId,
-      sessionDetailsId: sessionData.sessionDetailsId
+      sessionDetailsId: getUserSessionId()
+      // sessionDetailsId: sessionData.sessionDetailsId
     })
     console.log('logoutResponse', logoutResponse);
-
 
     loginFormObj.userId = ''
     loginFormObj.phoneNumber = ''
@@ -132,12 +146,15 @@ export default function HeaderLayout(props) {
     loginFormObj.isOtpRequested = false
     loginFormObj.otpDetailsId = ''
     loginFormObj.otp = ''
-    setIsLoggedin(loginFormObj);
+    setLoginFormObj({ ...loginFormObj });
 
-    sessionData.sessionDetailsId = ''
-    sessionData.authToken = ''
+    // sessionData.sessionDetailsId = ''
+    // sessionData.authToken = ''
 
-    setSessionData(sessionData);
+    // setSessionData(sessionData);
+
+    // remove local storage
+    const clearLocalStorageRes = clearLocalStorage()
 
     console.log('loggedout');
   }
@@ -149,107 +166,26 @@ export default function HeaderLayout(props) {
     // setLoginFormObj(tempObj)
     // console.log(tempObj);
   }
+  const handleKeyDown = (event) => {
+    console.log('inside handleSearchChange')
+    if (event.key === 'Enter') {
+      console.log('do validate')
+    }
+  }
+
+  // const settingsLogin = ['Account', 'Login'];
+  // const settingsLogout = ['Account', 'Logout'];
+  const [anchorElUser, setAnchorElUser] = React.useState(null);
+  const handleOpenUserMenu = (event) => {
+    setAnchorElUser(event.currentTarget);
+  };
+  const handleCloseUserMenu = () => {
+    setAnchorElUser(null);
+  };
 
   return (
     <>
       <div>
-        <div
-          className="modal fade"
-          id="signin-modal"
-          tabIndex="-1"
-          role="dialog"
-        >
-          <div className="modal-dialog modal-dialog-centered" role="document">
-            <div className="modal-content">
-              <div className="modal-header bg-secondary">
-                <ul className="nav nav-tabs card-header-tabs" role="tablist">
-                  <li className="nav-item">
-                    <a
-                      className="nav-link fw-medium active"
-                      href="#signin-tab"
-                      data-bs-toggle="tab"
-                      role="tab"
-                      aria-selected="true"
-                    >
-                      <i className="ci-unlocked me-2 mt-n1"></i>
-                      Sign in / Create account
-                    </a>
-                  </li>
-                  {/* <li className="nav-item">
-                    <a
-                      className="nav-link fw-medium"
-                      href="#signup-tab"
-                      data-bs-toggle="tab"
-                      role="tab"
-                      aria-selected="false"
-                    >
-                      <i className="ci-user me-2 mt-n1"></i>Sign up
-                    </a>
-                  </li> */}
-                </ul>
-                <button
-                  className="btn-close"
-                  id="btn-close-signModel"
-                  type="button"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                ></button>
-              </div>
-              <div className="modal-body tab-content py-4">
-                <Form
-                  // onSubmit={handleLogInSubmit}
-                  className="needs-validation tab-pane fade show active"
-                  autoComplete="off"
-                  noValidate
-                  id="signin-tab"
-                >
-                  {/* <form
-                  className="needs-validation tab-pane fade show active"
-                  autoComplete="off"
-                  noValidate
-                  id="signin-tab"
-                  > */}
-                  <div className="mb-3">
-                    <label className="form-label" htmlFor="si-email">Phone number</label>
-                    <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
-                    <div className="invalid-feedback"> Please provide a valid Phone number.</div>
-                  </div>
-
-                  <div className="mb-3">
-                    <label className="form-label" htmlFor="si-otp">Enter OTP</label>
-                    <button className="btn btn-link btn-shadow fs-sm" onClick={handleGetOtp} > Get OTP </button>
-                    <input className="form-control" type="text" id="si-otp" placeholder="Enter OTP" name="otp" value={loginFormObj.otp} onChange={handleLogInChange} />
-                    <div className="invalid-feedback"> Please provide a valid OTP.</div>
-                  </div>
-
-                  <div className="mb-3 d-flex flex-wrap justify-content-between">
-                    <label className="form-label"> <strong>OR</strong> </label>
-                  </div>
-
-                  <div className="mb-3">
-                    <label className="form-label" htmlFor="si-password">Password</label>
-                    <div className="password-toggle">
-                      <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
-                      <label className="password-toggle-btn" aria-label="Show/hide password" >
-                        <input className="password-toggle-check" type="checkbox" />
-                        <span className="password-toggle-indicator"></span>
-                      </label>
-                    </div>
-                  </div>
-
-                  <div className="container">
-                    <div className="row">
-                      <button className="btn btn-primary d-block w-100" type="submit" onClick={handleLogInSubmit} > Submit </button>
-                    </div>
-                  </div>
-                  {/* </form> */}
-                </Form>
-
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* <!-- Navbar--> */}
         <header className="bg-light shadow-sm" data-fixed-element>  {/* fixed-top */}
           <div className="navbar navbar-expand-lg navbar-light">
@@ -263,31 +199,21 @@ export default function HeaderLayout(props) {
               {/* <!-- Search--> */}
               <div className="input-group d-none d-lg-flex flex-nowrap mx-4">
                 <i className="ci-search position-absolute top-50 start-0 translate-middle-y ms-3"></i>
-                <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} />
+                <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleKeyDown} />
                 <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
                   <option>All categories</option>
-                  {/* <option>Computers</option>
-                      <option>Smartphones</option>
-                      <option>TV, Video, Audio</option>
-                      <option>Cameras</option>
-                      <option>Headphones</option>
-                      <option>Wearables</option>
-                      <option>Printers</option>
-                      <option>Video Games</option>
-                      <option>Home Music</option>
-                      <option>Data Storage</option> */}
                 </select>
               </div>
               {/* <!-- Toolbar--> */}
               <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
-                <button
+                {/* <button
                   className="navbar-toggler"
                   type="button"
                   data-bs-toggle="offcanvas"
                   data-bs-target="#sideNav"
                 >
                   <span className="navbar-toggler-icon"></span>
-                </button>
+                </button> */}
                 <a
                   className="navbar-tool d-flex d-lg-none"
                   href="#searchBox"
@@ -307,157 +233,135 @@ export default function HeaderLayout(props) {
                       <i className="navbar-tool-icon ci-heart"></i>
                     </div>
                   </a> */}
-                <a
-                  className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
-                  href="#signin-modal"
-                  id="loginModal"
-                  data-bs-toggle="modal"
-                >
-                  <div className="navbar-tool-icon-box">
-                    <i className="navbar-tool-icon ci-user"></i>
-                  </div>
-                  {isLoggedin ?
+
+                {/* <div className="navbar-tool-icon-box">
+                  <i className="navbar-tool-icon ci-user"></i>
+                </div>
+                {isLoggedin ?
+                  <>
                     <div className="navbar-tool-text ms-n3" display='none' >
                       My Account
                     </div>
-                    :
+                    <button className="btn btn-link" type="button" onClick={handleLogout}>Logout</button>
+                  </>
+                  :
+                  <>
                     <div className="navbar-tool-text ms-n3">
-                      Login
+                      <a
+                        className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
+                        href="#signin-modal"
+                        id="loginModal"
+                        data-bs-toggle="modal"
+                      >
+                        Login
+                      </a>
                     </div>
-                  }
-                </a>
-                {isLoggedin && <button className="btn btn-link" type="button" onClick={handleLogout}>Logout</button>}
+                  </>} */}
+
+                <div>
+                  <Toolbar disableGutters>
+                    <Box sx={{ flexGrow: 0 }}>
+                      <Tooltip title="Open settings">
+                        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
+                          <Avatar alt="" />
+                        </IconButton>
+                      </Tooltip>
+                      {isLoggedin ?
+                        <Menu
+                          sx={{ mt: '45px' }}
+                          id="menu-appbar"
+                          anchorEl={anchorElUser}
+                          anchorOrigin={{
+                            vertical: 'top',
+                            horizontal: 'right',
+                          }}
+                          keepMounted
+                          transformOrigin={{
+                            vertical: 'top',
+                            horizontal: 'right',
+                          }}
+                          open={Boolean(anchorElUser)}
+                          onClose={handleCloseUserMenu}
+                        >
+                          <MenuItem>
+                            <Typography textAlign="center">Account</Typography>
+                          </MenuItem>
+                          <MenuItem>
+                            <Typography textAlign="center">Orders</Typography>
+                          </MenuItem>
+                          <MenuItem>
+                            <Typography textAlign="center">
+                              <a
+                                className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
+                                onClick={handleLogout}
+                              >Logout</a>
+                              {/* <button className="btn btn-link" type="button" onClick={handleLogout}>Logout</button> */}
+                            </Typography>
+                          </MenuItem>
+                          {/* {settingsLogin.map((setting) => (
+                          <MenuItem key={setting} onClick={handleCloseUserMenu}>
+                            <Typography textAlign="center">{setting}</Typography>
+                          </MenuItem>
+                        ))} */}
+                        </Menu>
+                        :
+                        <Menu
+                          sx={{ mt: '45px' }}
+                          id="menu-appbar"
+                          anchorEl={anchorElUser}
+                          anchorOrigin={{
+                            vertical: 'top',
+                            horizontal: 'right',
+                          }}
+                          keepMounted
+                          transformOrigin={{
+                            vertical: 'top',
+                            horizontal: 'right',
+                          }}
+                          open={Boolean(anchorElUser)}
+                          onClose={handleCloseUserMenu}
+                        >
+                          <MenuItem>
+                            <Typography textAlign="center">
+                              <a
+                                className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
+                                href="#signin-modal"
+                                id="loginModal"
+                                data-bs-toggle="modal"
+                                onClick={handleCloseUserMenu}
+                              >
+                                <Link to={"/auth"}
+                                >Login</Link>
+                              </a>
+                            </Typography>
+                          </MenuItem>
+                          {/* {settingsLogin.map((setting) => (
+                          <MenuItem key={setting} onClick={handleCloseUserMenu}>
+                            <Typography textAlign="center">{setting}</Typography>
+                          </MenuItem>
+                        ))} */}
+                        </Menu>}
+                    </Box>
+                  </Toolbar>
+                </div>
+
                 <div className="navbar-tool dropdown ms-3">
                   <Link to={"/cart"}
-                    className="navbar-tool-icon-box bg-secondary dropdown-toggle"
+                    className="navbar-tool-icon-box bg-secondary"
                   >
-                    <span className="navbar-tool-label">3</span>
-                    <i className="navbar-tool-icon ci-cart"></i>
+                    {/* <span className="navbar-tool-label">3</span> */}
+                    <div>
+                      <i className="navbar-tool-icon ci-cart"></i>
+                    </div>
+                  </Link>
+                  <Link to={"/cart"}
+                    className="navbar-tool-icon-box dropdown-toggle"
+                  >
+                    <span className="dropdown-toggle" >Cart</span>
                   </Link>
                   {/* <Link to={"/cart"} className="navbar-tool-text">
                       My Cart
                     </Link> */}
-                  {/* <div className="dropdown-menu dropdown-menu-end">
-                      <div
-                        className="widget widget-cart px-3 pt-2 pb-3"
-                        style={{ width: "20rem" }}
-                      >
-                        <div
-                          style={{ height: "15rem" }}
-                          data-simplebar
-                          data-simplebar-auto-hide="false"
-                        >
-                          <div className="widget-cart-item pb-2 border-bottom">
-                            <button
-                              className="btn-close text-danger"
-                              type="button"
-                              aria-label="Remove"
-                            >
-                              <span aria-hidden="true">&times;</span>
-                            </button>
-                            <div className="d-flex align-items-center">
-                              <a className="d-block" href="grocery-single.html">
-                                <img
-                                  src="img/grocery/cart/th01.jpg"
-                                  width="64"
-                                  alt="Product"
-                                />
-                              </a>
-                              <div className="ps-2">
-                                <h6 className="widget-product-title">
-                                  <a href="grocery-single.html">
-                                    Frozen Oven-ready Poultry
-                                  </a>
-                                </h6>
-                                <div className="widget-product-meta">
-                                  <span className="text-accent me-2">
-                                    $15.<small>00</small>
-                                  </span>
-                                  <span className="text-muted">x 1</span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="widget-cart-item py-2 border-bottom">
-                            <button
-                              className="btn-close text-danger"
-                              type="button"
-                              aria-label="Remove"
-                            >
-                              <span aria-hidden="true">&times;</span>
-                            </button>
-                            <div className="d-flex align-items-center">
-                              <a className="d-block" href="grocery-single.html">
-                                <img
-                                  src="img/grocery/cart/th02.jpg"
-                                  width="64"
-                                  alt="Product"
-                                />
-                              </a>
-                              <div className="ps-2">
-                                <h6 className="widget-product-title">
-                                  <a href="grocery-single.html">
-                                    Nut Chocolate Paste (750g)
-                                  </a>
-                                </h6>
-                                <div className="widget-product-meta">
-                                  <span className="text-accent me-2">
-                                    $6.<small>50</small>
-                                  </span>
-                                  <span className="text-muted">x 1</span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="widget-cart-item py-2 border-bottom">
-                            <button
-                              className="btn-close text-danger"
-                              type="button"
-                              aria-label="Remove"
-                            >
-                              <span aria-hidden="true">&times;</span>
-                            </button>
-                            <div className="d-flex align-items-center">
-                              <a className="d-block" href="grocery-single.html">
-                                <img
-                                  src="img/grocery/cart/th03.jpg"
-                                  width="64"
-                                  alt="Product"
-                                />
-                              </a>
-                              <div className="ps-2">
-                                <h6 className="widget-product-title">
-                                  <a href="grocery-single.html">
-                                    Mozzarella Mini Cheese
-                                  </a>
-                                </h6>
-                                <div className="widget-product-meta">
-                                  <span className="text-accent me-2">
-                                    $3.<small>50</small>
-                                  </span>
-                                  <span className="text-muted">x 1</span>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="d-flex flex-wrap justify-content-between align-items-center pt-3">
-                          <div className="fs-sm me-2 py-2">
-                            <span className="text-muted">Total:</span>
-                            <span className="text-accent fs-base ms-1">
-                              $25.<small>00</small>
-                            </span>
-                          </div>
-                          <a
-                            className="btn btn-primary btn-sm"
-                            href="grocery-checkout.html"
-                          >
-                            <i className="ci-card me-2 fs-base align-middle"></i>
-                            Checkout<i className="ci-arrow-right ms-1 me-n1"></i>
-                          </a>
-                        </div>
-                      </div>
-                    </div> */}
                 </div>
               </div>
             </div>
