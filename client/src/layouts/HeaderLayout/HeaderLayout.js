@@ -135,7 +135,6 @@ export default function HeaderLayout(props) {
     const logoutResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/logout', {
       userId: loginFormObj.userId,
       sessionDetailsId: getUserSessionId()
-      // sessionDetailsId: sessionData.sessionDetailsId
     })
     console.log('logoutResponse', logoutResponse);
 
@@ -157,6 +156,8 @@ export default function HeaderLayout(props) {
     const clearLocalStorageRes = clearLocalStorage()
 
     console.log('loggedout');
+    window.location.reload();
+
   }
 
   const handleSearchChange = (e) => {
@@ -206,14 +207,6 @@ export default function HeaderLayout(props) {
               </div>
               {/* <!-- Toolbar--> */}
               <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
-                {/* <button
-                  className="navbar-toggler"
-                  type="button"
-                  data-bs-toggle="offcanvas"
-                  data-bs-target="#sideNav"
-                >
-                  <span className="navbar-toggler-icon"></span>
-                </button> */}
                 <a
                   className="navbar-tool d-flex d-lg-none"
                   href="#searchBox"
@@ -227,41 +220,11 @@ export default function HeaderLayout(props) {
                     <i className="navbar-tool-icon ci-search"></i>
                   </div>
                 </a>
-                {/* <a className="navbar-tool d-none d-lg-flex" href="#">
-                    <span className="navbar-tool-tooltip">Wishlist</span>
-                    <div className="navbar-tool-icon-box">
-                      <i className="navbar-tool-icon ci-heart"></i>
-                    </div>
-                  </a> */}
-
-                {/* <div className="navbar-tool-icon-box">
-                  <i className="navbar-tool-icon ci-user"></i>
-                </div>
-                {isLoggedin ?
-                  <>
-                    <div className="navbar-tool-text ms-n3" display='none' >
-                      My Account
-                    </div>
-                    <button className="btn btn-link" type="button" onClick={handleLogout}>Logout</button>
-                  </>
-                  :
-                  <>
-                    <div className="navbar-tool-text ms-n3">
-                      <a
-                        className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
-                        href="#signin-modal"
-                        id="loginModal"
-                        data-bs-toggle="modal"
-                      >
-                        Login
-                      </a>
-                    </div>
-                  </>} */}
 
                 <div>
                   <Toolbar disableGutters>
                     <Box sx={{ flexGrow: 0 }}>
-                      <Tooltip title="Open settings">
+                      <Tooltip title="Account">
                         <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
                           <Avatar alt="" />
                         </IconButton>
@@ -295,14 +258,8 @@ export default function HeaderLayout(props) {
                                 className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
                                 onClick={handleLogout}
                               >Logout</a>
-                              {/* <button className="btn btn-link" type="button" onClick={handleLogout}>Logout</button> */}
                             </Typography>
                           </MenuItem>
-                          {/* {settingsLogin.map((setting) => (
-                          <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                            <Typography textAlign="center">{setting}</Typography>
-                          </MenuItem>
-                        ))} */}
                         </Menu>
                         :
                         <Menu
@@ -325,21 +282,10 @@ export default function HeaderLayout(props) {
                             <Typography textAlign="center">
                               <a
                                 className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
-                                href="#signin-modal"
-                                id="loginModal"
-                                data-bs-toggle="modal"
-                                onClick={handleCloseUserMenu}
-                              >
-                                <Link to={"/auth"}
-                                >Login</Link>
-                              </a>
+                                href='http://localhost:3000/auth'
+                              >Login</a>
                             </Typography>
                           </MenuItem>
-                          {/* {settingsLogin.map((setting) => (
-                          <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                            <Typography textAlign="center">{setting}</Typography>
-                          </MenuItem>
-                        ))} */}
                         </Menu>}
                     </Box>
                   </Toolbar>
@@ -349,7 +295,6 @@ export default function HeaderLayout(props) {
                   <Link to={"/cart"}
                     className="navbar-tool-icon-box bg-secondary"
                   >
-                    {/* <span className="navbar-tool-label">3</span> */}
                     <div>
                       <i className="navbar-tool-icon ci-cart"></i>
                     </div>
@@ -359,9 +304,6 @@ export default function HeaderLayout(props) {
                   >
                     <span className="dropdown-toggle" >Cart</span>
                   </Link>
-                  {/* <Link to={"/cart"} className="navbar-tool-text">
-                      My Cart
-                    </Link> */}
                 </div>
               </div>
             </div>

@@ -24,16 +24,11 @@ export default function App() {
         <Switch>
           {/* <Route path='/login' exact component={LoginScreen}></Route> */}
           <Route path='/productlist' exact component={ProductsListScreen}></Route>
-          <Route
-            exact
-            path='/product/:productId'
-            component={ProductScreen}
-          ></Route>
-
-          <Route path='/cart' component={withAuthHoc(CartScreen)}></Route>
-          <Route path='/checkout' component={withAuthHoc(CheckoutScreen)}></Route>
-          <Route path="/orders" component={withAuthHoc(OrdersScreen)}></Route>
-          <Route path="/auth" component={AuthScreen}></Route>
+          <Route path='/product/:productId' exact component={ProductScreen}></Route>
+          <Route path='/cart' exact component={withAuthHoc(CartScreen)}></Route>
+          <Route path='/checkout' exact component={withAuthHoc(CheckoutScreen)}></Route>
+          <Route path="/orders" exact component={withAuthHoc(OrdersScreen)}></Route>
+          <Route path="/auth" exact component={AuthScreen}></Route>
           {/* <Route path="/admin" component={ProductScreenAdmin}></Route> */}
           <Route path='*' component={HomeScreen}></Route>
         </Switch>

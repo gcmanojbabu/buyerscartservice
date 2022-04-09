@@ -4,18 +4,6 @@ var fs = require("fs");
 var privateKey = fs.readFileSync("certificates/jwt/private.key");
 
 
-const ob = {
-  roles: ["creator", "viewer"],
-  email: "balaji.r@purpleslate.in",
-  active: true,
-  clientId: "ed2d246b-43d1-48e3-b36b-8796134a9844",
-  userType: "google",
-  given_name: "Balaji",
-  family_name: "R",
-  name: "Balaji R",
-  exp: 3245076362,
-  iss: "http://buyerscart.in",
-};
 // var token = jwt.sign(ob, privateKey, { algorithm: "RS256" });
 // console.log("Generated token", token);
 // // var cert = fs.readFileSync('private.key');
@@ -35,10 +23,8 @@ export class JwtToken {
       console.log("inside jwt generateToken");
       let message = [];
 
-      console.log("data", data)
-
       var token = jwt.sign(data, privateKey, { expiresIn: '1h' }, { algorithm: "RS256" });
-
+      console.log("first", token)
       message.push(token);
 
       return {

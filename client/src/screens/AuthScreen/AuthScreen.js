@@ -18,6 +18,7 @@ import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
 import TabPanel from '@mui/lab/TabPanel';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
+// import { useHistory } from "react-router-dom";
 
 export default function AuthScreen(props) {
   const [isLoggedin, setIsLoggedin] = useState(false);
@@ -40,6 +41,7 @@ export default function AuthScreen(props) {
   const [dataFromApi, setDataFromApi] = useState({})
   const [searchTerm, setSearchTerm] = useState('')
   const [haveAccount, setHaveAccount] = useState(true)
+  // let history = useHistory();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -118,68 +120,21 @@ export default function AuthScreen(props) {
     console.log('isMyTokenExpired', isMyTokenExpired);
     if (!isMyTokenExpired) {
       setDataFromApi(myDecodedToken);
+      console.log('dataFromApi, ', dataFromApi);
       setIsLoggedin(true)
-    }
-    console.log('dataFromApi, ', dataFromApi);
-
-    // sessionData.sessionDetailsId = dataFromApi.sessionData.sessionDetailsId
-    // sessionData.authToken = dataFromApi.sessionData.authToken
-
-    // setSessionData(sessionData);
-    // console.log('sessionData, ', sessionData);
-
-    document.getElementById("btn-close-signModel").click();
-  }
-
-  const handleLogout = async () => {
-    console.log('inside handleLogout')
-    setIsLoggedin(false)
-    console.log('isLoggedin', isLoggedin)
-
-    const logoutResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/logout', {
-      userId: loginFormObj.userId,
-      sessionDetailsId: getUserSessionId()
-      // sessionDetailsId: sessionData.sessionDetailsId
-    })
-    console.log('logoutResponse', logoutResponse);
-
-    loginFormObj.userId = ''
-    loginFormObj.phoneNumber = ''
-    loginFormObj.email = ''
-    loginFormObj.password = ''
-    loginFormObj.isOtpRequested = false
-    loginFormObj.otpDetailsId = ''
-    loginFormObj.otp = ''
-    setLoginFormObj({ ...loginFormObj });
-
-    // sessionData.sessionDetailsId = ''
-    // sessionData.authToken = ''
-
-    // setSessionData(sessionData);
-
-    // remove local storage
-    const clearLocalStorageRes = clearLocalStorage()
-
-    console.log('loggedout');
-  }
-
-  const handleSearchChange = (e) => {
-    // const tempObj = loginFormObj;
-    // tempObj[e.target.name] = e.target.value;
-
-    // setLoginFormObj(tempObj)
-    // console.log(tempObj);
-  }
-  const handleKeyDown = (event) => {
-    console.log('inside handleSearchChange')
-    if (event.key === 'Enter') {
-      console.log('do validate')
+      props.history.push("/");
+      console.log(props)
     }
   }
 
   const toggleForm = (event) => {
     console.log('inside toggleForm')
-    setHaveAccount(false)
+    if (haveAccount) {
+      setHaveAccount(false)
+    }
+    else {
+      setHaveAccount(true)
+    }
   }
 
 
@@ -195,16 +150,32 @@ export default function AuthScreen(props) {
           <div className="modal-content" style={{ width: '500px' }}>
             <div className="modal-header bg-secondary">
 
-              <ul className="nav nav-tabs card-header-tabs" role="tablist">
-                <Button variant="text" style={{ fontWeight: '20px' }}>
-                  <li className="nav-item"><a className="nav-link fw-medium active" href="#"><i className="ci-unlocked me-2 mt-n1"></i>Sign in</a></li>
-                </Button>
-                <Button variant="text">Text</Button>
-              </ul>
-              <ul className="nav nav-tabs card-header-tabs" role="tablist">
-                <li className="nav-item"><a className="nav-link fw-medium active" href="#"><i className="ci-unlocked me-2 mt-n1"></i>Sign in</a></li>
-                <li className="nav-item"><a className="nav-link fw-medium" onClick={toggleForm}><i className="ci-user me-2 mt-n1"></i>Create Account</a></li>
-              </ul>
+              {haveAccount ?
+                <ul className="nav nav-tabs card-header-tabs" role="tablist">
+                  <li className="nav-item">
+                    <Button variant="text" >
+                      <div className="nav-link fw-medium active" ><i className="ci-unlocked me-2 mt-n1"></i><p style={{ fontWeight: 'bold', display: 'inline' }}>Sign in</p></div>
+                    </Button>
+                  </li>
+                  <li className="nav-item" >
+                    <Button variant="text" onClick={toggleForm} style={{ color: "#4b566b" }}>
+                      <div className="nav-link fw-medium"><i className="ci-user me-2 mt-n1"></i><p style={{ fontWeight: 'bold', display: 'inline' }}>Create Account</p></div>
+                    </Button>
+                  </li>
+                </ul>
+                :
+                <ul className="nav nav-tabs card-header-tabs" role="tablist">
+                  <li className="nav-item">
+                    <Button variant="text" onClick={toggleForm} style={{ color: "#4b566b" }}>
+                      <div className="nav-link fw-medium " ><i className="ci-unlocked me-2 mt-n1"></i><p style={{ fontWeight: 'bold', display: 'inline' }}>Sign in</p></div>
+                    </Button>
+                  </li>
+                  <li className="nav-item">
+                    <Button variant="text">
+                      <div className="nav-link fw-medium active"><i className="ci-user me-2 mt-n1"></i><p style={{ fontWeight: 'bold', display: 'inline' }}>Create Account</p></div>
+                    </Button>
+                  </li>
+                </ul>}
 
             </div>
             <div className="modal-body tab-content py-4">
@@ -245,7 +216,7 @@ export default function AuthScreen(props) {
                       <label className="form-check-label" htmlFor="si-remember">I agree to <a href='#'>terms and conditions</a></label>
                     </div>
                   </div>
-                  <button className="btn btn-primary d-block w-100" type="submit">Submit</button>
+                  <button className="btn btn-primary d-block w-100" onClick={handleLogInSubmit}>Submit</button>
                 </form>
                 :
                 <form className="needs-validation tab-pane show active" autoComplete="off" noValidate id="signup-tab">
@@ -254,27 +225,37 @@ export default function AuthScreen(props) {
                     <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
                     <div className="invalid-feedback"> Please provide a valid Phone number.</div>
                   </div>
+
                   <div className="mb-3">
-                    <label className="form-label" htmlFor="su-password">Password</label>
+                    <label className="form-label" htmlFor="si-password">Password</label>
                     <div className="password-toggle">
-                      <input className="form-control" type="password" id="su-password" required />
-                      <label className="password-toggle-btn" aria-label="Show/hide password">
-                        <input className="password-toggle-check" type="checkbox" /><span className="password-toggle-indicator"></span>
+                      <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
+                      <label className="password-toggle-btn" aria-label="Show/hide password" >
+                        <input className="password-toggle-check" type="checkbox" />
+                        <span className="password-toggle-indicator"></span>
                       </label>
                     </div>
                   </div>
+
                   <div className="mb-3">
-                    <label className="form-label" htmlFor="su-password-confirm">Confirm Password</label>
+                    <label className="form-label" htmlFor="si-password">Confirm Password</label>
                     <div className="password-toggle">
-                      <input className="form-control" type="password" id="su-password-confirm" required />
-                      <label className="password-toggle-btn" aria-label="Show/hide password">
-                        <input className="password-toggle-check" type="checkbox" /><span className="password-toggle-indicator"></span>
+                      <input className="form-control" type="password" id="si-password" placeholder="Re-Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
+                      <label className="password-toggle-btn" aria-label="Show/hide password" >
+                        <input className="password-toggle-check" type="checkbox" />
+                        <span className="password-toggle-indicator"></span>
                       </label>
                     </div>
                   </div>
-                  <button className="btn btn-primary btn-shadow d-block w-100" type="submit">Sign up</button>
-                </form>
-              }
+
+                  <div className="mb-3 d-flex flex-wrap justify-content-between">
+                    <div className="form-check mb-2">
+                      <input className="form-check-input" type="checkbox" id="si-remember" />
+                      <label className="form-check-label" htmlFor="si-remember">I agree to <a href='#'>terms and conditions</a></label>
+                    </div>
+                  </div>
+                  <button className="btn btn-primary d-block w-100" type="submit">Submit</button>
+                </form>}
             </div>
           </div>
         </Grid>

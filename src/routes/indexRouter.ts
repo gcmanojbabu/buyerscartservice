@@ -1,8 +1,8 @@
 const router = require('express').Router();
 
-// import { healthStatus } from '../controllers/healthController';
 import { healthStatus } from '../controllers/healthController';
+const withAuth = require('../middlewares/authMiddleware')
 
-router.get('/health', healthStatus);
+router.get('/health', withAuth, healthStatus);
 
 module.exports = router;
