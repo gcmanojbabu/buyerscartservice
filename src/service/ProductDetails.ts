@@ -247,7 +247,7 @@ export class ProductDetails {
 
       // const getProductsFromDBResponse = await productDetails.find({ "name": { $regex: data.searchTerm } });
       const getProductsFromDBResponse = await productDetails.find(
-        { $or: [{ name: { $regex: data.searchTerm } }, { desc: { $regex: data.searchTerm } }, { $caseSensitive: false }] }
+        { $or: [{ name: { $regex: data.searchTerm, $options: 'i' } }, { desc: { $regex: data.searchTerm, $options: 'i' } }] }
       );
 
       console.log("getProductsFromDBResponse", getProductsFromDBResponse);

@@ -5,14 +5,15 @@ import slide02 from "assets/img/grocery/slider/slide02.jpg";
 import steps01 from "assets/img/grocery/steps/01.png";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-import LoginScreen from "screens/LoginScreen/LoginScreen";
+// import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
 import { Grid, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
+import { getUserId } from "helpers/handleAuthToken";
 
-export default function ProductsListScreen() { // to arrow
+export default function ProductsListScreen(props) {
   const [productsDetails, setProductsDetails] = useState([{
     name: '',
     productId: '',
@@ -30,14 +31,23 @@ export default function ProductsListScreen() { // to arrow
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+
+    let searchtermTemp = ''
+    if (props.location.search) {
+      console.log('searchterm', props.location.search.split('=')[1])
+      searchtermTemp = props.location.search.split('=')[1]
+    }
+
     const fetchData = async () => {
+      console.log('searchTerm in fetch', searchtermTemp)
       setLoading(true);
+      console.log('loads')
       try {
         let temp = [];
         console.log('productsDetailsResponse1')
         const productsDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getBySearch/', {
-          "searchTerm": "keychain", // TODO: from search bar
-          "userId": "4e19c8b4-c8f2-4548-b7e2-385229bccbd0"
+          "searchTerm": searchtermTemp,
+          "userId": getUserId()
         })
         console.log('productsDetailsResponse2')
         console.log('productsDetailsResponse', productsDetailsResponse)
@@ -49,11 +59,14 @@ export default function ProductsListScreen() { // to arrow
       } catch (error) {
         console.error(error.message);
       }
+      console.log('loads2')
       setLoading(false);
     }
     fetchData();
 
-  }, []);
+  }, [
+    props.location.search // whenever searchTerm from url ?search=searchTerm changes
+  ]);
 
   return (
     <>
@@ -137,7 +150,7 @@ export default function ProductsListScreen() { // to arrow
                         Sneakers &amp; Keds
                       </a>
                       <h3 className="product-title fs-base">
-                        <Link to={"/product" + element.productId}>
+                        <Link to={"/product/" + element.productId}>
                           {element.name}
                         </Link>
                       </h3>
@@ -167,71 +180,6 @@ export default function ProductsListScreen() { // to arrow
                       >
                         {element.desc}
                       </p>
-                      {/* <div className="card-body card-body-hidden">
-                          <div className="pb-2">
-                            <div className="form-check form-option form-check-inline mb-2">
-                              <input
-                                className="form-check-input"
-                                type="radio"
-                                name="size1"
-                                id="s-75"
-                              />
-                              <label className="form-option-label" htmlFor="s-75">
-                                7.5
-                              </label>
-                            </div>
-                            <div className="form-check form-option form-check-inline mb-2">
-                              <input
-                                className="form-check-input"
-                                type="radio"
-                                name="size1"
-                                id="s-80"
-                                defaultChecked
-                              />
-                              <label className="form-option-label" htmlFor="s-80">
-                                8
-                              </label>
-                            </div>
-                            <div className="form-check form-option form-check-inline mb-2">
-                              <input
-                                className="form-check-input"
-                                type="radio"
-                                name="size1"
-                                id="s-85"
-                              />
-                              <label className="form-option-label" htmlFor="s-85">
-                                8.5
-                              </label>
-                            </div>
-                            <div className="form-check form-option form-check-inline mb-2">
-                              <input
-                                className="form-check-input"
-                                type="radio"
-                                name="size1"
-                                id="s-90"
-                              />
-                              <label className="form-option-label" htmlFor="s-90">
-                                9
-                              </label>
-                            </div>
-                          </div>
-                          <button
-                            className="btn btn-primary btn-sm mb-2"
-                            type="button"
-                          >
-                            <i className="ci-cart fs-sm me-1"></i>Add to Cart
-                          </button>
-                          <div className="text-start">
-                            <a
-                              className="nav-link-style fs-ms"
-                              href="#quick-view"
-                              data-bs-toggle="modal"
-                            >
-                              <i className="ci-eye align-middle me-1"></i>Quick
-                              view
-                            </a>
-                          </div>
-                        </div> */}
                     </div>
                   </div>
                   <div className="border-top pt-3 mt-3"></div>

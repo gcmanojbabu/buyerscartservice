@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
 import { OtpGenerator } from "../service/OtpGenerator";
 import { JwtToken } from "../service/jwt";
-import { Logout } from "../service/Logout";
+import { Auth } from "../service/AuthDetails";
 const moment = require("moment");
 const createUserController = require("../controllers/createUserController");
 const SessionController = require("./SessionController");
@@ -23,7 +23,7 @@ var privateKey = fs.readFileSync("certificates/jwt/private.key");
 export const logoutController = async (req: Request, res: Response, next: NextFunction) => {
   console.log("inside logoutController");
   const logoutRequest = req.body;
-  const logoutResponse = await new Logout().logout(logoutRequest);
+  const logoutResponse = await new Auth().logout(logoutRequest);
   res.status(logoutResponse.status).send(logoutResponse);
 }
 
@@ -269,6 +269,25 @@ export const authController = async (req: Request, res: Response, next: NextFunc
     res.status(500).send({ status: "Error" });
   }
 };
+
+export async function signUpController(req: Request, res: Response, next: NextFunction) {
+  const signUpRequest = req.body;
+  const signUpResponse = await new Auth().signUp(signUpRequest);
+
+  try {
+    let responseData: any = signUpResponse;
+    responseData = {
+      isUserCreated: responseData.message[0].userCreated ? true : false,
+      isUserExisted: responseData.message[0].checkUserExist ? true : false,
+    }
+
+    res.status(200).send({ status: "Success", data: responseData, message: 'SignUp successfully' });
+  }
+  catch (error) {
+    console.log(error);
+    res.status(500).send({ status: "Error" });
+  }
+}
 
 export const checkUserExist = async (data, key: string = "phoneNumber") => {
   console.log("inside checkUserExist");

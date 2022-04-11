@@ -10,7 +10,7 @@ import product03 from "assets/img/products/PhotoEngarvedKeychain01/03.jpg";
 import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-import LoginScreen from "screens/LoginScreen/LoginScreen";
+// import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
 import { Alert, Button, Grid, Snackbar, Stack, TextField } from "@mui/material";
 import axios from "axios";
@@ -164,7 +164,6 @@ export default class ProductScreen extends Component {
     }
   }
 
-
   handleClick = (value) => {
     console.log('vertical', value.vertical)
     console.log('horizontal', value.horizontal)
@@ -299,12 +298,12 @@ export default class ProductScreen extends Component {
               </div>
             </div>
 
-            {/* <!-- Reviews--> */}
+            {/* <!-- Reviews--> // TODO: Needs to be fixed 
             <div className="border-top border-bottom my-lg-3 py-5">
               <div className="container pt-md-2" id="reviews">
                 <h2 className="h3 pb-2">Reviews</h2>
                 <div className="row pt-4">
-                  {/* <!-- Reviews list--> */}
+                  <!-- Reviews list-->
                   <div className="col-md-7" >
                     <div className="d-flex justify-content-end pb-4">
                       <div className="d-flex align-items-center flex-nowrap">
@@ -318,12 +317,11 @@ export default class ProductScreen extends Component {
                         </select>
                       </div>
                     </div>
-                    {/* <!-- Review--> */}
+                    <!-- Review-->
                     {feedbackDetails.map((element, index) => {
                       return <div className="product-review pb-4 mb-4 border-bottom" key={index}>
                         <div className="d-flex mb-3">
                           <div className="d-flex align-items-center me-4 pe-2">
-                            {/* <img className="rounded-circle" src="/img/shop/reviews/011.svg" width="50" alt="Rafael Marquez" /> */}
                             <PersonIcon className="rounded-circle" width="50" alt="" fontSize="large" />
                             <div className="ps-3">
                               <h6 className="fs-sm mb-0">Rafael Marquez</h6><span className="fs-ms text-muted">{moment(element.createdAt).format('DD-MMM-YYYY')}</span>
@@ -347,7 +345,7 @@ export default class ProductScreen extends Component {
                       <button className="btn btn-outline-accent" type="button"><i className="ci-reload me-2"></i>Load more reviews</button>
                     </div>
                   </div>
-                  {/* <!-- Leave review form--> */}
+                  <!-- Leave review form-->
                   <div className="col-md-5 mt-2 pt-4 mt-md-0 pt-md-0">
                     <div className="row pb-3">
                       <div className="border-bottom pb-4 mb-4 ">
@@ -443,7 +441,8 @@ export default class ProductScreen extends Component {
                   </Snackbar>
                 </div>
               </div>
-            </div>
+            </div> */}
+
           </div>
 
           {/* <!-- Product list (You may also like)--> */}

@@ -33,7 +33,7 @@ router.post('/updateCart', updateCartController);
 router.post('/addOrder', addOrderController);
 router.post('/getOrder', getOrdersController);
 
-// imag
+// image
 router.post('/image', addImageController);
 
 module.exports = router;

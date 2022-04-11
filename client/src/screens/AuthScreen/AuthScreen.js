@@ -7,9 +7,9 @@ import React, { Component, useEffect, useState } from "react";
 // import product01 from "assets/img/grocery/catalog/01.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-import LoginScreen from "screens/LoginScreen/LoginScreen";
+// import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, Tab, Tabs, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
+import { Alert, Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, Snackbar, Tab, Tabs, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
@@ -27,11 +27,14 @@ export default function AuthScreen(props) {
     phoneNumber: '',
     email: '',
     password: '',
+    ConfirmPassword: '',
     isOtpRequested: false,
     channel: 'web',
     userType: 'customer',
     otpDetailsId: '',
     otp: '',
+    isLoginAgree: false,
+    isSignupAgree: false,
   })
   // const [sessionData, setSessionData] = useState({
   //   sessionDetailsId: '',
@@ -42,6 +45,9 @@ export default function AuthScreen(props) {
   const [searchTerm, setSearchTerm] = useState('')
   const [haveAccount, setHaveAccount] = useState(true)
   // let history = useHistory();
+
+  const [SnackbarOpen, setSnackbarOpen] = useState(false)
+  const [snackbarMessage, setSnackbarMessage] = useState('')
 
   useEffect(() => {
     const fetchData = async () => {
@@ -56,6 +62,7 @@ export default function AuthScreen(props) {
       }
     }
     fetchData();
+
   }, []);
 
   const handleLogInChange = (e) => {
@@ -123,11 +130,51 @@ export default function AuthScreen(props) {
       console.log('dataFromApi, ', dataFromApi);
       setIsLoggedin(true)
       props.history.push("/");
-      console.log(props)
     }
   }
 
-  const toggleForm = (event) => {
+  const handleSignUpSubmit = async (e) => {
+    console.log('inside handleSignUpSubmit')
+    e.preventDefault();
+
+    let isValidated = false
+    let signUpResponse = {}
+    if (loginFormObj.password === loginFormObj.ConfirmPassword) {
+      isValidated = true
+    }
+
+    if (isValidated) {
+      console.log('signUpResponse1')
+      signUpResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/signUp', {
+        phoneNumber: loginFormObj.phoneNumber,
+        password: loginFormObj.password,
+        channel: loginFormObj.channel,
+        userType: loginFormObj.userType,
+      })
+      console.log('signUpResponse2')
+      console.log('signUpResponse', signUpResponse);
+    }
+
+    if (signUpResponse.data.data.isUserCreated) {
+      handleLogInSubmit(e)
+    }
+
+    if (signUpResponse.data.data.isUserExisted) {
+      setSnackbarMessage('Account already existed! <strong> Please Login</strong>')
+      handleSnackbarClick()
+    }
+
+  }
+
+  // Snackbar bar
+  const handleSnackbarClick = (value) => {
+    setSnackbarOpen(true)
+  };
+  const handleSnackbarClose = () => {
+    setSnackbarOpen(false)
+  };
+
+  const toggleForm = () => {
     console.log('inside toggleForm')
     if (haveAccount) {
       setHaveAccount(false)
@@ -135,6 +182,32 @@ export default function AuthScreen(props) {
     else {
       setHaveAccount(true)
     }
+  }
+
+  const toggleLoginAgree = () => {
+    console.log('inside toggleAgree')
+    const tempObj = loginFormObj;
+    if (tempObj.isLoginAgree) {
+      tempObj['isLoginAgree'] = false;
+    }
+    else {
+      tempObj['isLoginAgree'] = true;
+    }
+
+    setLoginFormObj({ ...tempObj })
+  }
+
+  const toggleSignupAgree = () => {
+    console.log('inside toggleAgree')
+    const tempObj = loginFormObj;
+    if (tempObj.isSignupAgree) {
+      tempObj['isSignupAgree'] = false;
+    }
+    else {
+      tempObj['isSignupAgree'] = true;
+    }
+
+    setLoginFormObj({ ...tempObj })
   }
 
 
@@ -176,8 +249,8 @@ export default function AuthScreen(props) {
                     </Button>
                   </li>
                 </ul>}
-
             </div>
+
             <div className="modal-body tab-content py-4">
               {haveAccount ?
                 <form className="needs-validation tab-pane show active" autoComplete="off" noValidate id="signin-tab">
@@ -212,11 +285,11 @@ export default function AuthScreen(props) {
 
                   <div className="mb-3 d-flex flex-wrap justify-content-between">
                     <div className="form-check mb-2">
-                      <input className="form-check-input" type="checkbox" id="si-remember" />
+                      <input className="form-check-input" type="checkbox" id="si-remember" checked={loginFormObj.isLoginAgree} onChange={toggleLoginAgree} />
                       <label className="form-check-label" htmlFor="si-remember">I agree to <a href='#'>terms and conditions</a></label>
                     </div>
                   </div>
-                  <button className="btn btn-primary d-block w-100" onClick={handleLogInSubmit}>Submit</button>
+                  <button className="btn btn-primary d-block w-100" disabled={!loginFormObj.isLoginAgree} onClick={handleLogInSubmit}>Submit</button>
                 </form>
                 :
                 <form className="needs-validation tab-pane show active" autoComplete="off" noValidate id="signup-tab">
@@ -240,7 +313,7 @@ export default function AuthScreen(props) {
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-password">Confirm Password</label>
                     <div className="password-toggle">
-                      <input className="form-control" type="password" id="si-password" placeholder="Re-Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
+                      <input className="form-control" type="password" id="si-password" placeholder="Re-Enter Password" name="ConfirmPassword" value={loginFormObj.ConfirmPassword} onChange={handleLogInChange} autoComplete="off" />
                       <label className="password-toggle-btn" aria-label="Show/hide password" >
                         <input className="password-toggle-check" type="checkbox" />
                         <span className="password-toggle-indicator"></span>
@@ -250,16 +323,27 @@ export default function AuthScreen(props) {
 
                   <div className="mb-3 d-flex flex-wrap justify-content-between">
                     <div className="form-check mb-2">
-                      <input className="form-check-input" type="checkbox" id="si-remember" />
+                      <input className="form-check-input" type="checkbox" id="si-remember" checked={loginFormObj.isSignupAgree} onChange={toggleSignupAgree} />
                       <label className="form-check-label" htmlFor="si-remember">I agree to <a href='#'>terms and conditions</a></label>
                     </div>
                   </div>
-                  <button className="btn btn-primary d-block w-100" type="submit">Submit</button>
+                  <button className="btn btn-primary d-block w-100" disabled={!loginFormObj.isSignupAgree} onClick={handleSignUpSubmit}>Submit</button>
                 </form>}
             </div>
           </div>
         </Grid>
 
+        <Snackbar
+          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+          open={SnackbarOpen}
+          autoHideDuration={3000}
+          onClose={handleSnackbarClose}
+          key={Math.random()}
+        >
+          <Alert onClose={handleSnackbarClose} severity="success">
+            <div dangerouslySetInnerHTML={{ __html: snackbarMessage }} />
+          </Alert>
+        </Snackbar>
       </main >
     </>
   )
