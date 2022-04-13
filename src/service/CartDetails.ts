@@ -75,7 +75,7 @@ export class CartDetails {
         return false;
       }
 
-      //  getCartResponse.forEach(async (element, index) => {
+      //  getCartResponse for each product
       for (let index = 0; index < getCartResponse.length; index++) {
         const element = getCartResponse[index];
         console.log('element1', element)

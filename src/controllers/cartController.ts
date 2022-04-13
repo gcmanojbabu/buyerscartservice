@@ -88,3 +88,10 @@ export async function updateCartController(req: Request, res: Response, next: Ne
     res.status(500).send({ status: "Error" });
   }
 }
+
+export async function deleteCartController(req: Request, res: Response, next: NextFunction) {
+  const addCartRequest = req.body;
+  const addCartResponse = await new CartDetails().addCart(addCartRequest);
+
+  res.status(200).send({ status: "Success", addCartResponse });
+}

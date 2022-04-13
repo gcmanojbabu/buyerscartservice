@@ -13,11 +13,12 @@ import { addFeedbackController, getFeedbacksByIdController } from '../controller
 import { addCartController, getCartController, updateCartController } from '../controllers/cartController';
 import { addOrderController, getOrdersController } from '../controllers/orderController';
 import { addImageController } from '../controllers/ImageController';
+import { addProductCollectionController, getProductCollectionController } from '../controllers/productCollectionController';
 
 // product
 router.post('/add', addProductController);
 router.get('/:productId', getProductByIdController);
-router.post('/get', getProductsController); // by list of productId 
+router.post('/get', getProductsController); // by list of productId     
 router.post('/getBySearch', getProductsBySearchController); // by searchterm 
 
 // feedback
@@ -35,5 +36,9 @@ router.post('/getOrder', getOrdersController);
 
 // image
 router.post('/image', addImageController);
+
+//productCollection
+router.post('/addProductCollection', addProductCollectionController);
+router.post('/getProductCollection', getProductCollectionController);
 
 module.exports = router;

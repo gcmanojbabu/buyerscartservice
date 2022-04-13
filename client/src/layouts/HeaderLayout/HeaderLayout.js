@@ -8,12 +8,13 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Avatar, Box, Grid, IconButton, Menu, MenuItem, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
+import { Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
 import { getUserId, getUserSessionId, setAuthToken } from "helpers/handleAuthToken";
 import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
+import SearchIcon from '@mui/icons-material/Search';
 
 export default function HeaderLayout(props) {
 
@@ -37,6 +38,8 @@ export default function HeaderLayout(props) {
 
   const handleLogout = async () => {
     console.log('inside handleLogout')
+
+    handleCloseUserMenu()
     setIsLoggedin(false)
     console.log('isLoggedin', isLoggedin)
 
@@ -61,10 +64,13 @@ export default function HeaderLayout(props) {
   const handleSearchKeyDown = (event) => {
     if (event.key === 'Enter') {
       props.history.push("/productlist?search=" + searchTerm)
-
     }
-
   }
+
+  const handleSearchPress = () => {
+    props.history.push("/productlist?search=" + searchTerm)
+  }
+
 
   const [anchorElUser, setAnchorElUser] = React.useState(null);
   const handleOpenUserMenu = (event) => {
@@ -95,9 +101,12 @@ export default function HeaderLayout(props) {
               <div className="input-group d-none d-lg-flex flex-nowrap mx-4">
                 <i className="ci-search position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                 <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} />
-                <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
+
+                <Button variant="outlined" onClick={handleSearchPress}>Search</Button>
+
+                {/* <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
                   <option>All categories</option>
-                </select>
+                </select> */}
               </div>
               {/* <!-- Toolbar--> */}
               <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
@@ -140,18 +149,28 @@ export default function HeaderLayout(props) {
                           open={Boolean(anchorElUser)}
                           onClose={handleCloseUserMenu}
                         >
-                          <MenuItem>
+                          {/* <MenuItem>
                             <Typography textAlign="center">Account</Typography>
-                          </MenuItem>
+                          </MenuItem> */}
                           <MenuItem>
-                            <Typography textAlign="center">Orders</Typography>
+                            <Typography textAlign="center">
+                              <Link to={"/orders"}
+                                style={{
+                                  color: 'unset',
+                                }}
+                                onClick={handleCloseUserMenu}
+                              >
+                                Orders
+                              </Link>
+                            </Typography>
                           </MenuItem>
                           <MenuItem>
                             <Typography textAlign="center">
-                              <a
-                                className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
+                              <Link to='/'
                                 onClick={handleLogout}
-                              >Logout</a>
+                              >
+                                Logout
+                              </Link>
                             </Typography>
                           </MenuItem>
                         </Menu>
@@ -174,10 +193,11 @@ export default function HeaderLayout(props) {
                         >
                           <MenuItem>
                             <Typography textAlign="center">
-                              <a
-                                className="navbar-tool ms-1 ms-lg-0 me-n1 me-lg-2"
-                                href='http://localhost:3000/auth'
-                              >Login</a>
+                              <Link to='/auth'
+                                onClick={handleCloseUserMenu}
+                              >
+                                Login
+                              </Link>
                             </Typography>
                           </MenuItem>
                         </Menu>}

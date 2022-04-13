@@ -99,11 +99,11 @@ export default function FooterLayout(props) {
                           Contacts
                         </a>
                       </li>
-                      <li className="widget-list-item">
+                      {/* <li className="widget-list-item">
                         <a className="widget-list-link" href="#">
                           Actions and News
                         </a>
-                      </li>
+                      </li> */}
                     </ul>
                   </div>
                 </div>
@@ -144,15 +144,12 @@ export default function FooterLayout(props) {
               className="d-sm-flex justify-content-between align-items-center mx-auto px-3"
               style={{ maxWidth: "80rem" }}
             >
-              <div className="fs-xs text-light opacity-50 text-center text-sm-start py-3">
+              {/* <div className="fs-xs text-light opacity-50 text-center text-sm-start py-3">
                 © All rights reserved
-              </div>
-              <div className="text-light opacity-100 text-center text-sm-start py-3">
+              </div> */}
+              {/* <div className="text-light opacity-100 text-center text-sm-start py-3">
                 Payment methods: UPI
-              </div>
-              {/* <div className="py-12">
-                  Payment methods <p>Cash On Delivery | UPI</p>
-                </div> */}
+              </div> */}
             </div>
           </div>
         </footer>

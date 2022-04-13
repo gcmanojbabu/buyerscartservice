@@ -43,11 +43,17 @@ function withAuthHoc(ComponentToProtect) {
             }
             if (redirect) {
                 return (<><Redirect
-                    to={`/`}
+                    to={`/auth`}
                 />
-                    {document.getElementById('loginModal').click()}
                 </>)
             }
+            // if (redirect) {
+            //     return (<><Redirect
+            //         to={`/`}
+            //     />
+            //         {document.getElementById('loginModal').click()}
+            //     </>)
+            // }
             return (
                 <React.Fragment>
                     <ComponentToProtect {...this.props} />

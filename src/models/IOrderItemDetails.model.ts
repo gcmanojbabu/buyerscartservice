@@ -28,7 +28,7 @@ const orderItemDetailsSchema = new Schema9({
   },
   status: {
     type: String,
-    enum: ["CREATED", "ONHOLD", "DELETED", "COMPLETED"],
+    enum: ["CREATED", "ONHOLD", "DELETED", "COMPLETED", "PAID", "DELIVERED"],
     required: true,
   },
   createdAt: {

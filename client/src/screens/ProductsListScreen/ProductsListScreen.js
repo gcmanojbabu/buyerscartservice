@@ -28,7 +28,6 @@ export default function ProductsListScreen(props) {
     variation: '',
     sellerId: '',
   }])
-  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
 
@@ -40,7 +39,6 @@ export default function ProductsListScreen(props) {
 
     const fetchData = async () => {
       console.log('searchTerm in fetch', searchtermTemp)
-      setLoading(true);
       console.log('loads')
       try {
         let temp = [];
@@ -60,7 +58,6 @@ export default function ProductsListScreen(props) {
         console.error(error.message);
       }
       console.log('loads2')
-      setLoading(false);
     }
     fetchData();
 
@@ -81,12 +78,9 @@ export default function ProductsListScreen(props) {
                   style={{ backgroundColor: "unset" }}
                 >
                   <li className="breadcrumb-item">
-                    <a className="text-nowrap" href="index.html">
+                    <a className="text-nowrap" href="/">
                       <i className="ci-home"></i>Home
                     </a>
-                  </li>
-                  <li className="breadcrumb-item text-nowrap">
-                    <a href="#">Shop</a>
                   </li>
                   <li
                     className="breadcrumb-item text-nowrap active"
@@ -109,7 +103,7 @@ export default function ProductsListScreen(props) {
             {/* <!-- Content  --> */}
             <section className="col-lg-10">
               {/* <!-- Toolbar--> */}
-              <div className="d-flex justify-content-center justify-content-sm-between align-items-center pt-2 pb-4 pb-sm-5">
+              {/* <div className="d-flex justify-content-center justify-content-sm-between align-items-center pt-2 pb-4 pb-sm-5">
                 <div className="d-flex flex-wrap">
                   <div className="d-flex align-items-center flex-nowrap me-3 me-sm-4 pb-3">
                     <label
@@ -124,17 +118,22 @@ export default function ProductsListScreen(props) {
                       <option>High - Low Price</option>
                     </select>
                     <span className="fs-sm text-light opacity-75 text-nowrap ms-2 d-none d-md-block">
-                      {/* of 287 products */}
+                      of 287 products
                     </span>
                   </div>
                 </div>
-              </div>
+              </div> */}
+
+              <br />
+              <br />
+              <br />
+              <br />
 
               {/* <!-- Products list--> */}
               {/* <!-- Product--> */}
               {productsDetails.map((element, index) => {
                 return <div className="card product-card product-list" key={index}>
-                  <button
+                  {/* <button
                     className="btn-wishlist btn-sm"
                     type="button"
                     data-bs-toggle="tooltip"
@@ -142,29 +141,30 @@ export default function ProductsListScreen(props) {
                     title="Add to wishlist"
                   >
                     <i className="ci-heart"></i>
-                  </button>
+                  </button> */}
                   <div className="d-sm-flex align-items-center" style={{ margin: 'unset' }}>
                     <img src={product01} alt="Product" style={{ width: '20%', height: '20%', }} />
                     <div className="card-body py-2">
-                      <a className="product-meta d-block fs-xs pb-1" href="#">
+                      {/* <a className="product-meta d-block fs-xs pb-1" href="#">
                         Sneakers &amp; Keds
-                      </a>
+                      </a> */}
                       <h3 className="product-title fs-base">
-                        <Link to={"/product/" + element.productId}>
+                        {/* <Link to={"/product/" + element.productId}>
                           {element.name}
-                        </Link>
+                        </Link> */}
+                        <a href={"/product/" + element.productId}>{element.name}</a>
                       </h3>
                       <div className="d-flex justify-content-between">
                         <div className="product-price">
                           <span className="text-accent">₹ {element.price}</span>
                         </div>
-                        <div className="star-rating">
+                        {/* <div className="star-rating">
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star"></i>
-                        </div>
+                        </div> */}
                       </div>
 
                       <p
@@ -189,9 +189,9 @@ export default function ProductsListScreen(props) {
               {/* <!-- Banner--> */}
               <div className="d-sm-flex justify-content-between align-items-center bg-secondary overflow-hidden my-4 rounded-3">
                 <div className="py-4 my-2 my-md-0 py-md-5 px-4 ms-md-3 text-center text-sm-start">
-                  <h4 className="fs-lg fw-light mb-2">Converse All Star</h4>
-                  <h3 className="mb-4">Make Your Day Comfortable</h3>
-                  <a className="btn btn-primary btn-sm" href="#">
+                  <h4 className="fs-lg fw-light mb-2">Choose From Variety of Options</h4>
+                  <h3 className="mb-4">Customize Your Gift As Per Your Wish</h3>
+                  <a className="btn btn-primary btn-sm" href="/productlist">
                     Shop Now
                   </a>
                 </div>
@@ -203,7 +203,7 @@ export default function ProductsListScreen(props) {
               </div>
 
               {/* <!-- Pagination--> */}
-              <nav
+              {/* <nav
                 className="d-flex justify-content-between pt-2"
                 aria-label="Page navigation"
               >
@@ -254,7 +254,7 @@ export default function ProductsListScreen(props) {
                     </a>
                   </li>
                 </ul>
-              </nav>
+              </nav> */}
             </section>
           </div>
         </div >
