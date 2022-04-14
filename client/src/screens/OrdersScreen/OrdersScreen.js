@@ -9,38 +9,33 @@ import product03 from "assets/img/products/PhotoEngarvedKeychain01/03.jpg";
 import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-// import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Grid, Snackbar, Stack, TextField } from "@mui/material";
+import { Alert, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar, Stack, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-// import { useNavigate } from "react-router-dom";
+import { getUserId } from "helpers/handleAuthToken";
 
 export default function OrdersScreen(props) {
-  // import { useNavigate } from "react-router-dom";
   const [orderDetails, setOrderDetails] = useState([{
     orderDetails: {},
     OrderItems: []
   }])
-  const [subtotal, setSubtotal] = useState('')
-  const [deliveryFee, setDeliveryFee] = useState('')
-  const [total, setTotal] = useState('')
 
-  const [loginFormObj, setLoginFormObj] = useState({  // from Headerlayout
-    userId: 'd8e44e86-2960-4ee2-b27b-c840fd606aa8',
-  })
-  const [isLoggedin, setIsLoggedin] = useState(true)  // from Headerlayout
+  const [index, setIndex] = useState(1)
+  const [openDialog, setOpenDialog] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         // get orderDetails
         console.log('getOrderDetailsResponse1')
-        const getOrderDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getOrder/', loginFormObj)
+        const getOrderDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getOrder/', {
+          userId: getUserId()
+        })
         console.log('getOrderDetailsResponse2')
         console.log('getOrderDetailsResponse', getOrderDetailsResponse)
 
@@ -56,20 +51,23 @@ export default function OrdersScreen(props) {
   const handleBack = () => {
     console.log('inside handleBack')
     console.log('orderDetails', orderDetails)
-    // // navigate(-1) // uncomment
   }
 
   const handleOrderClick = (index) => {
     console.log('inside handleOrderClick')
-    console.log('index', index)
-    // open model
+    setIndex(index)
+    setOpenDialog(true);
   }
 
-  const index = 0
+  const handleDialogClose = () => {
+    setOpenDialog(false);
+  };
+  const handleDialogOpen = () => {
+    setOpenDialog(true);
+  };
 
   return (
     <>
-
       <main className="page-wrapper">
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
@@ -123,90 +121,120 @@ export default function OrdersScreen(props) {
                   <tbody>
                     {orderDetails.map((element, index) => {
                       return <tr key={index} onClick={() => { handleOrderClick(index) }}>
-                        <td className="py-3"><a className="nav-link-style fw-medium fs-sm" href={'#' + 'order-details' + index} data-bs-toggle="modal">{index + 1}</a></td>
+                        <td className="py-3"><a className="nav-link-style fw-medium fs-sm" id='OrderProducts' data-bs-toggle="modal">{index + 1}</a></td>
                         <td className="py-3">{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}</td>
                         <td className="py-3">{element?.orderDetails?.tracking?.trackingId}</td>
                         <td className="py-3"><a href={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</a></td>
                         <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td>
                         <td className="py-3">₹ {element?.orderDetails?.amount?.total}</td>
 
-                        <td className="modal fade" id={'order-details' + index}>
-                          {/* <div className="modal-dialog modal-lg modal-dialog-scrollable">
-                            <div className="modal-content">
-                              <div className="modal-header">
-                                <h5 className="modal-title">Order Id - {element.orderDetails.orderId}</h5>
-                                <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
-                              </div>
-                              <div className="modal-body pb-0">
-                                {element.OrderItems.map((OrderItemsElement, index2) => {
-                                  return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2}>
-                                    <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="#" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
-                                      <div className="ps-sm-4 pt-2">
-                                        <h3 className="product-title fs-base mb-2"><a href="#">{OrderItemsElement.productId}</a></h3>
-                                        <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
+                        {/* {index >= 0 && orderDetails[index] && (
+                          <td className="modal fade" id={'order-details' + index} onClick={() => { }}>
+                            <div className="modal-dialog modal-lg modal-dialog-scrollable">
+                              <div className="modal-content">
+                                <div className="modal-header">
+                                  <h5 className="modal-title">Order Id - {orderDetails[index].orderDetails.orderId}</h5>
+                                  <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div className="modal-body pb-0">
+                                  {orderDetails[index].OrderItems.map((OrderItemsElement, index2) => {
+                                    return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2}>
+                                      <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="#" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
+                                        <div className="ps-sm-4 pt-2">
+                                          <h3 className="product-title fs-base mb-2"><a href="#">{OrderItemsElement.productId}</a></h3>
+                                          <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
+                                        </div>
+                                      </div>
+                                      <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                                        <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
+                                      </div>
+                                      <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                                        <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
                                       </div>
                                     </div>
-                                    <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                                      <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
-                                    </div>
-                                    <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                                      <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
-                                    </div>
-                                  </div>
-                                })}
-                              </div>
-                              <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
-                                <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ {element?.orderDetails?.amount?.subtotal}</span></div>
-                                <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ {element?.orderDetails?.amount?.deliveryFee}</span></div>
-                                <div className="px-2 py-1"><span className="text-muted">Misc:&nbsp;</span><span>₹ {element?.orderDetails?.amount?.misc}</span></div>
-                                <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span className="fs-lg">₹ {element?.orderDetails?.amount?.total}</span></div>
+                                  })}
+                                </div>
+                                <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
+                                  <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.subtotal}</span></div>
+                                  <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.deliveryFee}</span></div>
+                                  <div className="px-2 py-1"><span className="text-muted">Misc:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.misc}</span></div>
+                                  <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.total}</span></div>
+                                </div>
                               </div>
                             </div>
-                          </div> */}
-                        </td>
+                          </td>
+                        )} */}
                       </tr>
                     })}
+
                   </tbody>
                 </table>
+              </div>
+              <div>
+                <Dialog
+                  open={openDialog}
+                  onClose={handleDialogClose}
+                  aria-labelledby="alert-dialog-title"
+                  aria-describedby="alert-dialog-description"
+                  fullWidth={true}
+                  maxWidth='md'
+                >
+                  <DialogTitle id="alert-dialog-title">
+                    order Id - {orderDetails[index]?.orderDetails?.orderId}
+                  </DialogTitle>
+                  <DialogContent style={{ padding: '0' }}>
+                    <div className="modal-body pb-0" style={{ paddingTop: '0' }}>
+                      {orderDetails[index]?.OrderItems?.map((OrderItemsElement, index2) => {
+                        return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2} >
+                          <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
+                            <div className="ps-sm-4 pt-2">
+                              <h3 className="product-title fs-base mb-2"><a href={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.productId}</a></h3>
+                              <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
+                            </div>
+                          </div>
+                          <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                            <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
+                          </div>
+                          <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
+                            <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
+                          </div>
+                        </div>
+                      })}
+                    </div>
+                  </DialogContent>
+                  <DialogActions id="alert-dialog-title">
+                    <Grid
+                      container
+                      direction="row"
+                      justifyContent="space-evenly"
+                      alignItems="center"
+                    >
+                      <Grid style={{ padding: '0 3px' }}>
+                        <p className="text-muted" style={{ display: 'inline' }}>Subtotal:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.subtotal}
+                      </Grid>
+                      <Grid style={{ padding: '0 3px' }}>
+                        <p className="text-muted" style={{ display: 'inline' }}>Delivery Fee:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.deliveryFee}
+                      </Grid>
+                      <Grid style={{ padding: '0 3px' }}>
+                        <p className="text-muted" style={{ display: 'inline' }}>Misc:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.misc}
+                      </Grid>
+                      <Grid style={{ padding: '0 3px' }}>
+                        <p className="text-muted" style={{ display: 'inline' }}>Total:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.total}
+                      </Grid>
+                    </Grid>
+                  </DialogActions>
+                  <DialogActions>
+                    <Button onClick={handleDialogClose} autoFocus>
+                      Close
+                    </Button>
+                  </DialogActions>
+                </Dialog>
               </div>
             </section>
           </div>
         </div >
 
-        {index > 0 && orderDetails[index] && (
-          <div className="modal-dialog modal-lg modal-dialog-scrollable">
-            <div className="modal-content">
-              <div className="modal-header">
-                <h5 className="modal-title">Order Id - {orderDetails[index].orderDetails.orderId}</h5>
-                <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
-              </div>
-              <div className="modal-body pb-0">
-                {orderDetails[index].OrderItems.map((OrderItemsElement, index2) => {
-                  return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2}>
-                    <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="#" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
-                      <div className="ps-sm-4 pt-2">
-                        <h3 className="product-title fs-base mb-2"><a href="#">{OrderItemsElement.productId}</a></h3>
-                        <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
-                      </div>
-                    </div>
-                    <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                      <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
-                    </div>
-                    <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                      <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
-                    </div>
-                  </div>
-                })}
-              </div>
-              <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
-                <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.subtotal}</span></div>
-                <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.deliveryFee}</span></div>
-                <div className="px-2 py-1"><span className="text-muted">Misc:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.misc}</span></div>
-                <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span className="fs-lg">₹ {orderDetails[index]?.orderDetails?.amount?.total}</span></div>
-              </div>
-            </div>
-          </div>
-        )}
+
       </main >
     </>
   )

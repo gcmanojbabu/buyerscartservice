@@ -64,7 +64,7 @@ export default function FooterLayout(props) {
                         </li> */}
                       <li className="widget-list-item">
                         <div>
-                          <a className="widget-list-link" href="#" onClick={handleClickOpen}>
+                          <a className="widget-list-link" onClick={handleClickOpen}>
                             About us
                           </a>
                           <Dialog
