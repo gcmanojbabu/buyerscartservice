@@ -90,8 +90,8 @@ export async function updateCartController(req: Request, res: Response, next: Ne
 }
 
 export async function deleteCartController(req: Request, res: Response, next: NextFunction) {
-  const addCartRequest = req.body;
-  const addCartResponse = await new CartDetails().addCart(addCartRequest);
+  const deleteCartRequest = req.body;
+  const deleteCartResponse = await new CartDetails().deleteCart(deleteCartRequest);
 
-  res.status(200).send({ status: "Success", addCartResponse });
+  res.status(200).send({ status: "Success", deleteCartResponse });
 }

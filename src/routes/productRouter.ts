@@ -10,7 +10,7 @@ const multer = require('multer');
 
 import { addProductController, getProductByIdController, getProductsBySearchController, getProductsController } from '../controllers/productController';
 import { addFeedbackController, getFeedbacksByIdController } from '../controllers/feedbackController';
-import { addCartController, getCartController, updateCartController } from '../controllers/cartController';
+import { addCartController, deleteCartController, getCartController, updateCartController } from '../controllers/cartController';
 import { addOrderController, getOrdersController } from '../controllers/orderController';
 import { addImageController } from '../controllers/ImageController';
 import { addProductCollectionController, getProductCollectionController } from '../controllers/productCollectionController';
@@ -29,6 +29,7 @@ router.get('/getFeedbacks/:productId', getFeedbacksByIdController);
 router.post('/addCart', addCartController);
 router.post('/getCart', getCartController);
 router.post('/updateCart', updateCartController);
+router.post('/deleteCart', deleteCartController);
 
 // order
 router.post('/addOrder', addOrderController);

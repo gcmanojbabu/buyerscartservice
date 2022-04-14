@@ -18,10 +18,11 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import { getUserId } from "helpers/handleAuthToken";
 // import { useNavigate } from "react-router-dom";
 
 export default function CheckoutScreen(props) {
-  // import { useNavigate } from "react-router-dom";
+
   const [cartDetails, setCartDetails] = useState([{
     cartId: '',
     quantity: '',
@@ -38,14 +39,10 @@ export default function CheckoutScreen(props) {
   }])
   const [subtotal, setSubtotal] = useState('')
   const [deliveryFee, setDeliveryFee] = useState('')
+  const [misc, setMisc] = useState('')
   const [total, setTotal] = useState('')
 
-  const [loginFormObj, setLoginFormObj] = useState({  // from Headerlayout
-    userId: 'd8e44e86-2960-4ee2-b27b-c840fd606aa8',
-  })
-  const [isLoggedin, setIsLoggedin] = useState(true)  // from Headerlayout
-
-  const [checkoutFormObj, setCheckoutFormObj] = useState({  // from Headerlayout
+  const [checkoutFormObj, setCheckoutFormObj] = useState({
     name: '',
     phoneNumber: '',
     shippingAddress: '',
@@ -58,29 +55,33 @@ export default function CheckoutScreen(props) {
     const fetchData = async () => {
       try {
         // get getCartDetails
-        let temp = [];
+        let getCartDetailstTemp = [];
         console.log('getCartDetailsResponse1')
-        const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', loginFormObj)
+        const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', {
+          userId: getUserId()
+        })
         console.log('getCartDetailsResponse2')
         console.log('getCartDetailsResponse', getCartDetailsResponse)
         getCartDetailsResponse.data.data.map((element, index) => {
-          temp.push(element)
+          getCartDetailstTemp.push(element)
         })
 
-        setCartDetails(temp)
+        setCartDetails(getCartDetailstTemp)
         console.log('cartDetails', cartDetails)
-        console.log('temp', temp)
+        console.log('getCartDetailstTemp', getCartDetailstTemp)
 
         // get subtotal
         let subtotalTemp = 0
-        let deliveryFeeTemp = 0 // from DB
-        let totalTemp = 0 // from DB
-        temp.map((element, index) => {  // change temp to cart details
+        let deliveryFeeTemp = 0
+        let miscTemp = 0
+        let totalTemp = 0
+        getCartDetailstTemp.map((element, index) => {
           subtotalTemp += element.price
         })
-        totalTemp = subtotalTemp + deliveryFeeTemp
+        totalTemp = subtotalTemp + deliveryFeeTemp + miscTemp
         setSubtotal(subtotalTemp.toString())
         setDeliveryFee(deliveryFeeTemp.toString())
+        setMisc(miscTemp.toString())
         setTotal(totalTemp.toString())
 
       } catch (error) {
@@ -109,7 +110,7 @@ export default function CheckoutScreen(props) {
     e.preventDefault();
     let tempObj = JSON.parse(JSON.stringify(checkoutFormObj))
     const addOrderData = {
-      userId: loginFormObj.userId,
+      userId: getUserId(),
       name: tempObj.name,
       phoneNumber: tempObj.phoneNumber,
       shippingAddress: tempObj.shippingAddress,
@@ -123,7 +124,13 @@ export default function CheckoutScreen(props) {
     console.log('addOrderResponse2')
     console.log('addOrderResponse', addOrderResponse);
 
+    if (addOrderResponse.data.data) {
+      props.history.push("/orders")
+    }
+
   }
+
+
   return (
     <>
       <main className="page-wrapper">
@@ -132,13 +139,20 @@ export default function CheckoutScreen(props) {
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
             <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
               <nav aria-label="breadcrumb">
-                <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: 'unset' }}>
-                  <li className="breadcrumb-item"><a className="text-nowrap" href="index.html"><i className="ci-home"></i>Home</a></li>
-                  <li className="breadcrumb-item text-nowrap"><a href="shop-grid-ls.html">Shop</a>
+                <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
+                  <li className="breadcrumb-item">
+                    <a className="text-nowrap" href="/">
+                      <i className="ci-home"></i>Home
+                    </a>
                   </li>
-                  <li className="breadcrumb-item text-nowrap"><a href="shop-grid-ls.html">Cart</a>
+                  <li className="breadcrumb-item">
+                    <a className="text-nowrap" href="/cart">
+                      Cart
+                    </a>
                   </li>
-                  <li className="breadcrumb-item text-nowrap active" aria-current="page">Checkout</li>
+                  <li className="breadcrumb-item text-nowrap active" aria-current="page">
+                    Checkout
+                  </li>
                 </ol>
               </nav>
             </div>
@@ -170,10 +184,9 @@ export default function CheckoutScreen(props) {
                       <div className="invalid-feedback">Please enter your phone Number!</div>
                     </div>
                   </div>
-                  {/* <h2 className="h5 pb-3">Delivery address</h2> */}
                   <div className="row mb-4">
                     <div className="col-12 mb-4">
-                      <label className="form-label mb-3" htmlFor="fd-comments">Shipping Address</label>
+                      <label className="form-label mb-3" htmlFor="fd-comments">Shipping Address<sup className="text-danger ms-1">*</sup></label>
                       <textarea className="form-control" rows="5" id="fd-comments" onChange={handleCheckoutFormChange} name="shippingAddress" value={checkoutFormObj.shippingAddress}  ></textarea>
                     </div>
                     <div className="col-sm-6 mb-4">
@@ -209,6 +222,8 @@ export default function CheckoutScreen(props) {
                           className="text-heading">₹ {subtotal}</span></div>
                         <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Delivery Fee:</span><span
                           className="text-heading">₹ {deliveryFee}</span></div>
+                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Misc:</span><span
+                          className="text-heading">₹ {misc}</span></div>
                         <div className="d-flex justify-content-between fs-md mb-2"><span>Total:</span><span
                           className="text-heading fw-medium">₹ {total}</span></div>
                       </div>

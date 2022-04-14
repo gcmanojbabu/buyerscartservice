@@ -10,7 +10,11 @@ const orderDetailsSchema = new Schema8({
     type: String,
     required: true,
   },
-  Amount: {
+  amount: {
+    type: Object,
+    required: true,
+  },
+  tracking: {
     type: Object,
     required: true,
   },
@@ -20,7 +24,7 @@ const orderDetailsSchema = new Schema8({
   },
   status: {
     type: String,
-    enum: ["CREATED", "ONHOLD", "DELETED", "COMPLETED"],
+    enum: ["ORDERED", "ONHOLD", "DELETED", "COMPLETED", "PAID", "DELIVERED"],
     required: true,
   },
   orderInfo: {

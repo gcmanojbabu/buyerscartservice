@@ -18,7 +18,16 @@ export async function addOrderController(req: Request, res: Response, next: Next
     const addOrderRequest = req.body;
     const addOrderResponse = await new Order().addOrder(addOrderRequest);
 
-    res.status(200).send({ status: "Success", addOrderResponse });
+    let responseData: any = addOrderResponse;
+    if (responseData.message[0].addOrderResponse.orderId) {
+        responseData = true
+    }
+    else {
+        responseData = true
+    }
+
+    res.status(200).send({ status: "Success", data: responseData, message: 'order added successfully' });
+
 }
 
 export async function getOrdersController(req: Request, res: Response, next: NextFunction) {
@@ -40,7 +49,8 @@ export async function getOrdersController(req: Request, res: Response, next: Nex
             const orderDetails = {
                 orderId: element.orderDetails.orderId,
                 userId: element.orderDetails.userId,
-                Amount: element.orderDetails.Amount,
+                tracking: element.orderDetails.tracking,
+                amount: element.orderDetails.amount,
                 status: element.orderDetails.status,
                 orderInfo: element.orderDetails.orderInfo,
                 createdAt: element.orderDetails.createdAt,

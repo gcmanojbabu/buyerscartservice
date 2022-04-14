@@ -20,7 +20,7 @@ import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 // import { useNavigate } from "react-router-dom";
-import CartService from "services/CartService";
+import { getUserId } from "helpers/handleAuthToken";
 
 export default function CartScreen(props) {
   // import { useNavigate } from "react-router-dom";
@@ -39,20 +39,20 @@ export default function CartScreen(props) {
     sellerId: '',
   }])
   const [subtotal, setSubtotal] = useState('')
-  const [loginFormObj, setLoginFormObj] = useState({  // from Headerlayout
-    userId: 'd8e44e86-2960-4ee2-b27b-c840fd606aa8',
-  })
-  const [isLoggedin, setIsLoggedin] = useState(true)  // from Headerlayout
+  const [updateUseEffect, setUpdateUseEffect] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         // get getCartDetails
+        setUpdateUseEffect(false)
         let temp = [];
         console.log('getCartDetailsResponse1')
-        const getCartDetailsResponse = await CartService.getCartList(loginFormObj)
+        const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', {
+          "userId": getUserId()
+        })
+        console.log('getCartDetailsResponse2')
         console.log('getCartDetailsResponse', getCartDetailsResponse)
-        // console.log('getCartDetailsResponse2')
         getCartDetailsResponse.data.data.forEach((element, index) => {
           temp.push(element)
         })
@@ -69,11 +69,12 @@ export default function CartScreen(props) {
         setSubtotal(subtotalTemp.toString())
 
       } catch (error) {
+        console.log('error')
         console.error(error.message);
       }
     }
     fetchData();
-  }, []);
+  }, [updateUseEffect]);
 
   const handleBack = () => {
     console.log('inside handleBack')
@@ -87,7 +88,7 @@ export default function CartScreen(props) {
       console.log('updateCartDetailsResponse1')
       const updateCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/updateCart/', {
         cartId: cartId,
-        userId: loginFormObj.userId,
+        userId: getUserId(),
         quantity: e.target.value,
       })
       console.log('updateCartDetailsResponse2')
@@ -103,6 +104,24 @@ export default function CartScreen(props) {
     }
   }
 
+  const removeCart = async (cartId) => {
+    console.log('inside removeCart')
+
+    try {
+      console.log('removeCartResponse1')
+      const removeCartResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/deleteCart/', {
+        cartId: cartId,
+      })
+      console.log('removeCartResponse2')
+      console.log('removeCartResponse', removeCartResponse)
+      setUpdateUseEffect(true)
+
+    } catch (error) {
+      console.error(error.message);
+    }
+  }
+
+
   return (
     <>
       <main className="page-wrapper">
@@ -111,11 +130,15 @@ export default function CartScreen(props) {
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
             <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
               <nav aria-label="breadcrumb">
-                <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: 'unset' }}>
-                  <li className="breadcrumb-item"><a className="text-nowrap" href="index.html"><i className="ci-home"></i>Home</a></li>
-                  <li className="breadcrumb-item text-nowrap"><a href="shop-grid-ls.html">Shop</a>
+                <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
+                  <li className="breadcrumb-item">
+                    <a className="text-nowrap" href="/">
+                      <i className="ci-home"></i>Home
+                    </a>
                   </li>
-                  <li className="breadcrumb-item text-nowrap active" aria-current="page">Cart</li>
+                  <li className="breadcrumb-item text-nowrap active" aria-current="page">
+                    Cart
+                  </li>
                 </ol>
               </nav>
             </div>
@@ -156,7 +179,7 @@ export default function CartScreen(props) {
                   <div className="pt-2 pt-sm-0 ps-sm-3 mx-auto mx-sm-0 text-center text-sm-start" style={{ maxWidth: '9rem' }}>
                     <label className="form-label" htmlFor="quantity1">Quantity</label>
                     <input className="form-control" type="number" id="quantity1" min="1" value={element.quantity} onChange={(e) => handleQuantity(element.cartId, index, e)} />
-                    <button className="btn btn-link px-0 text-danger" type="button"><i className="ci-close-circle me-2"></i><span
+                    <button className="btn btn-link px-0 text-danger" type="button" onClick={() => removeCart(element.cartId)}><i className="ci-close-circle me-2"></i><span
                       className="fs-sm">Remove</span></button>
                   </div>
                 </div>
@@ -236,7 +259,7 @@ export default function CartScreen(props) {
                       </div>
                     </div>
                   </div> */}
-                  <a className="btn btn-primary d-block w-100 mt-4" href="checkout-details.html"><i
+                  <a className="btn btn-primary d-block w-100 mt-4" href="/checkout"><i
                     className="ci-card fs-lg me-2"></i>Proceed to Checkout</a>
                 </div>
               </div>

@@ -52,22 +52,30 @@ export class Order {
 
       // calculate amount
       let deliveryFee = 0
+      let misc = 0
       let subtotal = 0
       let total = 0
       let temp = 0
       await getCartResponse.map((element, index) => {
-        console.log('element', element)
+        // console.log('element', element)
         subtotal = subtotal + (element.price * Number(element.quantity))
       })
       total = subtotal + deliveryFee
 
-      let Amount = {
+      let amount = {
         subtotal: subtotal,
         deliveryFee: deliveryFee,
+        misc: misc,
         total: total,
       }
 
-      // get paymentId FIXME: add record in payment table
+      // Tracking needs to update later
+      let tracking = {
+        trackingId: '',
+        trackingUrl: '',
+      }
+
+      // get paymentId
       let paymentId = 'NA'
 
       // add order
@@ -77,7 +85,8 @@ export class Order {
         ...addOrderData,
         orderId: orderId,
         userId: data.userId,
-        Amount: Amount,
+        amount: amount,
+        tracking: tracking,
         paymentId: paymentId,
         status: 'ORDERED',
         orderInfo: {
@@ -106,21 +115,25 @@ export class Order {
       };
 
       // add all products from cart to orderItems table
-      const addOrderItemsRequest = {
-        orderId: orderId,
-        userId: data.userId,
-        getCartResponse,
-      };
-      const addOrderItemsResponse = await this.addOrderItems(addOrderItemsRequest);
-      console.log("addOrderItemsResponse", addOrderItemsResponse);
-      if (!addOrderItemsResponse) {
-        console.log("Something went wrong in addOrderItemsResponse");
-        return false;
-      }
-      responseMessage = {
-        ...responseMessage,
-        addOrderItemsResponse,
-      };
+      await getCartResponse.map(async (element, index) => {
+        console.log('element, index', element, index)
+        const addOrderItemsRequest = {
+          orderId: orderId,
+          userId: data.userId,
+          cartDetails: element,
+        };
+        const addOrderItemsResponse = await this.addOrderItems(addOrderItemsRequest);
+        console.log("addOrderItemsResponse", addOrderItemsResponse);
+        if (!addOrderItemsResponse) {
+          console.log("Something went wrong in addOrderItemsResponse");
+          return false;
+        }
+        responseMessage = {
+          ...responseMessage,
+          addOrderItemsResponse,
+        };
+
+      })
 
       message.push(responseMessage);
 
@@ -142,31 +155,28 @@ export class Order {
       const currentTimestamp = moment().format();
       let orderItemId = uuidv4();
 
-      await data.getCartResponse.map(async (element, index) => {
-        const addOrderItemsData = {
-          orderItemId: orderItemId,
-          orderId: data.orderId,
-          userId: data.userId,
-          productId: element.productId,
-          quantity: element.quantity,
-          productPrice: element.price,
-          status: 'CREATED',
-          createdAt: currentTimestamp,
-          createdBy: data.userId,
-          updatedAt: '',
-          updatedBy: '',
-        }
-        console.log('addOrderItemsData', addOrderItemsData)
-        addOrderItemsResponses = await this.addOrderItemsInDB(addOrderItemsData);
-        console.log("addOrderItemsResponses ---", addOrderItemsResponses);
-        let sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-        // await this.sleep(1000); // FIXME: await issue addOrderItemsResponses is empty
-        // if (!addOrderItemsResponses) {
-        //   console.log("addOrderItemsResponses ---", addOrderItemsResponses);
-        //   console.log("Something went wrong in addOrderItemsResponses");
-        //   return false;
-        // }
-      })
+      // await data.getCartResponse.map(async (element, index) => {
+      addOrderItemsData = {
+        orderItemId: orderItemId,
+        orderId: data.orderId,
+        userId: data.userId,
+        productId: data.cartDetails.productId,
+        quantity: data.cartDetails.quantity,
+        productPrice: data.cartDetails.price,
+        status: 'CREATED',
+        createdAt: currentTimestamp,
+        createdBy: data.userId,
+        updatedAt: '',
+        updatedBy: '',
+      }
+      console.log('addOrderItemsData', addOrderItemsData)
+      addOrderItemsResponses = await this.addOrderItemsInDB(addOrderItemsData);
+      console.log("addOrderItemsResponses ---", addOrderItemsResponses);
+      if (!addOrderItemsResponses) {
+        console.log("Something went wrong in addOrderItemsResponses");
+        return false;
+      }
+      // })
 
       return addOrderItemsResponses;
     } catch (error) {
@@ -174,6 +184,7 @@ export class Order {
       return false;
     }
   }
+
 
   async getOrders(data: any) {
     try {

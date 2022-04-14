@@ -150,6 +150,41 @@ export class CartDetails {
     }
   }
 
+  async deleteCart(data: any) {
+    try {
+      console.log("inside deleteCart");
+      console.log("data", data);
+      let message = [];
+      let responseMessage = {};
+      const currentTimestamp = moment().format();
+
+      // delete cart
+      let deleteCartData = {};
+
+      deleteCartData = {
+        ...deleteCartData,
+        cartId: data.cartId,
+      };
+      let deleteCartResponse = await this.deleteCartInDB(deleteCartData);
+      console.log("deleteCartResponse", deleteCartResponse);
+      if (!deleteCartResponse) {
+        console.log("Something went wrong in deleteCartResponse");
+        return false;
+      }
+
+      responseMessage = {
+        ...responseMessage,
+        deleteCartResponse,
+      };
+      message.push(responseMessage);
+
+      return { message };
+    } catch (error) {
+      console.log(error);
+      return { message: "Error" };
+    }
+  }
+
 
   async addCartInDB(data: any) {
     console.log("inside addCartInDB");
@@ -209,6 +244,24 @@ export class CartDetails {
       return updateCartResponse;
     } catch (error) {
       console.log("cart not updated!");
+      console.log(error);
+      return false;
+    }
+  }
+
+  async deleteCartInDB(data, key: string = "cartId") {
+    console.log("inside deleteCartInDB");
+    console.log("data", data);
+
+    // delete cart in DB
+    try {
+      const deleteCartInDBResponse = await cartDetails.deleteOne({ [key]: data.cartId });
+      console.log("deleteCartInDBResponse", deleteCartInDBResponse);
+      console.log("cart deleted!");
+
+      return deleteCartInDBResponse;
+    } catch (error) {
+      console.log("cart not deleted!");
       console.log(error);
       return false;
     }

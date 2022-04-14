@@ -80,9 +80,17 @@ export default function HeaderLayout(props) {
     setAnchorElUser(null);
   };
 
-  // if (navigateToProductList) {
-  //   <Link to="/productlist?search=Keychain" />
-  // }
+  const handleOrderClick = () => {
+    console.log('inside handleOrderClick')
+    handleCloseUserMenu()
+    props.history.push('/orders')
+  }
+
+  const handleLoginClick = () => {
+    console.log('inside handleOrderClick')
+    handleCloseUserMenu()
+    props.history.push('/auth')
+  }
 
   return (
     <>
@@ -154,23 +162,12 @@ export default function HeaderLayout(props) {
                           </MenuItem> */}
                           <MenuItem>
                             <Typography textAlign="center">
-                              <Link to={"/orders"}
-                                style={{
-                                  color: 'unset',
-                                }}
-                                onClick={handleCloseUserMenu}
-                              >
-                                Orders
-                              </Link>
+                              <Button variant="text" onClick={() => { handleOrderClick() }} style={{ padding: '0px' }} >Orders</Button>
                             </Typography>
                           </MenuItem>
                           <MenuItem>
                             <Typography textAlign="center">
-                              <Link to='/'
-                                onClick={handleLogout}
-                              >
-                                Logout
-                              </Link>
+                              <Button variant="text" onClick={() => { handleLogout() }} style={{ padding: '0px' }} >Logout</Button>
                             </Typography>
                           </MenuItem>
                         </Menu>
@@ -193,11 +190,7 @@ export default function HeaderLayout(props) {
                         >
                           <MenuItem>
                             <Typography textAlign="center">
-                              <Link to='/auth'
-                                onClick={handleCloseUserMenu}
-                              >
-                                Login
-                              </Link>
+                              <Button variant="text" onClick={() => { handleLoginClick() }} style={{ padding: '0px' }} >Login</Button>
                             </Typography>
                           </MenuItem>
                         </Menu>}
@@ -239,7 +232,7 @@ export default function HeaderLayout(props) {
           </div>
 
         </header>
-      </div>
+      </div >
     </>
   );
 }

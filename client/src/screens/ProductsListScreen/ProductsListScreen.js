@@ -86,7 +86,7 @@ export default function ProductsListScreen(props) {
                     className="breadcrumb-item text-nowrap active"
                     aria-current="page"
                   >
-                    Product
+                    Products
                   </li>
                 </ol>
               </nav>
