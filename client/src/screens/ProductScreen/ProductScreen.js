@@ -219,6 +219,11 @@ export default function ProductScreen(props) {
 
   const handleAddToCart = async () => {
     console.log('inside handleAddToCart')
+
+    if (!getUserId()) {
+      props.history.push('/auth/')
+    }
+
     try {
       console.log('addCartDetailsResponse1')
       const addCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/addCart/', {
@@ -229,7 +234,7 @@ export default function ProductScreen(props) {
       console.log('addCartDetailsResponse2')
       console.log('addCartDetailsResponse', addCartDetailsResponse)
 
-      if (addCartDetailsResponse) {
+      if (addCartDetailsResponse.data.data) {
         setIsAddedToCart(true)
       }
 

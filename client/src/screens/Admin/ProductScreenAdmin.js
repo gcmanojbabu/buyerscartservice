@@ -94,7 +94,7 @@ export default function ProductScreenAdmin(props) {
     const formdata = new FormData()
     formdata.append('productImageThumb', productImage.file);
     // const delay = (ms) => new Promise(res => setTimeout(res, 2000));
-    axios.post("http://localhost:8200/api/v1/product/image/", formdata, {
+    axios.post(process.env.REACT_APP_BASE_URL + "/product/image/", formdata, {
       headers: { "Content-Type": "multipart/form-data" }
     })
       .then(res => { // then print response status

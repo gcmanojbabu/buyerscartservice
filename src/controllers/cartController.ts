@@ -15,8 +15,9 @@ import { JwtToken } from "../service/jwt";
 export async function addCartController(req: Request, res: Response, next: NextFunction) {
   const addCartRequest = req.body;
   const addCartResponse = await new CartDetails().addCart(addCartRequest);
+  let responseData = addCartResponse
 
-  res.status(200).send({ status: "Success", addCartResponse });
+  res.status(200).send({ status: "Success", data: responseData, message: 'add cart details successfully' });
 }
 
 export async function getCartController(req: Request, res: Response, next: NextFunction) {

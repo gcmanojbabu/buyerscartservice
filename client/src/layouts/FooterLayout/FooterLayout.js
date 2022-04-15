@@ -42,7 +42,7 @@ export default function FooterLayout(props) {
             alignItems="flex-start"
 
           >
-            <Grid xs={12}>
+            <Grid item xs={12}>
               <br />
             </Grid>
             <Grid>
@@ -150,7 +150,7 @@ export default function FooterLayout(props) {
                 <i className="ci-youtube"></i>
               </a>
             </Grid>
-            <Grid xs={12}>
+            <Grid item xs={12}>
               <br />
             </Grid>
           </Grid>
