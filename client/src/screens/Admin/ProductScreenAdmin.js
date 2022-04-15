@@ -21,6 +21,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 // import { useNavigate } from "react-router-dom";
 import { InputUnstyled } from "@mui/base";
+import { getUserId } from "helpers/handleAuthToken";
 
 export default function ProductScreenAdmin(props) {
   const [productsDetails, setProductsDetails] = useState({
@@ -38,9 +39,8 @@ export default function ProductScreenAdmin(props) {
     sellerId: "",
   })
   const [loginFormObj, setLoginFormObj] = useState({  // from Headerlayout
-    userId: 'd8e44e86-2960-4ee2-b27b-c840fd606aa8',
+    userId: getUserId(),
   })
-  const [isLoggedin, setIsLoggedin] = useState(true)  // from Headerlayout
 
   // useEffect(() => {
   //   const fetchData = async () => {

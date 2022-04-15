@@ -8,10 +8,11 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Fade, Grid, Modal, TextField, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Fade, Grid, Modal, TextField, Tooltip, Typography, useMediaQuery, useTheme } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
-
+import phoneIcon from "assets/img/icon/phone-solid.svg";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function FooterLayout(props) {
 
@@ -27,134 +28,133 @@ export default function FooterLayout(props) {
 
   return (
     <>
-      <div>
-        {/* <!-- Footer--> */}
-        <footer className="footer  pt-5" style={{
-          backgroundColor: '#353c46',
-          // marginTop: 'auto'
-        }}>
-          <div className="px-lg-3 pt-2 pb-4">
-            <div className="mx-auto px-3 justify-content-between" style={{ maxWidth: "80rem" }}>
-              <div className="row">
-                {/* <div className="col-xl-2 col-lg-3 col-sm-4 pb-2 mb-4"> */}
-                <div className="col-xl-4 col-lg-3 col-sm-4 pb-2 mb-4">
-                  <div className="mt-n1text-light">
-                    {/* <a className="d-inline-block align-middle" href="#">
-                        <img
-                          className="d-block mb-4"
-                          src="/img/footer-logo-light.png"
-                          width="117"
-                          alt="BuyersCart"
-                        />
-                      </a> */}
-                    <h3 className=" text-light">
-                      BuyersCart
-                    </h3>
-                  </div>
 
-                </div>
-                <div className="col-xl-4 col-lg-4 col-sm-4">
-                  <div className="widget widget-links widget-light pb-2 mb-4">
-                    <h3 className="widget-title text-light">Company</h3>
-                    <ul className="widget-list">
-                      {/* <li className="widget-list-item">
-                          <a className="widget-list-link" href="#">
-                            About us
-                          </a>
-                        </li> */}
-                      <li className="widget-list-item">
-                        <div>
-                          <a className="widget-list-link" onClick={handleClickOpen}>
-                            About us
-                          </a>
-                          <Dialog
-                            open={open}
-                            onClose={handleClose}
-                            aria-labelledby="alert-dialog-title"
-                            aria-describedby="alert-dialog-description"
-                          >
-                            <DialogTitle id="alert-dialog-title">
-                              {"About Us"}
-                            </DialogTitle>
-                            <DialogContent>
-                              <DialogContentText id="alert-dialog-description">
-                                BuyersCart is a place to buy products directly from rural manufacturers
-                              </DialogContentText>
-                            </DialogContent>
-                            <DialogActions>
-                              <Button onClick={handleClose} autoFocus>
-                                Close
-                              </Button>
-                            </DialogActions>
-                          </Dialog>
-                        </div>
-                      </li>
-                      {/* <li className="widget-list-item">
-                        <a className="widget-list-link" href="#">
-                          Store locator
-                        </a>
-                      </li> */}
-                      <li className="widget-list-item">
-                        <a className="widget-list-link" href="callto:7868914689">
-                          Contacts
-                        </a>
-                      </li>
-                      {/* <li className="widget-list-item">
-                        <a className="widget-list-link" href="#">
-                          Actions and News
-                        </a>
-                      </li> */}
-                    </ul>
-                  </div>
-                </div>
-                <div className="col-xl-4 col-lg-4 col-sm-4">
-                  <div className="widget widget-light pb-2 mb-4">
-                    <h3 className="widget-title text-light">Follow us</h3>
-                    <a
-                      className="btn-social bs-light bs-twitter me-2 mb-2"
-                      href="#"
-                    >
-                      <i className="ci-twitter"></i>
-                    </a>
-                    <a
-                      className="btn-social bs-light bs-facebook me-2 mb-2"
-                      href="#"
-                    >
-                      <i className="ci-facebook"></i>
-                    </a>
-                    <a
-                      className="btn-social bs-light bs-instagram me-2 mb-2"
-                      href="#"
-                    >
-                      <i className="ci-instagram"></i>
-                    </a>
-                    <a
-                      className="btn-social bs-light bs-youtube me-2 mb-2"
-                      href="#"
-                    >
-                      <i className="ci-youtube"></i>
-                    </a>
-                  </div>
-                </div>
+
+      <hr />
+      <div style={{
+        backgroundColor: '#353c46'
+      }} >
+        <div className="container" >
+          <Grid
+            container
+            direction="row"
+            justifyContent="space-between"
+            alignItems="flex-start"
+
+          >
+            <Grid xs={12}>
+              <br />
+            </Grid>
+            <Grid>
+              <h3 className="text-light">BuyersCart</h3>
+              <br />
+              <div className="widget widget-links widget-light pb-2 mb-4">
+                <ul className="widget-list">
+                  <li className="widget-list-item">
+                    <div>
+                      <a className="widget-list-link" onClick={handleClickOpen}>
+                        About us
+                      </a>
+                      <Dialog
+                        open={open}
+                        onClose={handleClose}
+                        aria-labelledby="alert-dialog-title"
+                        aria-describedby="alert-dialog-description"
+                      >
+                        <DialogTitle id="alert-dialog-title">
+                          {"About Us"}
+                        </DialogTitle>
+                        <DialogContent>
+                          <DialogContentText id="alert-dialog-description">
+                            BuyersCart is a place to buy products directly from rural manufacturers
+                          </DialogContentText>
+                        </DialogContent>
+                        <DialogActions>
+                          <Button onClick={handleClose} autoFocus>
+                            Close
+                          </Button>
+                        </DialogActions>
+                      </Dialog>
+                    </div>
+                  </li>
+                </ul>
               </div>
-            </div>
-          </div>
-          <div className="px-lg-3 py-3">
-            <div
-              className="d-sm-flex justify-content-between align-items-center mx-auto px-3"
-              style={{ maxWidth: "80rem" }}
-            >
-              {/* <div className="fs-xs text-light opacity-50 text-center text-sm-start py-3">
-                © All rights reserved
-              </div> */}
-              {/* <div className="text-light opacity-100 text-center text-sm-start py-3">
-                Payment methods: UPI
-              </div> */}
-            </div>
-          </div>
-        </footer>
-        {/* <!-- Back To Top Button--> */}
-        <a className="btn-scroll-top" href="#top" data-scroll><span className="btn-scroll-top-tooltip text-muted fs-sm me-2">Top</span><i className="btn-scroll-top-icon ci-arrow-up">   </i></a>
+            </Grid>
+
+            <Grid>
+              <h5 className='text-light'>Contact</h5>
+              <br />
+              <ul className="widget-list widget-light">
+                <li className="widget-list-item">
+                  <p className="widget-list-link" style={{ display: 'inline' }}>Call: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</p>
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="callto:7358965885">
+                    <Tooltip title="7358965885" placement="top">
+                      <i className="ci-phone"></i>
+                    </Tooltip>
+                  </a>
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="callto:7868914689">
+                    <Tooltip title="7868914689" placement="top">
+                      <i className="ci-phone"></i>
+                    </Tooltip>
+                  </a>
+                </li>
+                <li>
+                  <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885">
+                    <Tooltip title="7358965885" placement="top">
+                      <i className="ci-whatsapp"></i>
+                    </Tooltip>
+                  </a>
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689">
+                    <Tooltip title="7868914689" placement="top">
+                      <i className="ci-whatsapp"></i>
+                    </Tooltip>
+                  </a>
+                </li>
+                <li>
+                  <p className="widget-list-link" style={{ display: 'inline' }}>Mail: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;</p>
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="mailto:buyerscartinfo@gmail.com">
+                    <Tooltip title="buyerscartinfo@gmail.com" placement="top">
+                      <i className="ci-mail"></i>
+                    </Tooltip>
+                  </a>
+                </li>
+              </ul>
+            </Grid>
+
+            <Grid>
+              <h5 className='text-light'>Follow us</h5>
+              <br />
+              <a
+                className="btn-social bs-light bs-twitter me-2 mb-2"
+                href=""
+              >
+                <i className="ci-twitter"></i>
+              </a>
+              <a
+                className="btn-social bs-light bs-facebook me-2 mb-2"
+                href=""
+              >
+                <i className="ci-facebook"></i>
+              </a>
+              <a
+                className="btn-social bs-light bs-instagram me-2 mb-2"
+                href=""
+              >
+                <i className="ci-instagram"></i>
+              </a>
+              <a
+                className="btn-social bs-light bs-youtube me-2 mb-2"
+                href=""
+              >
+                <i className="ci-youtube"></i>
+              </a>
+            </Grid>
+            <Grid xs={12}>
+              <br />
+            </Grid>
+          </Grid>
+        </div>
       </div>
     </>
   );

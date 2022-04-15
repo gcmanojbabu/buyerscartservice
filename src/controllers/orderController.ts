@@ -63,6 +63,7 @@ export async function getOrdersController(req: Request, res: Response, next: Nex
                     userId: element.userId,
                     productId: element.productId,
                     quantity: element.quantity,
+                    name: element.name,
                     productPrice: element.productPrice,
                     status: element.status,
                 }
@@ -72,8 +73,7 @@ export async function getOrdersController(req: Request, res: Response, next: Nex
                 orderDetails,
                 OrderItems
             }
-            console.log('orderTemp --- ', orderTemp)
-            // console.log('orderDetails', orderDetails)
+            console.log('orderTemp', orderTemp)
             temp.push(orderTemp)
         })
         responseData = temp

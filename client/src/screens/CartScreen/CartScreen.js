@@ -19,11 +19,10 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-// import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { getUserId } from "helpers/handleAuthToken";
 
 export default function CartScreen(props) {
-  // import { useNavigate } from "react-router-dom";
   const [cartDetails, setCartDetails] = useState([{
     cartId: '',
     quantity: '',

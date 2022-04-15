@@ -155,7 +155,6 @@ export class Order {
       const currentTimestamp = moment().format();
       let orderItemId = uuidv4();
 
-      // await data.getCartResponse.map(async (element, index) => {
       addOrderItemsData = {
         orderItemId: orderItemId,
         orderId: data.orderId,
@@ -171,7 +170,7 @@ export class Order {
       }
       console.log('addOrderItemsData', addOrderItemsData)
       addOrderItemsResponses = await this.addOrderItemsInDB(addOrderItemsData);
-      console.log("addOrderItemsResponses ---", addOrderItemsResponses);
+      console.log("addOrderItemsResponses", addOrderItemsResponses);
       if (!addOrderItemsResponses) {
         console.log("Something went wrong in addOrderItemsResponses");
         return false;
@@ -208,27 +207,54 @@ export class Order {
         return false;
       }
 
-      // get orderItems
+      // // get orderItems
+      // for (let index = 0; index < getOrdersResponse.length; index++) {
+      //   const element = getOrdersResponse[index];
+      //   console.log('element', element)
+      //   const getOrderItems = {
+      //     orderId: element.orderId
+      //   }
+      //   const getOrderItemsResponse: any = await this.getOrderitemsFromDB(getOrderItems, 'orderId');
+      //   console.log("getOrderItemsResponse--------", getOrderItemsResponse);
+      //   if (!getOrderItemsResponse) {
+      //     console.log("Something went wrong in getOrderItemsResponse");
+      //     return false;
+      //   }
+      //   const temp2 = {
+      //     orderDetails: element,
+      //     OrderItems: getOrderItemsResponse
+      //   }
+      //   console.log('temp2', temp2)
+      //   temp.push(temp2)
+      // }
+
+
+      // get orderItems  
       for (let index = 0; index < getOrdersResponse.length; index++) {
         const element = getOrdersResponse[index];
         console.log('element', element)
         const getOrderItems = {
           orderId: element.orderId
         }
-
         const getOrderItemsResponse: any = await this.getOrderitemsFromDB(getOrderItems, 'orderId');
         console.log("getOrderItemsResponse", getOrderItemsResponse);
         if (!getOrderItemsResponse) {
           console.log("Something went wrong in getOrderItemsResponse");
           return false;
         }
+
+        // get orderProductDetails by productId from getOrderItemsResponse
+        const getOrderProductDetails = await this.getProductDetailsForOrder(getOrderItemsResponse)
+        console.log('getOrderProductDetails', getOrderProductDetails)
+
         const temp2 = {
           orderDetails: element,
-          OrderItems: getOrderItemsResponse
+          OrderItems: getOrderProductDetails
         }
         console.log('temp2', temp2)
         temp.push(temp2)
       }
+
       getOrdersResponse = temp
 
       responseMessage = getOrdersResponse
@@ -240,6 +266,39 @@ export class Order {
       console.log(error);
       return { message: "Error" };
     }
+  }
+
+  async getProductDetailsForOrder(data) {
+    console.log("inside getProductDetailsForOrder");
+    let temp = []
+    for (let index = 0; index < data.length; index++) {
+      const element = data[index];
+      console.log('element.productId', element.productId)
+      const getProductByIdResponse = await new ProductDetails().getProductById({
+        productId: element.productId
+      })
+      let getProductByIdResponseTemp: any = getProductByIdResponse
+      console.log('getProductByIdResponseTemp.message[0].getProductByIdResponse.name', getProductByIdResponseTemp.message[0].getProductByIdResponse.name)
+      let temp2 = {
+        orderItemId: element.orderItemId,
+        orderId: element.orderId,
+        userId: element.userId,
+        productId: element.productId,
+        quantity: element.quantity,
+        productPrice: element.productPrice,
+        status: element.status,
+        createdAt: element.createdAt,
+        updatedAt: element.updatedAt,
+        createdBy: element.createdBy,
+        updatedBy: element.updatedBy,
+        name: getProductByIdResponseTemp.message[0].getProductByIdResponse.name
+      }
+      temp.push(temp2)
+    }
+    console.log('first')
+    console.log('temp', temp)
+    return temp
+
   }
 
 

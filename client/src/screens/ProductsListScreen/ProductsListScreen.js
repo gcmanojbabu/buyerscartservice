@@ -143,7 +143,9 @@ export default function ProductsListScreen(props) {
                     <i className="ci-heart"></i>
                   </button> */}
                   <div className="d-sm-flex align-items-center" style={{ margin: 'unset' }}>
-                    <img src={product01} alt="Product" style={{ width: '20%', height: '20%', }} />
+                    <a href={"/product/" + element.productId} style={{ minWidth: '200px' }}>
+                      <img src={product01} alt="Product" style={{ width: '200px', height: '200px' }} />
+                    </a>
                     <div className="card-body py-2">
                       {/* <a className="product-meta d-block fs-xs pb-1" href="#">
                         Sneakers &amp; Keds

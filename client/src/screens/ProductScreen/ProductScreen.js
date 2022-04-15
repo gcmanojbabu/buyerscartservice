@@ -290,7 +290,7 @@ export default function ProductScreen(props) {
                           <a className="product-gallery-thumblist-item" href="#second"><img src={product02} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#third"><img src={product03} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#fourth"><img src={product04} alt="Product thumb" /></a>
-                          <a className="product-gallery-thumblist-item" href="https://wa.me/7868914689" rel="noopener noreferrer">
+                          <a className="product-gallery-thumblist-item" href="https://wa.me/7358965885" rel="noopener noreferrer">
                             <div className="product-gallery-thumblist-item-text" >
                               <WhatsAppIcon style={{
                                 width: '100%',

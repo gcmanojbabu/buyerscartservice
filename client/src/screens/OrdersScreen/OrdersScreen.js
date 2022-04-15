@@ -10,7 +10,7 @@ import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar, Stack, TextField } from "@mui/material";
+import { Alert, Button, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar, Stack, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { SnackbarProvider, useSnackbar } from 'notistack';
@@ -92,7 +92,7 @@ export default function OrdersScreen(props) {
               </nav>
             </div>
             <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
-              <h1 className="h3 text-light mb-0">Checkout</h1>
+              <h1 className="h3 text-light mb-0">Orders</h1>
             </div>
           </div>
         </div>
@@ -125,7 +125,9 @@ export default function OrdersScreen(props) {
                         <td className="py-3">{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}</td>
                         <td className="py-3">{element?.orderDetails?.tracking?.trackingId}</td>
                         <td className="py-3"><a href={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</a></td>
-                        <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td>
+                        {/* <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td> */}
+                        <td className="py-3"><Chip color="info" size="small" label={element?.orderDetails?.status} /></td>
+
                         <td className="py-3">₹ {element?.orderDetails?.amount?.total}</td>
 
                         {/* {index >= 0 && orderDetails[index] && (
@@ -166,7 +168,6 @@ export default function OrdersScreen(props) {
                         )} */}
                       </tr>
                     })}
-
                   </tbody>
                 </table>
               </div>
@@ -182,13 +183,14 @@ export default function OrdersScreen(props) {
                   <DialogTitle id="alert-dialog-title">
                     order Id - {orderDetails[index]?.orderDetails?.orderId}
                   </DialogTitle>
+                  <hr />
                   <DialogContent style={{ padding: '0' }}>
                     <div className="modal-body pb-0" style={{ paddingTop: '0' }}>
                       {orderDetails[index]?.OrderItems?.map((OrderItemsElement, index2) => {
                         return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2} >
                           <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
                             <div className="ps-sm-4 pt-2">
-                              <h3 className="product-title fs-base mb-2"><a href={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.productId}</a></h3>
+                              <h3 className="product-title fs-base mb-2"><a href={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.name}</a></h3>
                               <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
                             </div>
                           </div>
@@ -224,7 +226,7 @@ export default function OrdersScreen(props) {
                     </Grid>
                   </DialogActions>
                   <DialogActions>
-                    <Button onClick={handleDialogClose} autoFocus>
+                    <Button variant="outlined" onClick={handleDialogClose} autoFocus>
                       Close
                     </Button>
                   </DialogActions>
@@ -233,8 +235,6 @@ export default function OrdersScreen(props) {
             </section>
           </div>
         </div >
-
-
       </main >
     </>
   )
