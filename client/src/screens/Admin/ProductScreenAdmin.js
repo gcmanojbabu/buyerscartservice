@@ -22,6 +22,7 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 // import { useNavigate } from "react-router-dom";
 import { InputUnstyled } from "@mui/base";
 import { getUserId } from "helpers/handleAuthToken";
+import httpClient from "helpers/http-common";
 
 export default function ProductScreenAdmin(props) {
   const [productsDetails, setProductsDetails] = useState({
@@ -48,7 +49,7 @@ export default function ProductScreenAdmin(props) {
   //       // get getCartDetails
   //       let temp = [];
   //       console.log('getCartDetailsResponse1')
-  //       const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', loginFormObj)
+  //       const getCartDetailsResponse = await httpClient.post('/product/getCart/', loginFormObj)
   //       console.log('getCartDetailsResponse2')
   //       console.log('getCartDetailsResponse', getCartDetailsResponse)
   //       getCartDetailsResponse.data.data.map((element, index) => {
@@ -94,7 +95,7 @@ export default function ProductScreenAdmin(props) {
     const formdata = new FormData()
     formdata.append('productImageThumb', productImage.file);
     // const delay = (ms) => new Promise(res => setTimeout(res, 2000));
-    axios.post(process.env.REACT_APP_BASE_URL + "/product/image/", formdata, {
+    httpClient.post("/product/image/", formdata, {
       headers: { "Content-Type": "multipart/form-data" }
     })
       .then(res => { // then print response status
@@ -122,7 +123,7 @@ export default function ProductScreenAdmin(props) {
 
 
 
-    const handleProductResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/add/', {
+    const handleProductResponse = await httpClient.post('/product/add/', {
       ...productsDetails,
       userId: loginFormObj.userId
     })

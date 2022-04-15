@@ -21,6 +21,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import httpClient from "helpers/http-common";
 // import { useNavigate } from "react-router-dom";
 
 
@@ -109,7 +110,7 @@ export default function ProductScreen(props) {
 
         // productDetails
         console.log('productDetailsResponse1')
-        const productDetailsResponse = await axios.get(process.env.REACT_APP_BASE_URL + '/product/' + productIdFromUrlUse)
+        const productDetailsResponse = await httpClient.get('/product/' + productIdFromUrlUse)
         console.log('productDetailsResponse2')
         console.log('productDetailsResponse', productDetailsResponse)
 
@@ -131,7 +132,7 @@ export default function ProductScreen(props) {
 
         // feedbackDetails
         console.log('feedbackDetailsResponse1')
-        const feedbackDetailsResponse = await axios.get(process.env.REACT_APP_BASE_URL + '/product/getFeedbacks/' + productIdFromUrlUse)
+        const feedbackDetailsResponse = await httpClient.get('/product/getFeedbacks/' + productIdFromUrlUse)
         console.log('feedbackDetailsResponse2')
         console.log('feedbackDetailsResponse', feedbackDetailsResponse)
 
@@ -144,7 +145,7 @@ export default function ProductScreen(props) {
 
         // cartDetails
         console.log('cartDetailsResponse1')
-        const cartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', {
+        const cartDetailsResponse = await httpClient.post('/product/getCart/', {
           "userId": getUserId()
         })
         console.log('cartDetailsResponse2')
@@ -184,7 +185,7 @@ export default function ProductScreen(props) {
       feedbackFormObjTemp.productId = productIdFromUrl
 
       console.log('addFeedbackResponse1')
-      const addFeedbackResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/addFeedback/', feedbackFormObjTemp)
+      const addFeedbackResponse = await httpClient.post('/product/addFeedback/', feedbackFormObjTemp)
       console.log('addFeedbackResponse2')
       console.log('addFeedbackResponse', addFeedbackResponse);
 
@@ -226,7 +227,7 @@ export default function ProductScreen(props) {
 
     try {
       console.log('addCartDetailsResponse1')
-      const addCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/addCart/', {
+      const addCartDetailsResponse = await httpClient.post('/product/addCart/', {
         "userId": getUserId(),
         "productId": productIdFromUrl,
         "quantity": "1"

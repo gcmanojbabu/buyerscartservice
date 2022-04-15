@@ -19,8 +19,8 @@ import { SnackbarProvider, useSnackbar } from 'notistack';
 import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { useNavigate } from "react-router-dom";
 import { getUserId } from "helpers/handleAuthToken";
+import httpClient from "helpers/http-common";
 
 export default function CartScreen(props) {
   const [cartDetails, setCartDetails] = useState([{
@@ -47,7 +47,7 @@ export default function CartScreen(props) {
         setUpdateUseEffect(false)
         let temp = [];
         console.log('getCartDetailsResponse1')
-        const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', {
+        const getCartDetailsResponse = await httpClient.post('/product/getCart/', {
           "userId": getUserId()
         })
         console.log('getCartDetailsResponse2')
@@ -76,8 +76,7 @@ export default function CartScreen(props) {
   }, [updateUseEffect]);
 
   const handleBack = () => {
-    console.log('inside handleBack')
-    // navigate(-1) // use history or uselocation
+    props.history.goBack()
   }
 
   const handleQuantity = async (cartId, index, e) => {
@@ -85,7 +84,7 @@ export default function CartScreen(props) {
 
     try {
       console.log('updateCartDetailsResponse1')
-      const updateCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/updateCart/', {
+      const updateCartDetailsResponse = await httpClient.post('/product/updateCart/', {
         cartId: cartId,
         userId: getUserId(),
         quantity: e.target.value,
@@ -108,7 +107,7 @@ export default function CartScreen(props) {
 
     try {
       console.log('removeCartResponse1')
-      const removeCartResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/deleteCart/', {
+      const removeCartResponse = await httpClient.post('/product/deleteCart/', {
         cartId: cartId,
       })
       console.log('removeCartResponse2')
@@ -159,9 +158,9 @@ export default function CartScreen(props) {
               {cartDetails.map((element, index) => {
                 return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>
                   <div className="d-block d-sm-flex align-items-center text-center text-sm-start">
-                    <a className="d-inline-block flex-shrink-0 mx-auto me-sm-4" href="shop-single-v1.html"><img src={product01} width="160" alt="Product" /></a>
+                    <a className="d-inline-block flex-shrink-0 mx-auto me-sm-4" href={"/product/" + element.productId}><img src={product01} width="160" alt="Product" /></a>
                     <div className="pt-2">
-                      <h3 className="product-title fs-base mb-2"><a href="shop-single-v1.html">{element.name}</a></h3>
+                      <h3 className="product-title fs-base mb-2"><a href={"/product/" + element.productId}>{element.name}</a></h3>
                       {element.variation ?
                         <>
                           {element.variation.map((element2, index2) => {

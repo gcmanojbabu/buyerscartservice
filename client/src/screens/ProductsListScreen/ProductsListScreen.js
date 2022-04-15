@@ -12,6 +12,7 @@ import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
 import { getUserId } from "helpers/handleAuthToken";
+import httpClient from "helpers/http-common";
 
 export default function ProductsListScreen(props) {
   const [productsDetails, setProductsDetails] = useState([{
@@ -43,7 +44,7 @@ export default function ProductsListScreen(props) {
       try {
         let temp = [];
         console.log('productsDetailsResponse1')
-        const productsDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getBySearch/', {
+        const productsDetailsResponse = await httpClient.post('/product/getBySearch/', {
           "searchTerm": searchtermTemp,
           "userId": getUserId()
         })

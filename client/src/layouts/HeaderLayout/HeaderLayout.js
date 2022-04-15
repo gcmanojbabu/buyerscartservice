@@ -15,6 +15,7 @@ import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
 import { getUserId, getUserSessionId, setAuthToken } from "helpers/handleAuthToken";
 import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
 import SearchIcon from '@mui/icons-material/Search';
+import httpClient from "helpers/http-common";
 
 export default function HeaderLayout(props) {
 
@@ -43,7 +44,7 @@ export default function HeaderLayout(props) {
     setIsLoggedin(false)
     console.log('isLoggedin', isLoggedin)
 
-    const logoutResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/logout', {
+    const logoutResponse = await httpClient.post('/auth/logout', {
       userId: getUserId(),
       sessionDetailsId: getUserSessionId()
     })

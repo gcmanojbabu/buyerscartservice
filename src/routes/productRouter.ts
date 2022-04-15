@@ -6,7 +6,8 @@ const path = require('path');
 const cors = require('cors');
 const port = process.env.PORT || 8080;
 const multer = require('multer');
-//
+const withAuth = require('../middlewares/authMiddleware')
+
 
 import { addProductController, getProductByIdController, getProductsBySearchController, getProductsController } from '../controllers/productController';
 import { addFeedbackController, getFeedbacksByIdController } from '../controllers/feedbackController';
@@ -22,18 +23,18 @@ router.post('/get', getProductsController); // by list of productId
 router.post('/getBySearch', getProductsBySearchController); // by searchterm 
 
 // feedback
-router.post('/addFeedback', addFeedbackController);
+router.post('/addFeedback', withAuth, addFeedbackController);
 router.get('/getFeedbacks/:productId', getFeedbacksByIdController);
 
 // cart
-router.post('/addCart', addCartController);
-router.post('/getCart', getCartController);
-router.post('/updateCart', updateCartController);
-router.post('/deleteCart', deleteCartController);
+router.post('/addCart', withAuth, addCartController);
+router.post('/getCart', withAuth, getCartController);
+router.post('/updateCart', withAuth, updateCartController);
+router.post('/deleteCart', withAuth, deleteCartController);
 
 // order
-router.post('/addOrder', addOrderController);
-router.post('/getOrder', getOrdersController);
+router.post('/addOrder', withAuth, addOrderController);
+router.post('/getOrder', withAuth, getOrdersController);
 
 // image
 router.post('/image', addImageController);

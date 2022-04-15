@@ -18,6 +18,7 @@ import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
+import httpClient from "helpers/http-common";
 
 export default function OrdersScreen(props) {
   const [orderDetails, setOrderDetails] = useState([{
@@ -33,7 +34,7 @@ export default function OrdersScreen(props) {
       try {
         // get orderDetails
         console.log('getOrderDetailsResponse1')
-        const getOrderDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getOrder/', {
+        const getOrderDetailsResponse = await httpClient.post('/product/getOrder/', {
           userId: getUserId()
         })
         console.log('getOrderDetailsResponse2')
@@ -49,8 +50,7 @@ export default function OrdersScreen(props) {
   }, []);
 
   const handleBack = () => {
-    console.log('inside handleBack')
-    console.log('orderDetails', orderDetails)
+    props.history.goBack()
   }
 
   const handleOrderClick = (index) => {

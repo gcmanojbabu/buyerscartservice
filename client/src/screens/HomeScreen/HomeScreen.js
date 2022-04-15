@@ -14,7 +14,7 @@ import { Grid, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { getUserId } from "helpers/handleAuthToken";
-
+import httpClient from "helpers/http-common";
 
 export default function HomeScreen(props) {
   const [productsDetailsCollection01, setProductsDetailsCollection01] = useState([{
@@ -87,7 +87,7 @@ export default function HomeScreen(props) {
       try {
         let temp = [];
         console.log('productsDetailsCollection01Response1')
-        const productsDetailsCollection01Response = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getProductCollection/', {
+        const productsDetailsCollection01Response = await httpClient.post('/product/getProductCollection/', {
           "productCollectionName": productsDetailsCollection01Name,
           "userId": getUserId()
         })
@@ -105,7 +105,7 @@ export default function HomeScreen(props) {
       try {
         let temp = [];
         console.log('productsDetailsCollection02Response1')
-        const productsDetailsCollection02Response = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getProductCollection/', {
+        const productsDetailsCollection02Response = await httpClient.post('/product/getProductCollection/', {
           "productCollectionName": productsDetailsCollection02Name,
           "userId": getUserId()
         })
@@ -123,7 +123,7 @@ export default function HomeScreen(props) {
       try {
         let temp = [];
         console.log('productsDetailsCollection03Response1')
-        const productsDetailsCollection03Response = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getProductCollection/', {
+        const productsDetailsCollection03Response = await httpClient.post('/product/getProductCollection/', {
           "productCollectionName": productsDetailsCollection03Name,
           "userId": getUserId()
         })
@@ -141,7 +141,7 @@ export default function HomeScreen(props) {
       try {
         let temp = [];
         console.log('productsDetailsCollection04Response1')
-        const productsDetailsCollection04Response = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getProductCollection/', {
+        const productsDetailsCollection04Response = await httpClient.post('/product/getProductCollection/', {
           "productCollectionName": productsDetailsCollection04Name,
           "userId": getUserId()
         })

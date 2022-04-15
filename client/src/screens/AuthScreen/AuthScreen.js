@@ -18,6 +18,7 @@ import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
 import TabPanel from '@mui/lab/TabPanel';
 import TabContext from '@mui/lab/TabContext';
 import TabList from '@mui/lab/TabList';
+import httpClient from "helpers/http-common";
 // import { useHistory } from "react-router-dom";
 
 export default function AuthScreen(props) {
@@ -82,7 +83,7 @@ export default function AuthScreen(props) {
     console.log('loginFormObj', loginFormObj);
 
     console.log('getOtpResponse1')
-    const getOtpResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/login', loginFormObj)
+    const getOtpResponse = await httpClient.post('/auth/login', loginFormObj)
     console.log('getOtpResponse2')
     console.log('getOtpResponse', getOtpResponse);
     const token = getOtpResponse.data.data.jwtToken.message[0]
@@ -115,7 +116,7 @@ export default function AuthScreen(props) {
     console.log('loginFormObj, ', loginFormObj);
 
     console.log('createSessionResponse1')
-    const createSessionResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/login', loginFormObj)
+    const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
     console.log('createSessionResponse2')
     console.log('createSessionResponse', createSessionResponse);
 
@@ -145,7 +146,7 @@ export default function AuthScreen(props) {
 
     if (isValidated) {
       console.log('signUpResponse1')
-      signUpResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/auth/signUp', {
+      signUpResponse = await httpClient.post('/auth/signUp', {
         phoneNumber: loginFormObj.phoneNumber,
         password: loginFormObj.password,
         channel: loginFormObj.channel,

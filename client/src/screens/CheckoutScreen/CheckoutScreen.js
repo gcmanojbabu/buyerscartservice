@@ -19,6 +19,7 @@ import moment from "moment";
 import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
+import httpClient from "helpers/http-common";
 // import { useNavigate } from "react-router-dom";
 
 export default function CheckoutScreen(props) {
@@ -57,7 +58,7 @@ export default function CheckoutScreen(props) {
         // get getCartDetails
         let getCartDetailstTemp = [];
         console.log('getCartDetailsResponse1')
-        const getCartDetailsResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/getCart/', {
+        const getCartDetailsResponse = await httpClient.post('/product/getCart/', {
           userId: getUserId()
         })
         console.log('getCartDetailsResponse2')
@@ -93,8 +94,7 @@ export default function CheckoutScreen(props) {
   }, []);
 
   const handleBack = () => {
-    console.log('inside handleBack')
-    // navigate(-1)
+    props.history.goBack()
   }
 
   const handleCheckoutFormChange = (e) => {
@@ -120,7 +120,7 @@ export default function CheckoutScreen(props) {
     }
     console.log('addOrderData', addOrderData)
     console.log('addOrderResponse1')
-    const addOrderResponse = await axios.post(process.env.REACT_APP_BASE_URL + '/product/addOrder/', addOrderData)
+    const addOrderResponse = await httpClient.post('/product/addOrder/', addOrderData)
     console.log('addOrderResponse2')
     console.log('addOrderResponse', addOrderResponse);
 
