@@ -10,7 +10,7 @@ import { Box, Container, CssBaseline, Typography } from "@mui/material";
 export default function Test(props) {
     return (
         <>
-            <Box
+            {/* <Box
                 sx={{
                     display: 'flex',
                     flexDirection: 'column',
@@ -46,7 +46,7 @@ export default function Test(props) {
                         </Typography>
                     </Container>
                 </Box>
-            </Box>
+            </Box> */}
         </>
     );
 }
