@@ -13,6 +13,7 @@ import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import phoneIcon from "assets/img/icon/phone-solid.svg";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { getUserId, getUserType } from "helpers/handleAuthToken";
 
 export default function FooterLayout(props) {
 
@@ -127,19 +128,19 @@ export default function FooterLayout(props) {
               <br />
               <a
                 className="btn-social bs-light bs-twitter me-2 mb-2"
-                href=""
+                href="https://twitter.com/Buyers_cart"
               >
                 <i className="ci-twitter"></i>
               </a>
               <a
                 className="btn-social bs-light bs-facebook me-2 mb-2"
-                href=""
+                href="https://www.facebook.com/buyerscartshoppy-103829758922483/"
               >
                 <i className="ci-facebook"></i>
               </a>
               <a
                 className="btn-social bs-light bs-instagram me-2 mb-2"
-                href=""
+                href="https://instagram.com/buyerscart_shoppy/"
               >
                 <i className="ci-instagram"></i>
               </a>

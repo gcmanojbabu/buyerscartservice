@@ -1,4 +1,4 @@
-import React, { Component, useState } from "react";
+import React, { Component, useState, useRef } from "react";
 // import Background from "assets/img/intro/intro-hero.jpg";
 import slide01 from "assets/img/grocery/slider/slide01.jpg";
 import slide02 from "assets/img/grocery/slider/slide02.jpg";
@@ -39,62 +39,32 @@ export default function ProductScreenAdmin(props) {
     variation: "",
     sellerId: "",
   })
-  const [loginFormObj, setLoginFormObj] = useState({  // from Headerlayout
-    userId: getUserId(),
-  })
 
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       // get getCartDetails
-  //       let temp = [];
-  //       console.log('getCartDetailsResponse1')
-  //       const getCartDetailsResponse = await httpClient.post('/product/getCart/', loginFormObj)
-  //       console.log('getCartDetailsResponse2')
-  //       console.log('getCartDetailsResponse', getCartDetailsResponse)
-  //       getCartDetailsResponse.data.data.map((element, index) => {
-  //         temp.push(element)
-  //       })
-
-  //       setCartDetails(temp)
-  //       console.log('cartDetails', cartDetails)
-  //       console.log('temp', temp)
-
-  //       // get subtotal
-  //       let subtotalTemp = 0
-  //       temp.map((element, index) => {  // change temp to cart details
-  //         subtotalTemp = subtotalTemp + (element.price * Number(element.quantity))
-  //       })
-  //       setSubtotal(subtotalTemp.toString())
+  const exampleInput = useRef();
 
 
-  //     } catch (error) {
-  //       console.error(error.message);
-  //     }
-  //   }
-  //   fetchData();
-  // }, []);
+  const [isSucces, setSuccess] = useState('');
 
-  const [productImage, setProductImage] = useState({
-    file: [],
-    filepreview: null,
-  });
+  const [filesData, setFilesData] = useState([])
 
   const handleFileChange = (event) => {
-    setProductImage({
-      ...productImage,
-      file: event.target.files[0],
-      filepreview: URL.createObjectURL(event.target.files[0]),
-    });
+    // filepreview: URL.createObjectURL(event.target.files[0]),
+    const files = Array.from(event.target.files)
+
+    setFilesData(JSON.parse(JSON.stringify(files)))
+    // setFilesData(event.target.files)
+    console.log('filesData', files)
   }
 
-  const [isSucces, setSuccess] = useState(null);
+  const handleFileSubmit = async (e) => {
+    const inputTest = Array.from(exampleInput.current.files);
 
-  const handleFileSubmit = async () => {
-    console.log('inside handleFileSubmit')
+    console.log('inside handleFileSubmit', inputTest)
+    console.log('filesData', filesData)
     const formdata = new FormData()
-    formdata.append('productImageThumb', productImage.file);
-    // const delay = (ms) => new Promise(res => setTimeout(res, 2000));
+    formdata.append('image', inputTest);
+    formdata.append('folderName', '85d95e6d-8b02-40f5-9c85-891227ac0b56');
+    console.log("formdata", formdata)
     httpClient.post("/product/image/", formdata, {
       headers: { "Content-Type": "multipart/form-data" }
     })
@@ -105,13 +75,27 @@ export default function ProductScreenAdmin(props) {
         }
       })
     console.log('formdata', formdata)
+    console.log('isSucces', isSucces)
   }
 
-  const handleChange = (e) => {
-    console.log('inside handleChange')
+  const handleProductChange = (e) => {
+    console.log('inside handleProductChange')
     const tempObj = productsDetails;
     tempObj[e.target.name] = e.target.value;
     console.log('tempObj', tempObj)
+
+    // if (e.target.name === 'information') {
+    //   try {
+    //     tempObj[e.target.name] = JSON.parse(e.target.value)
+    //   } catch (error) {
+    //   }
+    // }
+    // if (e.target.name === 'variation') {
+    //   try {
+    //     tempObj[e.target.name] = JSON.parse(e.target.value)
+    //   } catch (error) {
+    //   }
+    // }
 
     setProductsDetails({
       ...tempObj
@@ -120,80 +104,83 @@ export default function ProductScreenAdmin(props) {
 
   const handleProductSubmit = async (e) => {
     console.log('inside handleProductSubmit')
+    console.log('productsDetails', productsDetails)
 
+    let productsDetailsTemp = JSON.parse(JSON.stringify(productsDetails))
 
+    productsDetailsTemp.information = JSON.parse(productsDetailsTemp.information)
+    productsDetailsTemp.variation = JSON.parse(productsDetailsTemp.variation)
 
     const handleProductResponse = await httpClient.post('/product/add/', {
-      ...productsDetails,
-      userId: loginFormObj.userId
+      ...productsDetailsTemp,
+      userId: getUserId()
     })
     console.log('handleProductResponse', handleProductResponse)
-      ``
+
   }
 
   return (
     <>
-      {/* <main className="">
-        <div className="formdesign" style={{ height: '200px', width: '500px' }}>
-          {isSucces !== null ? <h4> {isSucces} </h4> : null}
-          <div className="form-row">
-            <label className="text-white">Select Image :</label>
-            <input type="file" className="form-control" name="upload_file" onChange={handleFileChange} />
-          </div>
-          <button type="submit" onClick={() => handleFileSubmit()}>Submit</button>
-          {productImage.filepreview !== null ?
-            <img className="previewimg" src={productImage.filepreview} alt="UploadImage" />
-            : null}
-        </div>
-      </main> */}
 
       <main className="page-wrapper">
         <div>
           <Container>
+            <br />
+            <br />
             <h1>Add Product</h1>
             <Grid container spacing={2}>
               <Grid item xs={12}>
-                <TextField fullWidth id="standard-basic" label="name" variant="standard" name="name" type="text" value={productsDetails.name} onChange={handleChange} />
+                <TextField fullWidth id="standard-basic" label="name" variant="standard" name="name" type="text" value={productsDetails.name} onChange={handleProductChange} />
               </Grid>
               <Grid item xs={12}>
-                <TextField fullWidth id="standard-basic" label="price" variant="standard" name="price" type="text" value={productsDetails.price} onChange={handleChange} />
+                <TextField fullWidth id="standard-basic" label="price" variant="standard" name="price" type="text" value={productsDetails.price} onChange={handleProductChange} />
               </Grid>
               <Grid item xs={12}>
                 <FormLabel component="legend">desc</FormLabel>
-                <TextareaAutosize placeholder="desc" style={{ width: '100%' }} name="desc" value={productsDetails.desc} onChange={handleChange} />
+                <TextareaAutosize placeholder="desc" style={{ width: '100%' }} name="desc" value={productsDetails.desc} onChange={handleProductChange} minRows={5} />
               </Grid>
               <Grid item xs={12}>
                 <FormLabel component="legend">information</FormLabel>
-                <TextareaAutosize placeholder="information" style={{ width: '100%' }} name="information" value={productsDetails.information} onChange={handleChange} />
+                <TextareaAutosize placeholder="information" style={{ width: '100%' }} name="information" value={productsDetails.information} onChange={handleProductChange} minRows={5} />
               </Grid>
               <Grid item xs={12}>
                 <FormLabel component="legend">addonDetails</FormLabel>
-                <TextareaAutosize placeholder="addonDetails" style={{ width: '100%' }} name="addonDetails" value={productsDetails.addonDetails} onChange={handleChange} />
+                <TextareaAutosize placeholder="addonDetails" style={{ width: '100%' }} name="addonDetails" value={productsDetails.addonDetails} onChange={handleProductChange} minRows={2} />
               </Grid>
               <Grid item xs={12}>
                 <FormLabel component="legend">variation</FormLabel>
-                <TextareaAutosize placeholder="variation" style={{ width: '100%' }} name="variation" value={productsDetails.variation} onChange={handleChange} />
+                <TextareaAutosize placeholder="variation" style={{ width: '100%' }} name="variation" value={productsDetails.variation} onChange={handleProductChange} minRows={5} />
               </Grid>
               <Grid item xs={12}>
-                <TextField fullWidth id="standard-basic" label="sellerId" variant="standard" name="sellerId" type="text" value={productsDetails.sellerId} onChange={handleChange} />
+                <TextField fullWidth id="standard-basic" label="sellerId" variant="standard" name="sellerId" type="text" value={productsDetails.sellerId} onChange={handleProductChange} />
               </Grid>
               <Grid item xs={12}>
-                <Grid item xs={12} sm={6}>
+                <Grid item xs={6} sm={6}>
                   <FormLabel component="legend">Add Product Image</FormLabel>
-                  <InputUnstyled className="form-control" type='file' onChange={handleFileChange} />
-                  {productImage.filepreview !== null ?
+                  {/* <InputUnstyled className="form-control" type='file' onChange={handleFileChange} multiple={true} /> */}
+                  <input type="file" id="file" multiple name="file"
+                    ref={exampleInput}
+                  />
+                  {/* {productImage.filepreview !== null ?
                     <img className="previewimg" src={productImage.filepreview} alt="AddProductImage" />
-                    : null}
+                    : null} */}
                 </Grid>
-                <div className='d-flex justify-content-end'>
-                  <Button variant="contained" type="submit" onClick={handleProductSubmit}>Add Products</Button>
-                  <Button variant="contained" type="submit" onClick={handleFileSubmit}>Add Image</Button>
-                </div>
+
+                <Grid container justifyContent="flex-end">
+                  <Grid item xs={2}>
+                    <Button variant="contained" type="submit" onClick={handleFileSubmit}>Add Image</Button>
+                  </Grid>
+                  <Grid item xs={2}>
+                    <Button variant="contained" type="submit" onClick={handleProductSubmit}>Add Products</Button>
+                  </Grid>
+                </Grid>
+                <br />
+                <br />
               </Grid>
             </Grid>
           </Container>
         </div>
-      </main>
+      </main >
     </>
   )
 }

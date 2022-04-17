@@ -42,7 +42,7 @@ const productDetailsSchema = new Schema3({
     type: String,
   },
   variation: {
-    type: Object,
+    type: Array,
   },
   sellerId: {
     type: String,

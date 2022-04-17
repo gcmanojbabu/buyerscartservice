@@ -17,12 +17,14 @@ export class ProductDetails {
 
       // set productId fro variation
       let variation = data.variation
-      Object.keys(variation).map((element: any) => {
-        variation[element].map((element2: any) => {
-          element2.productId = uuidv4()
-        })
-      })
+      // Object.keys(variation).map((element: any) => {
+      //   variation[element].map((element2: any) => {
+      //     element2.productId = uuidv4()
+      //   })
+      // })
       console.log('variation', variation)
+
+
 
       // add product
       let addProductData = {};
@@ -57,6 +59,9 @@ export class ProductDetails {
         ...responseMessage,
         addProductResponse,
       };
+
+      // add image in folder
+      // addImage
 
       message.push(responseMessage);
 
@@ -176,6 +181,8 @@ export class ProductDetails {
     console.log("inside addProductInDB");
     console.log("data", data);
     const currentTimestamp = moment().format();
+
+    const productExistDetails = await productDetails.findOne({ productId: data.productId })
 
     // add product in DB
     const newPost = new productDetails(data);

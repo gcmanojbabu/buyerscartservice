@@ -1,4 +1,4 @@
-import { isTokenExpired, isValidToken, logout } from 'helpers/handleAuthToken';
+import { getUserType, isTokenExpired, isValidToken, logout } from 'helpers/handleAuthToken';
 import React, { Component } from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
 
@@ -33,6 +33,17 @@ function withAuthHoc(ComponentToProtect) {
                     redirect: true,
                     isTimeOut: false
                 });
+            }
+
+            if ((window.location.pathname === '/admin' && isTokenExpired() && getUserType() !== 'admin')) {
+                logout();
+                this.setState({
+                    loading: false,
+                    redirect: true,
+                    isTimeOut: false
+                });
+                // console.log("first", getUserType(), window.location.pathname, isTokenExpired())
+                // alert('Inside')
             }
         }
 

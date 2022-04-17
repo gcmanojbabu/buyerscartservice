@@ -10,7 +10,7 @@ import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar, Stack, TextField } from "@mui/material";
+import { Alert, Button, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar, Stack, TextField, Typography } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { SnackbarProvider, useSnackbar } from 'notistack';
@@ -107,30 +107,39 @@ export default function OrdersScreen(props) {
                   onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</a>
               </div>
               <div className="table-responsive fs-md mb-4">
-                <table className="table table-hover mb-0">
-                  <thead>
-                    <tr>
-                      <th>Order #</th>
-                      <th>Date Purchased</th>
-                      <th>Tracking ID</th>
-                      <th>Tracking link</th>
-                      <th>Status</th>
-                      <th>Total</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {orderDetails.map((element, index) => {
-                      return <tr key={index} onClick={() => { handleOrderClick(index) }}>
-                        <td className="py-3"><a className="nav-link-style fw-medium fs-sm" id='OrderProducts' data-bs-toggle="modal">{index + 1}</a></td>
-                        <td className="py-3">{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}</td>
-                        <td className="py-3">{element?.orderDetails?.tracking?.trackingId}</td>
-                        <td className="py-3"><a href={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</a></td>
-                        {/* <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td> */}
-                        <td className="py-3"><Chip color="info" size="small" label={element?.orderDetails?.status} /></td>
+                {!orderDetails.length && <>
+                  <br />
+                  <br />
+                  <Typography variant="h3" style={{
+                  }}>
+                    Order is empty!
+                  </Typography>
+                </>}
+                {orderDetails.length !== 0 ? <>
+                  <table className="table table-hover mb-0">
+                    <thead>
+                      <tr>
+                        <th>Order #</th>
+                        <th>Date Purchased</th>
+                        <th>Tracking ID</th>
+                        <th>Tracking link</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {orderDetails.map((element, index) => {
+                        return <tr key={index} onClick={() => { handleOrderClick(index) }}>
+                          <td className="py-3"><a className="nav-link-style fw-medium fs-sm" id='OrderProducts' data-bs-toggle="modal">{index + 1}</a></td>
+                          <td className="py-3">{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}</td>
+                          <td className="py-3">{element?.orderDetails?.tracking?.trackingId}</td>
+                          <td className="py-3"><a href={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</a></td>
+                          {/* <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td> */}
+                          <td className="py-3"><Chip color="info" size="small" label={element?.orderDetails?.status} /></td>
 
-                        <td className="py-3">₹ {element?.orderDetails?.amount?.total}</td>
+                          <td className="py-3">₹ {element?.orderDetails?.amount?.total}</td>
 
-                        {/* {index >= 0 && orderDetails[index] && (
+                          {/* {index >= 0 && orderDetails[index] && (
                           <td className="modal fade" id={'order-details' + index} onClick={() => { }}>
                             <div className="modal-dialog modal-lg modal-dialog-scrollable">
                               <div className="modal-content">
@@ -166,10 +175,11 @@ export default function OrdersScreen(props) {
                             </div>
                           </td>
                         )} */}
-                      </tr>
-                    })}
-                  </tbody>
-                </table>
+                        </tr>
+                      })}
+                    </tbody>
+                  </table>
+                </> : ''}
               </div>
               <div>
                 <Dialog

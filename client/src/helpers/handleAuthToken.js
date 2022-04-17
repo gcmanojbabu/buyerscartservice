@@ -30,6 +30,10 @@ export const getUserId = () => {
     return getAuthToken() && getToken().userData.userId ? getToken().userData.userId : null;
 };
 
+export const getUserType = () => {
+    return getAuthToken() && getToken().userData.userType ? getToken().userData.userType : null;
+};
+
 export const getSessionTime = () => {
     return getAuthToken() && getToken().exp;
 };

@@ -12,7 +12,7 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Grid, Snackbar, Stack, TextField } from "@mui/material";
+import { Alert, Button, Grid, Snackbar, Stack, TextField, Typography } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { SnackbarProvider, useSnackbar } from 'notistack';
@@ -21,6 +21,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export default function CartScreen(props) {
   const [cartDetails, setCartDetails] = useState([{
@@ -154,6 +155,15 @@ export default function CartScreen(props) {
                 <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
                   onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</a>
               </div>
+              {!cartDetails.length && <>
+                <br />
+                <br />
+                <Typography variant="h3" style={{
+                }}>
+                  Cart is empty!
+                </Typography>
+              </>}
+
               {/* <!-- Item--> */}
               {cartDetails.map((element, index) => {
                 return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>

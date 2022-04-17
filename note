@@ -193,3 +193,23 @@ colour #007FFF
 color hover #0048b3
 
 Search must be case incensitive
+
+{
+        "material": "plastic",
+        "dimensions": "8.89 x 6.35 x 5.08 cm; 100 g",
+        "shape": "rectangle"
+}
+
+[{
+        "productId": "c45bca07-4180-45f2-8532-a44a898a4c31",
+        "variation": "Small with white color",
+        "displayName": "Small with white color"
+    }, {
+        "productId": "c45bca07-4180-45f2-8532-a44a898a4c32",
+        "variation": "Medium with white color",
+        "displayName": "Medium with white color"
+    }, {
+        "productId": "c45bca07-4180-45f2-8532-a44a898a4c33",
+        "variation": "Large with white black",
+        "displayName": "Large with white black"
+}]

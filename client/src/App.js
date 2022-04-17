@@ -39,8 +39,8 @@ const GlobalLayout = (props) => {
       <Route path='/checkout' exact component={withAuthHoc(CheckoutScreen)}></Route>
       <Route path="/orders" exact component={withAuthHoc(OrdersScreen)}></Route>
       <Route path="/auth" exact component={AuthScreen}></Route>
-      {/* <Route path="/admin" component={ProductScreenAdmin}></Route> */}
-      <Route path="/test" component={Test}></Route>
+      <Route path="/admin" component={withAuthHoc(ProductScreenAdmin)}></Route>
+      {/* <Route path="/test" component={Test}></Route> */}
       <Route path='*' component={HomeScreen}></Route>
     </Switch>
     <FooterLayout />

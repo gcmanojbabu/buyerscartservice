@@ -324,11 +324,6 @@ export default function ProductScreen(props) {
                           <div className="h3 fw-normal text-accent mb-3 me-1">
                             <div className="fs-sm mb-4"><span className="text-heading fw-medium me-1">Variation:</span></div>
                             <div className="position-relative me-n4 mb-3">
-                              {/* <select className="form-select me-3" onChange={(event) => variationChange(event.target.value)} style={{ width: '15rem' }}>
-                                {productDetails.variation.map((element, index) => {
-                                  return <option value={element.productId} key={index} >{element.displayName.charAt(0).toUpperCase() + element.displayName.slice(1)}</option>
-                                })}
-                              </select> */}
                               <select className="form-select me-3" defaultValue={productIdFromUrl} onChange={(event) => variationChange(event.target.value)} style={{ width: '15rem' }}>
                                 {productDetails.variation.map((element, index) => {
                                   return <option key={index} value={element.productId} >{element.displayName.charAt(0).toUpperCase() + element.displayName.slice(1)}</option>

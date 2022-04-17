@@ -9,7 +9,7 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, Snackbar, Tab, Tabs, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
+import { Alert, AlertTitle, Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, Snackbar, Tab, Tabs, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
@@ -28,7 +28,7 @@ export default function AuthScreen(props) {
     phoneNumber: '',
     email: '',
     password: '',
-    ConfirmPassword: '',
+    confirmPassword: '',
     isOtpRequested: false,
     channel: 'web',
     userType: 'customer',
@@ -37,18 +37,17 @@ export default function AuthScreen(props) {
     isLoginAgree: false,
     isSignupAgree: false,
   })
-  // const [sessionData, setSessionData] = useState({
-  //   sessionDetailsId: '',
-  //   authToken: ''
-  // })
-  const [errors, setErrors] = useState({})
+  const [loginFormObjErrors, setLoginFormObjErrors] = useState({})
+  const [signupFormObjErrors, setSignupFormObjErrors] = useState({})
+
   const [dataFromApi, setDataFromApi] = useState({})
-  const [searchTerm, setSearchTerm] = useState('')
   const [haveAccount, setHaveAccount] = useState(true)
-  // let history = useHistory();
 
   const [SnackbarOpen, setSnackbarOpen] = useState(false)
   const [snackbarMessage, setSnackbarMessage] = useState('')
+  const [isLoggedinFailed, setIsLoggedinFailed] = useState(false)
+  const [isSignnUpFormValid, setIsSignnUpFormValid] = useState(false)
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -68,11 +67,60 @@ export default function AuthScreen(props) {
 
   const handleLogInChange = (e) => {
     const tempObj = loginFormObj;
-    console.log(tempObj);
     tempObj[e.target.name] = e.target.value;
 
     setLoginFormObj({ ...tempObj })
-    console.log(tempObj);
+    console.log('tempObj', tempObj);
+  }
+
+  const handleLoginValidation = () => {
+    console.log('inside handleLoginValidation')
+    let fields = loginFormObj;
+    let loginFormObjErrorsTemp = {}
+    let formIsValid = true;
+
+    if (!fields.phoneNumber) {
+      formIsValid = false;
+      loginFormObjErrorsTemp.phoneNumber = "Please enter phone number";
+      console.log('loginFormObjErrors.phoneNumber', loginFormObjErrors.phoneNumber)
+    }
+
+    if (!fields.password) {
+      formIsValid = false;
+      loginFormObjErrorsTemp.password = "Please enter password";
+      console.log('loginFormObjErrors.password', loginFormObjErrors.password)
+    }
+
+    setLoginFormObjErrors(loginFormObjErrorsTemp)
+  }
+
+  const handleSignupValidation = () => {
+    console.log('inside handleSignupValidation')
+    let fields = loginFormObj;
+    let signupFormObjErrorsTemp = {}
+    let isSignnUpFormValidTemp = true;
+
+    if (!fields.phoneNumber) {
+      isSignnUpFormValidTemp = false;
+      signupFormObjErrorsTemp.phoneNumber = "Please enter phone number";
+      console.log('signupFormObjErrorsTemp.phoneNumber', signupFormObjErrorsTemp.phoneNumber)
+    }
+
+    if (!fields.password) {
+      isSignnUpFormValidTemp = false;
+      signupFormObjErrorsTemp.password = "Please enter password";
+      console.log('signupFormObjErrorsTemp.password', signupFormObjErrorsTemp.password)
+    }
+
+    if (fields.password !== fields.confirmPassword) {
+      isSignnUpFormValidTemp = false;
+      signupFormObjErrorsTemp.confirmPassword = "Password mismatch";
+      console.log('signupFormObjErrorsTemp.confirmPassword', signupFormObjErrorsTemp.confirmPassword)
+    }
+
+    setSignupFormObjErrors(signupFormObjErrorsTemp)
+    setIsSignnUpFormValid(isSignnUpFormValidTemp)
+    return isSignnUpFormValidTemp
   }
 
   const handleGetOtp = async (e) => {
@@ -96,73 +144,111 @@ export default function AuthScreen(props) {
       setDataFromApi(myDecodedToken)
     }
     console.log('dataFromApi, ', dataFromApi);
-
   }
 
   const handleLogInSubmit = async (e) => {
     console.log('inside handleLogInSubmit')
     e.preventDefault();
     loginFormObj.isOtpRequested = false
-    if (!loginFormObj.password) {
-      loginFormObj.userId = dataFromApi.userData.userId
-      loginFormObj.otpDetailsId = dataFromApi.otpData.otpDetailsId
-    }
-    if (loginFormObj.password) {
-      loginFormObj.userId = ''
-      loginFormObj.otpDetailsId = ''
-    }
+
+    handleLoginValidation()
 
     setLoginFormObj(loginFormObj);
     console.log('loginFormObj, ', loginFormObj);
 
-    console.log('createSessionResponse1')
-    const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
-    console.log('createSessionResponse2')
-    console.log('createSessionResponse', createSessionResponse);
+    try {
+      console.log('createSessionResponse1')
+      const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
+      console.log('createSessionResponse2')
+      console.log('createSessionResponse', createSessionResponse);
 
-    const token = createSessionResponse.data.data.jwtToken.message[0]
-    const myDecodedToken = decodeToken(token);
-    const isMyTokenExpired = isExpired(token);
-    setAuthToken(token)
-    console.log('myDecodedToken', myDecodedToken);
-    console.log('isMyTokenExpired', isMyTokenExpired);
-    if (!isMyTokenExpired) {
-      setDataFromApi(myDecodedToken);
-      console.log('dataFromApi, ', dataFromApi);
-      setIsLoggedin(true)
-      props.history.push("/");
+
+      const token = createSessionResponse.data.data.jwtToken.message[0]
+      const myDecodedToken = decodeToken(token);
+      const isMyTokenExpired = isExpired(token);
+      setAuthToken(token)
+      console.log('myDecodedToken', myDecodedToken);
+      console.log('isMyTokenExpired', isMyTokenExpired);
+      if (!isMyTokenExpired) {
+        setDataFromApi(myDecodedToken);
+        console.log('dataFromApi, ', dataFromApi);
+        setIsLoggedin(true)
+        props.history.push("/");
+      }
+    } catch (error) {
+      setIsLoggedin(false)
+      setIsLoggedinFailed(true)
+
+      console.log('unable to loggin')
     }
   }
+
+  // login with otp
+  // const handleLogInSubmit = async (e) => {
+  //   console.log('inside handleLogInSubmit')
+  //   e.preventDefault();
+  //   loginFormObj.isOtpRequested = false
+  //   if (!loginFormObj.password) {
+  //     loginFormObj.userId = dataFromApi.userData.userId
+  //     loginFormObj.otpDetailsId = dataFromApi.otpData.otpDetailsId
+  //   }
+  //   if (loginFormObj.password) {
+  //     loginFormObj.userId = ''
+  //     loginFormObj.otpDetailsId = ''
+  //   }
+
+  //   setLoginFormObj(loginFormObj);
+  //   console.log('loginFormObj, ', loginFormObj);
+
+  //   console.log('createSessionResponse1')
+  //   const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
+  //   console.log('createSessionResponse2')
+  //   console.log('createSessionResponse', createSessionResponse);
+
+  //   const token = createSessionResponse.data.data.jwtToken.message[0]
+  //   const myDecodedToken = decodeToken(token);
+  //   const isMyTokenExpired = isExpired(token);
+  //   setAuthToken(token)
+  //   console.log('myDecodedToken', myDecodedToken);
+  //   console.log('isMyTokenExpired', isMyTokenExpired);
+  //   if (!isMyTokenExpired) {
+  //     setDataFromApi(myDecodedToken);
+  //     console.log('dataFromApi, ', dataFromApi);
+  //     setIsLoggedin(true)
+  //     props.history.push("/");
+  //   }
+  // }
 
   const handleSignUpSubmit = async (e) => {
     console.log('inside handleSignUpSubmit')
     e.preventDefault();
 
-    let isValidated = false
+    const handleSignupValidationRes = handleSignupValidation()
     let signUpResponse = {}
-    if (loginFormObj.password === loginFormObj.ConfirmPassword) {
-      isValidated = true
-    }
+    try {
+      console.log('isSignnUpFormValid', isSignnUpFormValid)
+      if (handleSignupValidationRes) {
+        console.log('signUpResponse1')
+        signUpResponse = await httpClient.post('/auth/signUp', {
+          phoneNumber: loginFormObj.phoneNumber,
+          password: loginFormObj.password,
+          channel: loginFormObj.channel,
+          userType: loginFormObj.userType,
+        })
+        console.log('signUpResponse2')
+        console.log('signUpResponse', signUpResponse);
 
-    if (isValidated) {
-      console.log('signUpResponse1')
-      signUpResponse = await httpClient.post('/auth/signUp', {
-        phoneNumber: loginFormObj.phoneNumber,
-        password: loginFormObj.password,
-        channel: loginFormObj.channel,
-        userType: loginFormObj.userType,
-      })
-      console.log('signUpResponse2')
-      console.log('signUpResponse', signUpResponse);
-    }
+        if (signUpResponse.data.data.isUserCreated) {
+          handleLogInSubmit(e)
+        }
 
-    if (signUpResponse.data.data.isUserCreated) {
-      handleLogInSubmit(e)
-    }
+        if (signUpResponse.data.data.isUserExisted) {
+          setSnackbarMessage('Account already existed! <strong> Please Login</strong>')
+          handleSnackbarClick()
+        }
+      }
+    } catch (error) {
 
-    if (signUpResponse.data.data.isUserExisted) {
-      setSnackbarMessage('Account already existed! <strong> Please Login</strong>')
-      handleSnackbarClick()
     }
 
   }
@@ -211,10 +297,21 @@ export default function AuthScreen(props) {
     setLoginFormObj({ ...tempObj })
   }
 
-
   return (
     <>
       <main className="page-wrapper">
+        <br />
+        <br />
+        <br />
+        <br />
+        {isLoggedinFailed &&
+          <>
+            <Alert variant="outlined" severity="error" style={{ width: '500px', margin: 'auto', border: '0' }}>
+              Signin failed <strong>Please try again</strong>
+            </Alert>
+            <br />
+          </>}
+
         <Grid
           container
           direction="row"
@@ -254,11 +351,13 @@ export default function AuthScreen(props) {
 
             <div className="modal-body tab-content py-4">
               {haveAccount ?
-                <form className="needs-validation tab-pane show active" autoComplete="off" noValidate id="signin-tab">
+                <form className="needs-validation tab-pane show active" autoComplete="off" id="signin-tab">
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-email">Phone Number</label>
                     <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
-                    <div className="invalid-feedback"> Please provide a valid Phone number.</div>
+                    <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
+                      <AlertTitle>{loginFormObjErrors.phoneNumber}</AlertTitle>
+                    </Alert>
                   </div>
 
                   {/* otp */}
@@ -277,10 +376,9 @@ export default function AuthScreen(props) {
                     <label className="form-label" htmlFor="si-password">Password</label>
                     <div className="password-toggle">
                       <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
-                      <label className="password-toggle-btn" aria-label="Show/hide password" >
-                        <input className="password-toggle-check" type="checkbox" />
-                        <span className="password-toggle-indicator"></span>
-                      </label>
+                      <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
+                        <AlertTitle>{loginFormObjErrors.password}</AlertTitle>
+                      </Alert>
                     </div>
                   </div>
 
@@ -297,28 +395,28 @@ export default function AuthScreen(props) {
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-email">Phone Number</label>
                     <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
-                    <div className="invalid-feedback"> Please provide a valid Phone number.</div>
+                    <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
+                      <AlertTitle>{signupFormObjErrors.phoneNumber}</AlertTitle>
+                    </Alert>
                   </div>
 
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-password">Password</label>
                     <div className="password-toggle">
                       <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
-                      <label className="password-toggle-btn" aria-label="Show/hide password" >
-                        <input className="password-toggle-check" type="checkbox" />
-                        <span className="password-toggle-indicator"></span>
-                      </label>
+                      <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
+                        <AlertTitle>{signupFormObjErrors.password}</AlertTitle>
+                      </Alert>
                     </div>
                   </div>
 
                   <div className="mb-3">
                     <label className="form-label" htmlFor="si-password">Confirm Password</label>
                     <div className="password-toggle">
-                      <input className="form-control" type="password" id="si-password" placeholder="Re-Enter Password" name="ConfirmPassword" value={loginFormObj.ConfirmPassword} onChange={handleLogInChange} autoComplete="off" />
-                      <label className="password-toggle-btn" aria-label="Show/hide password" >
-                        <input className="password-toggle-check" type="checkbox" />
-                        <span className="password-toggle-indicator"></span>
-                      </label>
+                      <input className="form-control" type="password" id="si-password" placeholder="Re-Enter Password" name="confirmPassword" value={loginFormObj.confirmPassword} onChange={handleLogInChange} autoComplete="off" />
+                      <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
+                        <AlertTitle>{signupFormObjErrors.confirmPassword}</AlertTitle>
+                      </Alert>
                     </div>
                   </div>
 
@@ -333,6 +431,10 @@ export default function AuthScreen(props) {
             </div>
           </div>
         </Grid>
+        <br />
+        <br />
+        <br />
+        <br />
 
         <Snackbar
           anchorOrigin={{ vertical: 'top', horizontal: 'right' }}

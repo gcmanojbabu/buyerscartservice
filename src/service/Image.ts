@@ -7,50 +7,72 @@ const feedbackDetails = require("../models/IFeedbackDetails.model");
 
 const multer = require("multer");
 const path = require('path');
+const fs = require('fs')
 
 const storage = multer.diskStorage({
-  destination: path.join(__dirname, '../../public/files/products/05/', 'pics'),
+  destination: function (req, file, callback) {
+    const { folderName } = req.body
+
+    var dir = path.join(__dirname, '../../public/files/productImages', folderName);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir);
+    }
+
+    callback(null, path.join(__dirname, '../../public/files/productImages', folderName));
+  },
   filename: function (req, file, cb) {
+    console.log("heelo file")
+    let fileName = path.join(uuidv4() + '.jpg');
     // null as first argument means no error
-    cb(null, Date.now() + '-' + file.originalname)
+    cb(null, fileName)
   }
 })
 
-export class imageDetails {
-  async addImage(req: any, res) {
-    console.log('inside addImage')
-    const addFeedbackRequest = req;
-    // console.log('addFeedbackRequest', addFeedbackRequest)
-    const addFeedbackResponse = 'await new HandleImage().addImage(addFeedbackRequest);'
+// export class imageDetails {
+export async function addProductImage(req: any, res) {
+  console.log('inside addProductImage')
 
-    try {
-      // 'productImageThumb' is the name of our file input field in the HTML form
-      let upload = multer({ storage: storage }).single('productImageThumb');
+  // try {
+  // 'image' is the name of our file input field in the HTML form
+  let upload = multer({ storage: storage }).array('image');
 
-      upload(req, res, function (err) {
-        // req.file contains information of uploaded file
-        // req.body contains information of text fields
+  upload(req, res, function (err) {
+    // req.files contains information of uploaded file
+    // req.body contains information of text fields
 
-        // if (!req.file) {
-        //   return res.send('Please select an image to upload');
-        // }
-        // else if (err instanceof multer.MulterError) {
-        //   return res.send(err);
-        // }
-        // else if (err) {
-        //   return res.send(err);
-        // }
+    if (!req.files) {
+      return res.send('Please select an image to upload');
+    }
+    else if (err instanceof multer.MulterError) {
+      return res.send(err);
+    }
+    else if (err) {
+      return res.send(err);
+    }
 
-        const classifiedsadd = {
-          image: req.file.filename
-        };
+    console.log('req.files', req.files)
+    let responseData: any = req.files;
+    let fileDetailsTemp = []
 
-        console.log('req.file', req.file)
+    responseData.forEach((element, index) => {
+      element = {
+        order: index,
+        folderName: req.body.folderName,
+        name: element.filename,
+      }
+      console.log('element', element)
+      fileDetailsTemp.push(element)
+    });
 
-        // add to collection
+    responseData = fileDetailsTemp
 
-      });
-    } catch (err) { console.log(err) }
+    // res.send(req.files)
+    res.status(200).send({ status: "Success", data: responseData, message: 'image added successfully' });
 
-  }
+  });
+
+  // } catch (err) { console.log(err) }
+
 }
+// }
+
