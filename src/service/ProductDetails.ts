@@ -24,8 +24,6 @@ export class ProductDetails {
       // })
       console.log('variation', variation)
 
-
-
       // add product
       let addProductData = {};
 
@@ -93,6 +91,19 @@ export class ProductDetails {
         console.log("Something went wrong in getProductByIdResponse");
         return false;
       }
+
+      if (getProductByIdResponse.media) {
+        let url = 'http://localhost:8200' // TODO: from env
+        let getProductByIdResponseTemp = []
+
+        getProductByIdResponse.media.forEach(element => {
+          element.path = url + '/static/' + element.path
+          getProductByIdResponseTemp.push(element)
+        })
+        getProductByIdResponse.media = getProductByIdResponseTemp
+      }
+
+
       responseMessage = {
         ...responseMessage,
         getProductByIdResponse,

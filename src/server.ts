@@ -44,11 +44,8 @@ app.use(logger('dev'));
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
+app.use("/static", express.static(__dirname + './../public/files/productImages/'));
 
-app.use(function (req, res, next) {
-  req.body['deviceType'] = req.headers['device-type'];
-  next();
-});
 
 app.use(config.APP_LEVEL_CONFIG.prefixURL, indexRouter);
 app.use(config.APP_LEVEL_CONFIG.authAppPrefixURL, authRouter);

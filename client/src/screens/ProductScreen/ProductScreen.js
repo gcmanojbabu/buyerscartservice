@@ -22,7 +22,7 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import httpClient from "helpers/http-common";
-// import { useNavigate } from "react-router-dom";
+import productPlaceholder from "assets/img/products/productPlaceholder.jpg";
 
 
 export default function ProductScreen(props) {
@@ -32,6 +32,7 @@ export default function ProductScreen(props) {
     productId: '',
     price: '',
     information: '',
+    media: '',
     desc: '',
     discountId: '',
     categoryId: '',
@@ -69,6 +70,7 @@ export default function ProductScreen(props) {
 
   const [isAddedToCart, setIsAddedToCart] = useState(false)
   const [productIdFromUrl, setProductIdFromUrl] = useState('')
+  const [productIndex, setProductIndex] = useState(0)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -85,6 +87,7 @@ export default function ProductScreen(props) {
           productId: '',
           price: '',
           information: '',
+          media: '',
           desc: '',
           discountId: '',
           categoryId: '',
@@ -118,6 +121,7 @@ export default function ProductScreen(props) {
         productDetailsTemp.productId = productDetailsResponse.data.data.productId
         productDetailsTemp.price = productDetailsResponse.data.data.price
         productDetailsTemp.information = productDetailsResponse.data.data.information
+        productDetailsTemp.media = productDetailsResponse.data.data.media
         productDetailsTemp.desc = productDetailsResponse.data.data.desc
         productDetailsTemp.discountId = productDetailsResponse.data.data.discountId
         productDetailsTemp.categoryId = productDetailsResponse.data.data.categoryId
@@ -144,14 +148,17 @@ export default function ProductScreen(props) {
         console.log('feedbackDetailsTemp', feedbackDetailsTemp);
 
         // cartDetails
-        console.log('cartDetailsResponse1')
-        const cartDetailsResponse = await httpClient.post('/product/getCart/', {
-          "userId": getUserId()
-        })
-        console.log('cartDetailsResponse2')
-        console.log('cartDetailsResponse', cartDetailsResponse)
-        if (cartDetailsResponse.data.data.some(e => e.productId === productIdFromUrlUse)) {
-          setIsAddedToCart(true) // set isAddedToCart to true if product is in cart 
+        if (getUserId()) {
+
+          console.log('cartDetailsResponse1')
+          const cartDetailsResponse = await httpClient.post('/product/getCart/', {
+            "userId": getUserId()
+          })
+          console.log('cartDetailsResponse2')
+          console.log('cartDetailsResponse', cartDetailsResponse)
+          if (cartDetailsResponse.data.data.some(e => e.productId === productIdFromUrlUse)) {
+            setIsAddedToCart(true) // set isAddedToCart to true if product is in cart 
+          }
         }
 
       } catch (error) {
@@ -164,6 +171,7 @@ export default function ProductScreen(props) {
   const variationChange = (productId) => {
     console.log('insdie variationChange')
     props.history.push('/product/' + productId)
+    console.log('productDetails.media', productDetails.media[0].folderName)
 
   }
 
@@ -244,6 +252,11 @@ export default function ProductScreen(props) {
     }
   }
 
+  const handlProductIndexChange = (index) => {
+    console.log('inside handlProductIndexChange')
+    setProductIndex(index)
+  }
+
   return (
     <>
       <main className="page-wrapper" >
@@ -286,25 +299,32 @@ export default function ProductScreen(props) {
                       <div className="product-gallery">
                         <div className="product-gallery-preview order-sm-2">
                           <div className="product-gallery-preview-item active" id="first" >
-                            <img className="image-zoom" src={product01} data-zoom="/img/shop/single/gallery/08.jpg" alt="Product image" style={{ width: '100%', height: '100%' }} />
-                            <div className="image-zoom-pane"></div>
+                            <img className="image-zoom" alt="product" src={productDetails?.media[productIndex]?.path} style={{ width: '100%', height: '100%' }} />
                           </div>
-
                         </div>
+
                         <div className="product-gallery-thumblist order-sm-1">
+                          {Object.keys(productDetails?.media).map((element, index) => {
+                            return <button className="product-gallery-thumblist-item" onClick={() => { handlProductIndexChange(index) }} key={index} style={{ padding: '0' }}><img src={productDetails?.media[element]?.path} alt="Product" /></button>
+                          })}
+                          <a className="product-gallery-thumblist-item" href="https://wa.me/7358965885" rel="noopener noreferrer">
+                            <div className="product-gallery-thumblist-item-text" >
+                              <WhatsAppIcon style={{ width: '100%', height: '100%' }} />
+                            </div>
+                          </a>
+                        </div>
+
+                        {/* <div className="product-gallery-thumblist order-sm-1">
                           <a className="product-gallery-thumblist-item active" href="#first"><img src={product01} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#second"><img src={product02} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#third"><img src={product03} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#fourth"><img src={product04} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="https://wa.me/7358965885" rel="noopener noreferrer">
                             <div className="product-gallery-thumblist-item-text" >
-                              <WhatsAppIcon style={{
-                                width: '100%',
-                                height: '100%'
-                              }} />
-                            </div>
-                          </a>
-                        </div>
+                              <WhatsAppIcon style={{width: '100%',height: '100%'}} />
+                              </div>
+                              </a>
+                            </div> */}
                       </div>
                     </div>
                     {/* <!-- Product details--> */}
@@ -357,6 +377,7 @@ export default function ProductScreen(props) {
             <div className="row justify-content-center">
               <h2 className="h3 pb-2">About</h2>
               <p>{productDetails.desc}</p>
+
             </div>
           </div>
 

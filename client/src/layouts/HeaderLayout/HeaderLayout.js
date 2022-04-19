@@ -88,7 +88,7 @@ export default function HeaderLayout(props) {
   }
 
   const handleLoginClick = () => {
-    console.log('inside handleOrderClick')
+    console.log('inside handleLoginClick')
     handleCloseUserMenu()
     props.history.push('/auth')
   }

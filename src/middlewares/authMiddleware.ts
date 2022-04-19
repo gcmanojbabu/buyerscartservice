@@ -26,11 +26,11 @@ exports.withAuth = function (role) {
                 });
             }
 
-            if ((role && role === 'admin' && userDetails.userType !== 'admin')) {
-                res.status(401).send({
-                    message: 'Access Denied'
-                });
-            }
+            // if ((role && role === 'admin' && userDetails.userType !== 'admin')) {
+            //     res.status(401).send({
+            //         message: 'Access Denied'
+            //     });
+            // }
 
             next();
         } catch (error) {

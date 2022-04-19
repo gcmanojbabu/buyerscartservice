@@ -6,7 +6,8 @@ const { withAuth } = require('../middlewares/authMiddleware')
 
 router.post('/login', authController);
 router.post('/signUp', signUpController);
-router.post('/logout', withAuth(), logoutController);
+// router.post('/logout', withAuth(), logoutController);
+router.post('/logout', logoutController);
 router.post('/otp', otpController);
 
 // router.post('/login/google', authController);

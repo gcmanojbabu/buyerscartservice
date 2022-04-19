@@ -65,6 +65,9 @@ export const isValidToken = () => {
 };
 
 export const isTokenExpired = () => {
+    console.log('getAuthToken()', getAuthToken())
+    console.log('Date.now() <= getSessionTime() * 1000', Date.now() <= getSessionTime() * 1000)
+    console.log('getSessionTime()', getSessionTime())
     if (getAuthToken() && Date.now() <= getSessionTime() * 1000) {
         return true;
     }

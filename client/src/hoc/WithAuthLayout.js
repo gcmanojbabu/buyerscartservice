@@ -9,6 +9,7 @@ function withAuthHoc(ComponentToProtect) {
             this.state = {
                 loading: true,
                 redirect: false,
+                redirectToHome: false,
                 isTimeOut: false
             };
         }
@@ -19,14 +20,7 @@ function withAuthHoc(ComponentToProtect) {
                     loading: false,
                     redirect: false
                 });
-            } else if (isTokenExpired()) {
-                logout();
-                this.setState({
-                    loading: false,
-                    redirect: true,
-                    isTimeOut: false
-                });
-            } else {
+            } else if (!isTokenExpired()) {
                 logout();
                 this.setState({
                     loading: false,
@@ -34,27 +28,40 @@ function withAuthHoc(ComponentToProtect) {
                     isTimeOut: false
                 });
             }
-
-            if ((window.location.pathname === '/admin' && isTokenExpired() && getUserType() !== 'admin')) {
-                logout();
+            else if ((window.location.pathname === '/admin' && isTokenExpired() && getUserType() !== 'admin')) {
+                // logout();
                 this.setState({
+                    redirectToHome: true,
                     loading: false,
-                    redirect: true,
+                    redirect: false,
                     isTimeOut: false
                 });
                 // console.log("first", getUserType(), window.location.pathname, isTokenExpired())
-                // alert('Inside')
+            }
+            else {
+                // logout();
+                this.setState({
+                    loading: false,
+                    redirect: false,
+                    isTimeOut: false
+                });
             }
         }
 
         render() {
-            const { loading, redirect, } = this.state;
+            const { loading, redirect, redirectToHome } = this.state;
             if (loading) {
                 return null;
             }
             if (redirect) {
                 return (<><Redirect
                     to={`/auth`}
+                />
+                </>)
+            }
+            if (redirectToHome) {
+                return (<><Redirect
+                    to={`/`}
                 />
                 </>)
             }

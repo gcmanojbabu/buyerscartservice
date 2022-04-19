@@ -12,7 +12,7 @@ import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
 import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Container, FormLabel, Grid, Snackbar, Stack, TextareaAutosize, TextField } from "@mui/material";
+import { Alert, Button, Container, FormLabel, Grid, makeStyles, Snackbar, Stack, TextareaAutosize, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { SnackbarProvider, useSnackbar } from 'notistack';
@@ -23,6 +23,13 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { InputUnstyled } from "@mui/base";
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
+import { v4 as uuidv4 } from "uuid";
+
+// const useStyles = makeStyles({
+//   input: {
+//     color: "blue"
+//   }
+// });
 
 export default function ProductScreenAdmin(props) {
   const [productsDetails, setProductsDetails] = useState({
@@ -43,39 +50,43 @@ export default function ProductScreenAdmin(props) {
   const exampleInput = useRef();
 
 
-  const [isSucces, setSuccess] = useState('');
+  const [isSucces, setIsSucces] = useState(false);
 
   const [filesData, setFilesData] = useState([])
 
+
   const handleFileChange = (event) => {
-    // filepreview: URL.createObjectURL(event.target.files[0]),
+    // filepreview: URL.createObjectURL(event.target.files[0])
     const files = Array.from(event.target.files)
 
     setFilesData(JSON.parse(JSON.stringify(files)))
-    // setFilesData(event.target.files)
-    console.log('filesData', files)
+    console.log('files', files)
   }
 
   const handleFileSubmit = async (e) => {
-    const inputTest = Array.from(exampleInput.current.files);
+    const inputTest = exampleInput.current.files;
 
-    console.log('inside handleFileSubmit', inputTest)
-    console.log('filesData', filesData)
     const formdata = new FormData()
-    formdata.append('image', inputTest);
-    formdata.append('folderName', '85d95e6d-8b02-40f5-9c85-891227ac0b56');
-    console.log("formdata", formdata)
-    httpClient.post("/product/image/", formdata, {
+    formdata.append('folderName', uuidv4());
+
+    for (const key of Object.keys(inputTest)) {
+      formdata.append('image', inputTest[key])
+    }
+
+    const imagepResponse = await httpClient.post("/product/image/", formdata, {
       headers: { "Content-Type": "multipart/form-data" }
     })
-      .then(res => { // then print response status
-        console.warn(res);
-        if (res.data.success === 1) {
-          setSuccess("Image upload successfully")
-        }
+    console.log('imagepResponse', imagepResponse)
+    if (imagepResponse.data.data.length !== 0) {
+      const tempObj = productsDetails;
+      tempObj['media'] = imagepResponse.data.data
+
+      setProductsDetails({
+        ...tempObj
       })
-    console.log('formdata', formdata)
-    console.log('isSucces', isSucces)
+
+      handleProductSubmit()
+    }
   }
 
   const handleProductChange = (e) => {
@@ -168,10 +179,7 @@ export default function ProductScreenAdmin(props) {
 
                 <Grid container justifyContent="flex-end">
                   <Grid item xs={2}>
-                    <Button variant="contained" type="submit" onClick={handleFileSubmit}>Add Image</Button>
-                  </Grid>
-                  <Grid item xs={2}>
-                    <Button variant="contained" type="submit" onClick={handleProductSubmit}>Add Products</Button>
+                    <Button variant="contained" type="submit" onClick={handleFileSubmit}>Add product</Button>
                   </Grid>
                 </Grid>
                 <br />
