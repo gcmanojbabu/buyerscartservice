@@ -200,7 +200,7 @@ export default function OrdersScreen(props) {
                         return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2} >
                           <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
                             <div className="ps-sm-4 pt-2">
-                              <h3 className="product-title fs-base mb-2"><a href={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.name}</a></h3>
+                              <h3 className="product-title fs-base mb-2"><Link to={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.name}</Link></h3>
                               <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
                             </div>
                           </div>

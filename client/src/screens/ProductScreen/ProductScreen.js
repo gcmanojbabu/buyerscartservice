@@ -76,11 +76,11 @@ export default function ProductScreen(props) {
     const fetchData = async () => {
       try {
 
-        let productIdFromUrlUse = window.location.pathname
-        console.log('window.location.pathname', window.location.pathname)
-        productIdFromUrlUse = productIdFromUrlUse.split('/')[2]
-        setProductIdFromUrl(productIdFromUrlUse)
-        console.log('productIdFromUrlUse', productIdFromUrlUse)
+        let productIdFromUrlTemp = window.location.href
+        console.log('window.location.href', window.location.href)
+        productIdFromUrlTemp = productIdFromUrlTemp.split('product/')[1]
+        setProductIdFromUrl(productIdFromUrlTemp)
+        console.log('productIdFromUrlTemp', productIdFromUrlTemp)
 
         let productDetailsTemp = {
           name: '',
@@ -113,7 +113,7 @@ export default function ProductScreen(props) {
 
         // productDetails
         console.log('productDetailsResponse1')
-        const productDetailsResponse = await httpClient.get('/product/' + productIdFromUrlUse)
+        const productDetailsResponse = await httpClient.get('/product/' + productIdFromUrlTemp)
         console.log('productDetailsResponse2')
         console.log('productDetailsResponse', productDetailsResponse)
 
@@ -136,7 +136,7 @@ export default function ProductScreen(props) {
 
         // feedbackDetails
         console.log('feedbackDetailsResponse1')
-        const feedbackDetailsResponse = await httpClient.get('/product/getFeedbacks/' + productIdFromUrlUse)
+        const feedbackDetailsResponse = await httpClient.get('/product/getFeedbacks/' + productIdFromUrlTemp)
         console.log('feedbackDetailsResponse2')
         console.log('feedbackDetailsResponse', feedbackDetailsResponse)
 
@@ -149,14 +149,13 @@ export default function ProductScreen(props) {
 
         // cartDetails
         if (getUserId()) {
-
           console.log('cartDetailsResponse1')
           const cartDetailsResponse = await httpClient.post('/product/getCart/', {
             "userId": getUserId()
           })
           console.log('cartDetailsResponse2')
           console.log('cartDetailsResponse', cartDetailsResponse)
-          if (cartDetailsResponse.data.data.some(e => e.productId === productIdFromUrlUse)) {
+          if (cartDetailsResponse.data.data.some(e => e.productId === productIdFromUrlTemp)) {
             setIsAddedToCart(true) // set isAddedToCart to true if product is in cart 
           }
         }
@@ -267,9 +266,9 @@ export default function ProductScreen(props) {
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
                   <li className="breadcrumb-item">
-                    <a className="text-nowrap" href="/">
+                    <Link className="text-nowrap" to="/">
                       <i className="ci-home"></i>Home
-                    </a>
+                    </Link>
                   </li>
                   <li className="breadcrumb-item text-nowrap active" aria-current="page">
                     Product

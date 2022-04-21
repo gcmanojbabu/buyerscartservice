@@ -68,7 +68,7 @@ export default function HeaderLayout(props) {
     }
   }
 
-  const handleSearchPress = () => {
+  const handleSearchClick = () => {
     props.history.push("/productlist?search=" + searchTerm)
   }
 
@@ -111,7 +111,7 @@ export default function HeaderLayout(props) {
                 <i className="ci-search position-absolute top-50 start-0 translate-middle-y ms-3"></i>
                 <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} />
 
-                <Button variant="outlined" onClick={handleSearchPress}>Search</Button>
+                <Button variant="outlined" onClick={handleSearchClick}>Search</Button>
 
                 {/* <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
                   <option>All categories</option>
@@ -119,9 +119,9 @@ export default function HeaderLayout(props) {
               </div>
               {/* <!-- Toolbar--> */}
               <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
-                <a
+                <Link
                   className="navbar-tool d-flex d-lg-none"
-                  href="#searchBox"
+                  to="#searchBox"
                   data-bs-toggle="collapse"
                   role="button"
                   aria-expanded="false"
@@ -131,7 +131,7 @@ export default function HeaderLayout(props) {
                   <div className="navbar-tool-icon-box">
                     <i className="navbar-tool-icon ci-search"></i>
                   </div>
-                </a>
+                </Link>
 
                 <div>
                   <Toolbar disableGutters>
@@ -207,9 +207,7 @@ export default function HeaderLayout(props) {
                       <i className="navbar-tool-icon ci-cart"></i>
                     </div>
                   </Link>
-                  <Link to={"/cart"}
-                    className="navbar-tool-icon-box dropdown-toggle"
-                  >
+                  <Link to={"/cart"} className="navbar-tool-icon-box dropdown-toggle">
                     <span className="dropdown-toggle" >Cart</span>
                   </Link>
                 </div>

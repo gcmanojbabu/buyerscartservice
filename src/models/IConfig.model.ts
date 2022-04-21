@@ -12,5 +12,6 @@ export interface IConfig {
         productAppPrefixURL: string;
         prefixURL: string;
         rootDir: string;
-    }
+    },
+    baseUrl: string
 }

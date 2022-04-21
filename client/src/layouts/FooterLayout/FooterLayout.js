@@ -19,7 +19,8 @@ export default function FooterLayout(props) {
 
   const [open, setOpen] = useState(false);
 
-  const handleClickOpen = () => {
+  const handleClickOpen = (e) => {
+    e.preventDefault()
     setOpen(true);
   };
 
@@ -53,9 +54,9 @@ export default function FooterLayout(props) {
                 <ul className="widget-list">
                   <li className="widget-list-item">
                     <div>
-                      <a className="widget-list-link" onClick={handleClickOpen}>
+                      <Link className="widget-list-link" to={'/'} onClick={handleClickOpen}>
                         About us
-                      </a>
+                      </Link>
                       <Dialog
                         open={open}
                         onClose={handleClose}
@@ -88,37 +89,37 @@ export default function FooterLayout(props) {
               <ul className="widget-list widget-light">
                 <li className="widget-list-item">
                   <p className="widget-list-link" style={{ display: 'inline' }}>Call: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="callto:7358965885">
+                  <Link className="btn-social bs-light bs-twitter me-2 mb-2" to={"callto:7358965885"}>
                     <Tooltip title="7358965885" placement="top">
                       <i className="ci-phone"></i>
                     </Tooltip>
-                  </a>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="callto:7868914689">
+                  </Link>
+                  <Link className="btn-social bs-light bs-twitter me-2 mb-2" to="callto:7868914689">
                     <Tooltip title="7868914689" placement="top">
                       <i className="ci-phone"></i>
                     </Tooltip>
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885">
+                  <Link className="btn-social bs-light bs-twitter me-2 mb-2" to="https://wa.me/7358965885">
                     <Tooltip title="7358965885" placement="top">
                       <i className="ci-whatsapp"></i>
                     </Tooltip>
-                  </a>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689">
+                  </Link>
+                  <Link className="btn-social bs-light bs-twitter me-2 mb-2" to="https://wa.me/7868914689">
                     <Tooltip title="7868914689" placement="top">
                       <i className="ci-whatsapp"></i>
                     </Tooltip>
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Mail: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="mailto:buyerscartinfo@gmail.com">
+                  <Link className="btn-social bs-light bs-twitter me-2 mb-2" to="mailto:buyerscartinfo@gmail.com">
                     <Tooltip title="buyerscartinfo@gmail.com" placement="top">
                       <i className="ci-mail"></i>
                     </Tooltip>
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </Grid>
@@ -126,30 +127,30 @@ export default function FooterLayout(props) {
             <Grid>
               <h5 className='text-light'>Follow us</h5>
               <br />
-              <a
+              <Link
                 className="btn-social bs-light bs-twitter me-2 mb-2"
-                href="https://twitter.com/Buyers_cart"
+                to="https://twitter.com/Buyers_cart"
               >
                 <i className="ci-twitter"></i>
-              </a>
-              <a
+              </Link>
+              <Link
                 className="btn-social bs-light bs-facebook me-2 mb-2"
-                href="https://www.facebook.com/buyerscartshoppy-103829758922483/"
+                to="https://www.facebook.com/buyerscartshoppy-103829758922483/"
               >
                 <i className="ci-facebook"></i>
-              </a>
-              <a
+              </Link>
+              <Link
                 className="btn-social bs-light bs-instagram me-2 mb-2"
-                href="https://instagram.com/buyerscart_shoppy/"
+                to="https://instagram.com/buyerscart_shoppy/"
               >
                 <i className="ci-instagram"></i>
-              </a>
-              <a
+              </Link>
+              <Link
                 className="btn-social bs-light bs-youtube me-2 mb-2"
-                href=""
+                to=""
               >
                 <i className="ci-youtube"></i>
-              </a>
+              </Link>
             </Grid>
             <Grid item xs={12}>
               <br />

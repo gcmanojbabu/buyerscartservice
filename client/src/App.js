@@ -7,7 +7,7 @@ import HeaderLayout from './layouts/HeaderLayout/HeaderLayout';
 import HomeScreen from './screens/HomeScreen/HomeScreen';
 // import LoginScreen from './screens/LoginScreen/LoginScreen';
 import ProductsListScreen from './screens/ProductsListScreen/ProductsListScreen';
-import { BrowserRouter, Router, Switch, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Router, Switch, Route, Link, HashRouter } from 'react-router-dom';
 import ProductScreen from 'screens/ProductScreen/ProductScreen';
 import CartScreen from 'screens/CartScreen/CartScreen';
 import CheckoutScreen from 'screens/CheckoutScreen/CheckoutScreen';
@@ -19,11 +19,11 @@ import AuthScreen from 'screens/AuthScreen/AuthScreen';
 export default function App() {
   return (
     <>
-      <BrowserRouter>
+      <HashRouter>
         <Switch>
           <Route path='/' component={GlobalLayout}></Route>
         </Switch>
-      </BrowserRouter>
+      </HashRouter>
     </>
   );
 }
@@ -39,7 +39,8 @@ const GlobalLayout = (props) => {
       <Route path='/checkout' exact component={withAuthHoc(CheckoutScreen)}></Route>
       <Route path="/orders" exact component={withAuthHoc(OrdersScreen)}></Route>
       <Route path="/auth" exact component={AuthScreen}></Route>
-      <Route path="/admin" component={withAuthHoc(ProductScreenAdmin)}></Route>
+      {/* <Route path="/admin" component={withAuthHoc(ProductScreenAdmin)}></Route> */}
+      <Route path="/admin" component={(ProductScreenAdmin)}></Route>
       {/* <Route path="/test" component={Test}></Route> */}
       <Route path='*' component={HomeScreen}></Route>
     </Switch>

@@ -57,8 +57,7 @@ export async function addProductImage(req: any, res) {
     responseData.forEach((element, index) => {
       element = {
         order: index,
-        folderName: req.body.folderName,
-        name: element.filename,
+        path: req.body.folderName + '/' + element.filename,
       }
       console.log('element', element)
       fileDetailsTemp.push(element)

@@ -76,7 +76,8 @@ export default function CartScreen(props) {
     fetchData();
   }, [updateUseEffect]);
 
-  const handleBack = () => {
+  const handleBack = (e) => {
+    e.preventDefault()
     props.history.goBack()
   }
 
@@ -131,9 +132,9 @@ export default function CartScreen(props) {
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
                   <li className="breadcrumb-item">
-                    <a className="text-nowrap" href="/">
+                    <Link className="text-nowrap" to="/">
                       <i className="ci-home"></i>Home
-                    </a>
+                    </Link>
                   </li>
                   <li className="breadcrumb-item text-nowrap active" aria-current="page">
                     Cart
@@ -152,8 +153,8 @@ export default function CartScreen(props) {
             <section className="col-lg-8">
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Products</h2>
-                <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</a>
+                <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
+                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</Link>
               </div>
               {!cartDetails.length && <>
                 <br />
@@ -168,9 +169,9 @@ export default function CartScreen(props) {
               {cartDetails.map((element, index) => {
                 return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>
                   <div className="d-block d-sm-flex align-items-center text-center text-sm-start">
-                    <a className="d-inline-block flex-shrink-0 mx-auto me-sm-4" href={"/product/" + element.productId}><img src={product01} width="160" alt="Product" /></a>
+                    <Link className="d-inline-block flex-shrink-0 mx-auto me-sm-4" to={"/product/" + element.productId}><img src={product01} width="160" alt="Product" /></Link>
                     <div className="pt-2">
-                      <h3 className="product-title fs-base mb-2"><a href={"/product/" + element.productId}>{element.name}</a></h3>
+                      <h3 className="product-title fs-base mb-2"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
                       {element.variation ?
                         <>
                           {element.variation.map((element2, index2) => {
@@ -201,74 +202,9 @@ export default function CartScreen(props) {
                     <h2 className="h6 mb-3 pb-1">Subtotal</h2>
                     <h3 className="fw-normal">₹ {subtotal}</h3>
                   </div>
-                  {/* <div className="mb-3 mb-4">
-                    <label className="form-label mb-3" htmlFor="order-comments"><span
-                      className="badge bg-info fs-xs me-2">Note</span><span className="fw-medium">Additional
-                        comments</span></label>
-                    <textarea className="form-control" rows="6" id="order-comments"></textarea>
-                  </div>
-                  <div className="accordion" id="order-options">
-                    <div className="accordion-item">
-                      <h3 className="accordion-header"><a className="accordion-button" href="#promo-code" role="button"
-                        data-bs-toggle="collapse" aria-expanded="true" aria-controls="promo-code">Apply promo code</a>
-                      </h3>
-                      <div className="accordion-collapse collapse show" id="promo-code" data-bs-parent="#order-options">
-                        <form className="accordion-body needs-validation" method="post" noValidate>
-                          <div className="mb-3">
-                            <input className="form-control" type="text" placeholder="Promo code" required onChange={handleBack} />
-                            <div className="invalid-feedback">Please provide promo code.</div>
-                          </div>
-                          <button className="btn btn-outline-primary d-block w-100" type="submit">Apply promo code</button>
-                        </form>
-                      </div>
-                    </div>
-                    <div className="accordion-item">
-                      <h3 className="accordion-header"><a className="accordion-button collapsed" href="#shipping-estimates"
-                        role="button" data-bs-toggle="collapse" aria-expanded="true"
-                        aria-controls="shipping-estimates">Shipping estimates</a></h3>
-                      <div className="accordion-collapse collapse" id="shipping-estimates" data-bs-parent="#order-options">
-                        <div className="accordion-body">
-                          <form className="needs-validation" noValidate>
-                            <div className="mb-3">
-                              <select className="form-select" required>
-                                <option value="">Choose your country</option>
-                                <option value="Australia">Australia</option>
-                                <option value="Belgium">Belgium</option>
-                                <option value="Canada">Canada</option>
-                                <option value="Finland">Finland</option>
-                                <option value="Mexico">Mexico</option>
-                                <option value="New Zealand">New Zealand</option>
-                                <option value="Switzerland">Switzerland</option>
-                                <option value="United States">United States</option>
-                              </select>
-                              <div className="invalid-feedback">Please choose your country!</div>
-                            </div>
-                            <div className="mb-3">
-                              <select className="form-select" required>
-                                <option value="">Choose your city</option>
-                                <option value="Bern">Bern</option>
-                                <option value="Brussels">Brussels</option>
-                                <option value="Canberra">Canberra</option>
-                                <option value="Helsinki">Helsinki</option>
-                                <option value="Mexico City">Mexico City</option>
-                                <option value="Ottawa">Ottawa</option>
-                                <option value="Washington D.C.">Washington D.C.</option>
-                                <option value="Wellington">Wellington</option>
-                              </select>
-                              <div className="invalid-feedback">Please choose your city!</div>
-                            </div>
-                            <div className="mb-3">
-                              <input className="form-control" type="text" placeholder="ZIP / Postal code" required onChange={handleBack} />
-                              <div className="invalid-feedback">Please provide a valid zip!</div>
-                            </div>
-                            <button className="btn btn-outline-primary d-block w-100" type="submit">Calculate shipping</button>
-                          </form>
-                        </div>
-                      </div>
-                    </div>
-                  </div> */}
-                  <a className="btn btn-primary d-block w-100 mt-4" href="/checkout"><i
-                    className="ci-card fs-lg me-2"></i>Proceed to Checkout</a>
+                  <Link className="btn btn-primary d-block w-100 mt-4" to={"/checkout"}>
+                    <i className="ci-card fs-lg me-2"></i>Proceed to Checkout
+                  </Link>
                 </div>
               </div>
             </aside>

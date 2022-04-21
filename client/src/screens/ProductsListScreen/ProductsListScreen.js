@@ -20,6 +20,7 @@ export default function ProductsListScreen(props) {
     productId: '',
     price: '',
     information: '',
+    media: '',
     desc: '',
     discountId: '',
     categoryId: '',
@@ -40,7 +41,6 @@ export default function ProductsListScreen(props) {
 
     const fetchData = async () => {
       console.log('searchTerm in fetch', searchtermTemp)
-      console.log('loads')
       try {
         let temp = [];
         console.log('productsDetailsResponse1')
@@ -58,7 +58,6 @@ export default function ProductsListScreen(props) {
       } catch (error) {
         console.error(error.message);
       }
-      console.log('loads2')
     }
     fetchData();
 
@@ -79,9 +78,9 @@ export default function ProductsListScreen(props) {
                   style={{ backgroundColor: "unset" }}
                 >
                   <li className="breadcrumb-item">
-                    <a className="text-nowrap" href="/">
+                    <Link className="text-nowrap" to="/">
                       <i className="ci-home"></i>Home
-                    </a>
+                    </Link>
                   </li>
                   <li
                     className="breadcrumb-item text-nowrap active"
@@ -132,7 +131,7 @@ export default function ProductsListScreen(props) {
 
               {/* <!-- Products list--> */}
               {/* <!-- Product--> */}
-              {productsDetails.map((element, index) => {
+              {productsDetails?.map((element, index) => {
                 return <div className="card product-card product-list" key={index}>
                   {/* <button
                     className="btn-wishlist btn-sm"
@@ -144,18 +143,18 @@ export default function ProductsListScreen(props) {
                     <i className="ci-heart"></i>
                   </button> */}
                   <div className="d-sm-flex align-items-center" style={{ margin: 'unset' }}>
-                    <a href={"/product/" + element.productId} style={{ minWidth: '200px' }}>
-                      <img src={product01} alt="Product" style={{ width: '200px', height: '200px' }} />
-                    </a>
+                    <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
+                      <img src={element?.media[0]?.path} alt="Product" style={{ width: '200px', height: '200px' }} />
+                    </Link>
                     <div className="card-body py-2">
                       {/* <a className="product-meta d-block fs-xs pb-1" href="#">
                         Sneakers &amp; Keds
                       </a> */}
                       <h3 className="product-title fs-base">
-                        {/* <Link to={"/product/" + element.productId}>
+                        <Link to={"/product/" + element.productId}>
                           {element.name}
-                        </Link> */}
-                        <a href={"/product/" + element.productId}>{element.name}</a>
+                        </Link>
+                        {/* <a href={"/product/" + element.productId}>{element.name}</a> */}
                       </h3>
                       <div className="d-flex justify-content-between">
                         <div className="product-price">
@@ -194,9 +193,9 @@ export default function ProductsListScreen(props) {
                 <div className="py-4 my-2 my-md-0 py-md-5 px-4 ms-md-3 text-center text-sm-start">
                   <h4 className="fs-lg fw-light mb-2">Choose From Variety of Options</h4>
                   <h3 className="mb-4">Customize Your Gift As Per Your Wish</h3>
-                  <a className="btn btn-primary btn-sm" href="/productlist">
+                  <Link className="btn btn-primary btn-sm" to="/productlist">
                     Shop Now
-                  </a>
+                  </Link>
                 </div>
                 <img
                   className="d-block ms-auto"

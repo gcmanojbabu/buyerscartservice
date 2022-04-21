@@ -25,11 +25,6 @@ import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
 import { v4 as uuidv4 } from "uuid";
 
-// const useStyles = makeStyles({
-//   input: {
-//     color: "blue"
-//   }
-// });
 
 export default function ProductScreenAdmin(props) {
   const [productsDetails, setProductsDetails] = useState({

@@ -102,59 +102,59 @@ export default function HomeScreen(props) {
         console.error(error.message);
       }
 
-      try {
-        let temp = [];
-        console.log('productsDetailsCollection02Response1')
-        const productsDetailsCollection02Response = await httpClient.post('/product/getProductCollection/', {
-          "productCollectionName": productsDetailsCollection02Name,
-          "userId": getUserId()
-        })
-        console.log('productsDetailsCollection02Response2')
-        console.log('productsDetailsCollection02Response', productsDetailsCollection02Response)
-        productsDetailsCollection02Response.data.data.map((element, index) => {
-          temp.push(element)
-        })
+      // try {
+      //   let temp = [];
+      //   console.log('productsDetailsCollection02Response1')
+      //   const productsDetailsCollection02Response = await httpClient.post('/product/getProductCollection/', {
+      //     "productCollectionName": productsDetailsCollection02Name,
+      //     "userId": getUserId()
+      //   })
+      //   console.log('productsDetailsCollection02Response2')
+      //   console.log('productsDetailsCollection02Response', productsDetailsCollection02Response)
+      //   productsDetailsCollection02Response.data.data.map((element, index) => {
+      //     temp.push(element)
+      //   })
 
-        setProductsDetailsCollection02(temp)
-      } catch (error) {
-        console.error(error.message);
-      }
+      //   setProductsDetailsCollection02(temp)
+      // } catch (error) {
+      //   console.error(error.message);
+      // }
 
-      try {
-        let temp = [];
-        console.log('productsDetailsCollection03Response1')
-        const productsDetailsCollection03Response = await httpClient.post('/product/getProductCollection/', {
-          "productCollectionName": productsDetailsCollection03Name,
-          "userId": getUserId()
-        })
-        console.log('productsDetailsCollection03Response2')
-        console.log('productsDetailsCollection03Response', productsDetailsCollection03Response)
-        productsDetailsCollection03Response.data.data.map((element, index) => {
-          temp.push(element)
-        })
+      // try {
+      //   let temp = [];
+      //   console.log('productsDetailsCollection03Response1')
+      //   const productsDetailsCollection03Response = await httpClient.post('/product/getProductCollection/', {
+      //     "productCollectionName": productsDetailsCollection03Name,
+      //     "userId": getUserId()
+      //   })
+      //   console.log('productsDetailsCollection03Response2')
+      //   console.log('productsDetailsCollection03Response', productsDetailsCollection03Response)
+      //   productsDetailsCollection03Response.data.data.map((element, index) => {
+      //     temp.push(element)
+      //   })
 
-        setProductsDetailsCollection03(temp)
-      } catch (error) {
-        console.error(error.message);
-      }
+      //   setProductsDetailsCollection03(temp)
+      // } catch (error) {
+      //   console.error(error.message);
+      // }
 
-      try {
-        let temp = [];
-        console.log('productsDetailsCollection04Response1')
-        const productsDetailsCollection04Response = await httpClient.post('/product/getProductCollection/', {
-          "productCollectionName": productsDetailsCollection04Name,
-          "userId": getUserId()
-        })
-        console.log('productsDetailsCollection04Response2')
-        console.log('productsDetailsCollection04Response', productsDetailsCollection04Response)
-        productsDetailsCollection04Response.data.data.map((element, index) => {
-          temp.push(element)
-        })
+      // try {
+      //   let temp = [];
+      //   console.log('productsDetailsCollection04Response1')
+      //   const productsDetailsCollection04Response = await httpClient.post('/product/getProductCollection/', {
+      //     "productCollectionName": productsDetailsCollection04Name,
+      //     "userId": getUserId()
+      //   })
+      //   console.log('productsDetailsCollection04Response2')
+      //   console.log('productsDetailsCollection04Response', productsDetailsCollection04Response)
+      //   productsDetailsCollection04Response.data.data.map((element, index) => {
+      //     temp.push(element)
+      //   })
 
-        setProductsDetailsCollection04(temp)
-      } catch (error) {
-        console.error(error.message);
-      }
+      //   setProductsDetailsCollection04(temp)
+      // } catch (error) {
+      //   console.error(error.message);
+      // }
 
     }
 
@@ -286,24 +286,22 @@ export default function HomeScreen(props) {
 
             {/* <!-- Products grid (Trending products)--> */}
             <section className="container pt-5">
-              {/* <!-- Heading--> */}
               <div className="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4">
                 <h2 className="h3 mb-0 pt-3 me-2">{productsDetailsCollection01Name.charAt(0).toUpperCase() + productsDetailsCollection01Name.slice(1)}</h2>
-                <div className="pt-3"><a className="btn btn-outline-accent btn-sm" href="/productlist">More products<i className="ci-arrow-right ms-1 me-n1"></i></a></div>
+                <div className="pt-3"><Link className="btn btn-outline-accent btn-sm" to="/productlist">More products<i className="ci-arrow-right ms-1 me-n1"></i></Link></div>
               </div>
-              {/* <!-- Grid--> */}
               <div className="row pt-2 mx-n2">
-                {/* <!-- Product--> */}
-                {productsDetailsCollection01.map((element, index) => {
+                {productsDetailsCollection01?.map((element, index) => {
                   return <div className="col-lg-3 col-md-4 col-sm-6 px-2 mb-4" key={index}>
                     <div className="card product-card">
                       {/* <div className="product-card-actions d-flex align-items-center">
                         <button className="btn-wishlist btn-sm" type="button" data-bs-toggle="tooltip" data-bs-placement="left" title="Add to wishlist"><i className="ci-heart"></i></button>
                       </div> */}
-                      <a className="card-img-top d-block overflow-hidden" href={"/product/" + element.productId}><img src={product01} alt="Product" /></a>
+                      <Link className="card-img-top d-block overflow-hidden" to={"/product/" + element.productId}>
+                        {element?.media && <img src={element?.media[0]?.path} alt="Product" />}
+                      </Link>
                       <div className="card-body py-2">
-                        {/* <a className="product-meta d-block fs-xs pb-1" href="#">Wearable Electronics</a> */}
-                        <h3 className="product-title fs-sm"><a href={"/product/" + element.productId}>{element.name}</a></h3>
+                        <h3 className="product-title fs-sm"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
                         <div className="d-flex justify-content-between">
                           <div className="product-price"><span className="text-accent">₹ {element.price}</span></div>
                           {/* <div className="star-rating">
@@ -318,11 +316,9 @@ export default function HomeScreen(props) {
               </div>
             </section>
 
-            {/* <!-- Product widgets--> */}
+            {/* <!-- Bestsellers-->
             <section className="container pb-4 pb-md-5">
               <div className="row">
-
-                {/* <!-- Bestsellers--> */}
                 <div className="col-md-4 col-sm-6 mb-2 py-3">
                   <div className="widget">
                     <h3 className="widget-title">{productsDetailsCollection02Name.charAt(0).toUpperCase() + productsDetailsCollection02Name.slice(1)}</h3>
@@ -341,7 +337,7 @@ export default function HomeScreen(props) {
                   </div>
                 </div>
 
-                {/* <!-- New arrivals--> */}
+                <!-- New arrivals-->
                 <div className="col-md-4 col-sm-6 mb-2 py-3">
                   <div className="widget">
                     <h3 className="widget-title">{productsDetailsCollection03Name.charAt(0).toUpperCase() + productsDetailsCollection03Name.slice(1)}</h3>
@@ -360,7 +356,7 @@ export default function HomeScreen(props) {
                   </div>
                 </div>
 
-                {/* <!-- Top rated--> */}
+                <!-- Top rated-->
                 <div className="col-md-4 col-sm-6 mb-2 py-3">
                   <div className="widget">
                     <h3 className="widget-title">{productsDetailsCollection04Name.charAt(0).toUpperCase() + productsDetailsCollection04Name.slice(1)}</h3>
@@ -378,8 +374,10 @@ export default function HomeScreen(props) {
                     <p className="mb-0">...</p><a className="fs-sm" href="/productlist">View more<i className="ci-arrow-right fs-xs ms-1"></i></a>
                   </div>
                 </div>
+
               </div>
-            </section>
+            </section> */}
+
           </div>
         </section>
 

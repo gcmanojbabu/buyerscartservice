@@ -1,5 +1,9 @@
 import { v4 as uuidv4 } from "uuid";
 import { checkUserExist } from "../controllers/authController";
+import { IConfig } from './../models/IConfig.model';
+
+const config: IConfig = require('./../../config/keys').config;
+console.log('config', config)
 
 const moment = require("moment");
 const productDetails = require("../models/IProductDetails.model");
@@ -58,9 +62,6 @@ export class ProductDetails {
         addProductResponse,
       };
 
-      // add image in folder
-      // addImage
-
       message.push(responseMessage);
 
       return { message };
@@ -93,16 +94,14 @@ export class ProductDetails {
       }
 
       if (getProductByIdResponse.media) {
-        let url = 'http://localhost:8200' // TODO: from env
         let getProductByIdResponseTemp = []
 
         getProductByIdResponse.media.forEach(element => {
-          element.path = url + '/static/' + element.path
+          element.path = config.baseUrl + '/static/' + element.path
           getProductByIdResponseTemp.push(element)
         })
         getProductByIdResponse.media = getProductByIdResponseTemp
       }
-
 
       responseMessage = {
         ...responseMessage,
@@ -139,6 +138,18 @@ export class ProductDetails {
         console.log("Something went wrong in getProductsResponse");
         return false;
       }
+
+      if (getProductsResponse.media) {
+        let getProductsResponseTemp = []
+        getProductsResponse.media.forEach(element => {
+          console.log('config.baseUrl', config.baseUrl)
+          element.path = config.baseUrl + '/static/' + element.path
+          getProductsResponseTemp.push(element)
+        })
+        getProductsResponse.media = getProductsResponseTemp
+      }
+      console.log('getProductsResponse', getProductsResponse)
+
       responseMessage = {
         ...responseMessage,
         getProductsResponse,
@@ -173,6 +184,18 @@ export class ProductDetails {
         console.log("Something went wrong in getProductsBySearchResponse");
         return false;
       }
+
+      getProductsBySearchResponse.forEach(element => {
+        if (element.media) {
+          let getProductsBySearchResponseTemp = []
+          element.media.forEach(element => {
+            element.path = config.baseUrl + '/static/' + element.path
+            getProductsBySearchResponseTemp.push(element)
+          })
+          element.media = getProductsBySearchResponseTemp
+        }
+      })
+
       responseMessage = {
         ...responseMessage,
         getProductsBySearchResponse,
