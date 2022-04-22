@@ -121,7 +121,7 @@ export default function HeaderLayout(props) {
               <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
                 <Link
                   className="navbar-tool d-flex d-lg-none"
-                  to="#searchBox"
+                  to="searchBox"
                   data-bs-toggle="collapse"
                   role="button"
                   aria-expanded="false"

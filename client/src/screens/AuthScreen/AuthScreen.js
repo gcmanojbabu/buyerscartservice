@@ -102,8 +102,7 @@ export default function AuthScreen(props) {
     let signupFormObjErrorsTemp = {}
     let isSignnUpFormValidTemp = true;
 
-    // if (!fields.phoneNumber || fields.phoneNumber.length !== 10 || !(/^\d+$/.test(fields.phoneNumber))) {
-    if (!fields.phoneNumber || !(/^\d+$/.test(fields.phoneNumber))) {
+    if (!fields.phoneNumber || fields.phoneNumber.length !== 10 || !(/^\d+$/.test(fields.phoneNumber))) {
       isSignnUpFormValidTemp = false;
       signupFormObjErrorsTemp.phoneNumber = "Please enter valid phone number";
       console.log('signupFormObjErrorsTemp.phoneNumber', signupFormObjErrorsTemp.phoneNumber)
