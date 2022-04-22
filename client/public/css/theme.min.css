@@ -12091,10 +12091,11 @@ dd {
   padding: 0 0.5rem;
 }
 @font-face {
-  font-family: "cartzilla-icons";
-  src: url("../fonts/cartzilla-icons435b.ttf?ufvuz0") format("truetype"),
-    url("../fonts/cartzilla-icons435b.woff?ufvuz0") format("woff"),
-    url("../fonts/cartzilla-icons435b.svg?ufvuz0#cartzilla-icons") format("svg");
+  font-family: "buyerscart-icons";
+  src: url("../fonts/buyerscart-icons435b.ttf?ufvuz0") format("truetype"),
+    url("../fonts/buyerscart-icons435b.woff?ufvuz0") format("woff"),
+    url("../fonts/buyerscart-icons435b.svg?ufvuz0#buyerscart-icons")
+      format("svg");
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -12102,7 +12103,7 @@ dd {
 [class^="ci-"],
 [class*=" ci-"] {
   display: inline-block;
-  font-family: "cartzilla-icons" !important;
+  font-family: "buyerscart-icons" !important;
   speak: never;
   font-style: normal;
   font-weight: normal;
@@ -12936,7 +12937,7 @@ input[type="search"]::-webkit-search-results-decoration {
 .password-toggle-btn .password-toggle-indicator {
   transition: color 0.2s ease-in-out;
   color: #7d879c;
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-style: normal;
 }
 .password-toggle-btn .password-toggle-indicator::before {
@@ -13464,7 +13465,7 @@ input[type="search"]::-webkit-search-results-decoration {
 .btn-dislike::before {
   display: inline-block;
   margin-right: 0.375rem;
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-size: 1.25em;
   vertical-align: middle;
   content: "";
@@ -13547,7 +13548,7 @@ input[type="search"]::-webkit-search-results-decoration {
   vertical-align: middle;
 }
 .btn-video::before {
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-size: 0.75rem;
   font-weight: 700;
   content: "";
@@ -14059,7 +14060,7 @@ a.nav-link:hover .media-tab-media {
   background: #eafaf3;
   border: 1px solid #42d697;
   color: #42d697;
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-size: 0.625rem;
   font-weight: 500;
   line-height: 1.25rem;
@@ -15423,7 +15424,7 @@ a.nav-link:hover .media-tab-media {
 }
 .breadcrumb-item::before {
   margin-top: 0.0625rem;
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-size: 0.9em;
   vertical-align: middle;
 }
@@ -16043,7 +16044,7 @@ a.nav-link:hover .media-tab-media {
   margin-left: -1.4375rem;
   transform: scale(0.3);
   color: #fff;
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-size: 1.75rem;
   text-align: center;
   line-height: 2.875rem;
@@ -16293,7 +16294,7 @@ a.nav-link:hover .media-tab-media {
   padding-top: 0.0625rem;
   background-image: none;
   background-color: rgba(0, 127, 255, 0.1);
-  font-family: "cartzilla-icons";
+  font-family: "buyerscart-icons";
   font-size: 0.5rem;
   font-weight: bold;
   content: "";
