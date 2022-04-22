@@ -47,7 +47,7 @@ export default function AuthScreen(props) {
   const [snackbarMessage, setSnackbarMessage] = useState('')
   const [isLoggedinFailed, setIsLoggedinFailed] = useState(false)
   const [isSignnUpFormValid, setIsSignnUpFormValid] = useState(false)
-
+  const [isLogInFormValid, setIsLogInFormValid] = useState(false)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -77,21 +77,23 @@ export default function AuthScreen(props) {
     console.log('inside handleLoginValidation')
     let fields = loginFormObj;
     let loginFormObjErrorsTemp = {}
-    let formIsValid = true;
+    let isLogInFormValidTemp = true;
 
-    if (!fields.phoneNumber) {
-      formIsValid = false;
-      loginFormObjErrorsTemp.phoneNumber = "Please enter phone number";
+    if (!fields.phoneNumber || !(/^\d+$/.test(fields.phoneNumber))) {
+      isLogInFormValidTemp = false;
+      loginFormObjErrorsTemp.phoneNumber = "Please enter valid phone number";
       console.log('loginFormObjErrors.phoneNumber', loginFormObjErrors.phoneNumber)
     }
 
     if (!fields.password) {
-      formIsValid = false;
-      loginFormObjErrorsTemp.password = "Please enter password";
+      isLogInFormValidTemp = false;
+      loginFormObjErrorsTemp.password = "Please enter valid password";
       console.log('loginFormObjErrors.password', loginFormObjErrors.password)
     }
 
     setLoginFormObjErrors(loginFormObjErrorsTemp)
+    setIsLogInFormValid(isLogInFormValidTemp)
+    return isLogInFormValidTemp
   }
 
   const handleSignupValidation = () => {
@@ -100,15 +102,16 @@ export default function AuthScreen(props) {
     let signupFormObjErrorsTemp = {}
     let isSignnUpFormValidTemp = true;
 
-    if (!fields.phoneNumber) {
+    // if (!fields.phoneNumber || fields.phoneNumber.length !== 10 || !(/^\d+$/.test(fields.phoneNumber))) {
+    if (!fields.phoneNumber || !(/^\d+$/.test(fields.phoneNumber))) {
       isSignnUpFormValidTemp = false;
-      signupFormObjErrorsTemp.phoneNumber = "Please enter phone number";
+      signupFormObjErrorsTemp.phoneNumber = "Please enter valid phone number";
       console.log('signupFormObjErrorsTemp.phoneNumber', signupFormObjErrorsTemp.phoneNumber)
     }
 
     if (!fields.password) {
       isSignnUpFormValidTemp = false;
-      signupFormObjErrorsTemp.password = "Please enter password";
+      signupFormObjErrorsTemp.password = "Please enter valid password";
       console.log('signupFormObjErrorsTemp.password', signupFormObjErrorsTemp.password)
     }
 
@@ -150,30 +153,30 @@ export default function AuthScreen(props) {
     console.log('inside handleLogInSubmit')
     e.preventDefault();
     loginFormObj.isOtpRequested = false
-
-    handleLoginValidation()
-
     setLoginFormObj(loginFormObj);
     console.log('loginFormObj, ', loginFormObj);
 
+    const handleLogInValidationRes = handleLoginValidation()
+
     try {
-      console.log('createSessionResponse1')
-      const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
-      console.log('createSessionResponse2')
-      console.log('createSessionResponse', createSessionResponse);
+      if (handleLogInValidationRes) {
+        console.log('createSessionResponse1')
+        const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
+        console.log('createSessionResponse2')
+        console.log('createSessionResponse', createSessionResponse);
 
-
-      const token = createSessionResponse.data.data.jwtToken.message[0]
-      const myDecodedToken = decodeToken(token);
-      const isMyTokenExpired = isExpired(token);
-      setAuthToken(token)
-      console.log('myDecodedToken', myDecodedToken);
-      console.log('isMyTokenExpired', isMyTokenExpired);
-      if (!isMyTokenExpired) {
-        setDataFromApi(myDecodedToken);
-        console.log('dataFromApi, ', dataFromApi);
-        setIsLoggedin(true)
-        props.history.push("/");
+        const token = createSessionResponse.data.data.jwtToken.message[0]
+        const myDecodedToken = decodeToken(token);
+        const isMyTokenExpired = isExpired(token);
+        setAuthToken(token)
+        console.log('myDecodedToken', myDecodedToken);
+        console.log('isMyTokenExpired', isMyTokenExpired);
+        if (!isMyTokenExpired) {
+          setDataFromApi(myDecodedToken);
+          console.log('dataFromApi, ', dataFromApi);
+          setIsLoggedin(true)
+          props.history.push("/");
+        }
       }
     } catch (error) {
       setIsLoggedin(false)

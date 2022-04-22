@@ -62,13 +62,14 @@ export default function OrdersScreen(props) {
   const handleDialogClose = () => {
     setOpenDialog(false);
   };
+
   const handleDialogOpen = () => {
     setOpenDialog(true);
   };
 
   return (
     <>
-      <main className="page-wrapper">
+      <main className="page-wrapper" style={{ minHeight: '65vh' }}>
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
@@ -76,14 +77,14 @@ export default function OrdersScreen(props) {
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
                   <li className="breadcrumb-item">
-                    <a className="text-nowrap" href="/">
+                    <Link className="text-nowrap" to="/">
                       <i className="ci-home"></i>Home
-                    </a>
+                    </Link>
                   </li>
                   <li className="breadcrumb-item">
-                    <a className="text-nowrap" href="/cart">
+                    <Link className="text-nowrap" to="/cart">
                       Cart
-                    </a>
+                    </Link>
                   </li>
                   <li className="breadcrumb-item text-nowrap active" aria-current="page">
                     Orders
@@ -103,8 +104,9 @@ export default function OrdersScreen(props) {
               {/* <!-- Orders list--> */}
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Details</h2>
-                <a className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</a>
+                <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
+                  to={''} onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back
+                </Link>
               </div>
               <div className="table-responsive fs-md mb-4">
                 {!orderDetails.length && <>
@@ -130,10 +132,14 @@ export default function OrdersScreen(props) {
                     <tbody>
                       {orderDetails.map((element, index) => {
                         return <tr key={index} onClick={() => { handleOrderClick(index) }}>
-                          <td className="py-3"><a className="nav-link-style fw-medium fs-sm" id='OrderProducts' data-bs-toggle="modal">{index + 1}</a></td>
+                          <td className="py-3">{index + 1}</td>
                           <td className="py-3">{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}</td>
-                          <td className="py-3">{element?.orderDetails?.tracking?.trackingId}</td>
-                          <td className="py-3"><a href={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</a></td>
+                          <td className="py-3">{element?.orderDetails?.tracking?.trackingId || '--'}</td>
+                          {/* <td className="py-3"><Link to={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</Link></td> */}
+                          <td className="py-3">
+                            <Link to={element?.orderDetails?.tracking?.trackingUrl || ''} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}
+                            </Link>
+                          </td>
                           {/* <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td> */}
                           <td className="py-3"><Chip color="info" size="small" label={element?.orderDetails?.status} /></td>
 
@@ -198,7 +204,10 @@ export default function OrdersScreen(props) {
                     <div className="modal-body pb-0" style={{ paddingTop: '0' }}>
                       {orderDetails[index]?.OrderItems?.map((OrderItemsElement, index2) => {
                         return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2} >
-                          <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
+                          <div className="d-sm-flex text-center text-sm-start">
+                            <Link className="d-inline-block flex-shrink-0 mx-auto" to={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}>
+                              <img src={OrderItemsElement?.media[0]?.path} alt="Product" />
+                            </Link>
                             <div className="ps-sm-4 pt-2">
                               <h3 className="product-title fs-base mb-2"><Link to={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.name}</Link></h3>
                               <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>

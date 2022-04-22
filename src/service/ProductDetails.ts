@@ -107,6 +107,7 @@ export class ProductDetails {
         ...responseMessage,
         getProductByIdResponse,
       };
+      console.log("responseMessage", responseMessage);
 
       message.push(responseMessage);
 

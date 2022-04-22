@@ -29,6 +29,7 @@ export default function CartScreen(props) {
     quantity: '',
     name: '',
     productId: '',
+    media: '',
     price: '',
     discountId: '',
     categoryId: '',
@@ -124,7 +125,7 @@ export default function CartScreen(props) {
 
   return (
     <>
-      <main className="page-wrapper">
+      <main className="page-wrapper" style={{ minHeight: '65vh' }}>
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
@@ -154,7 +155,8 @@ export default function CartScreen(props) {
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Products</h2>
                 <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back</Link>
+                  to={''} onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back
+                </Link>
               </div>
               {!cartDetails.length && <>
                 <br />
@@ -169,7 +171,9 @@ export default function CartScreen(props) {
               {cartDetails.map((element, index) => {
                 return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>
                   <div className="d-block d-sm-flex align-items-center text-center text-sm-start">
-                    <Link className="d-inline-block flex-shrink-0 mx-auto me-sm-4" to={"/product/" + element.productId}><img src={product01} width="160" alt="Product" /></Link>
+                    <Link className="d-inline-block flex-shrink-0 mx-auto me-sm-4" to={"/product/" + element.productId}>
+                      <img src={element?.media[0]?.path} width="160" alt="Product" />
+                    </Link>
                     <div className="pt-2">
                       <h3 className="product-title fs-base mb-2"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
                       {element.variation ?

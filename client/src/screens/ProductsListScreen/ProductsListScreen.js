@@ -67,7 +67,7 @@ export default function ProductsListScreen(props) {
 
   return (
     <>
-      <main className="page-wrapper">
+      <main className="page-wrapper" style={{ minHeight: '65vh' }}>
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
@@ -197,11 +197,11 @@ export default function ProductsListScreen(props) {
                     Shop Now
                   </Link>
                 </div>
-                <img
+                {/* <img
                   className="d-block ms-auto"
                   src="img/shop/catalog/banner.jpg"
                   alt="Shop Converse"
-                />
+                /> */}
               </div>
 
               {/* <!-- Pagination--> */}

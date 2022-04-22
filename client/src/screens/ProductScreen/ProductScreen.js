@@ -306,11 +306,11 @@ export default function ProductScreen(props) {
                           {Object.keys(productDetails?.media).map((element, index) => {
                             return <button className="product-gallery-thumblist-item" onClick={() => { handlProductIndexChange(index) }} key={index} style={{ padding: '0' }}><img src={productDetails?.media[element]?.path} alt="Product" /></button>
                           })}
-                          <a className="product-gallery-thumblist-item" href="https://wa.me/7358965885" rel="noopener noreferrer">
+                          <Link className="product-gallery-thumblist-item" to={"https://wa.me/7358965885"} rel="noopener noreferrer">
                             <div className="product-gallery-thumblist-item-text" >
                               <WhatsAppIcon style={{ width: '100%', height: '100%' }} />
                             </div>
-                          </a>
+                          </Link>
                         </div>
 
                         {/* <div className="product-gallery-thumblist order-sm-1">

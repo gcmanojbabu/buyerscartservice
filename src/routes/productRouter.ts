@@ -70,7 +70,6 @@ router.post('/addOrder', withAuth(), addOrderController);
 router.post('/getOrder', withAuth(), getOrdersController);
 
 // image
-// router.post('/image', addImageController);
 router.post('/image', withAuth('admin'), addProductImage);
 
 //productCollection

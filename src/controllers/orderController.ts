@@ -65,6 +65,7 @@ export async function getOrdersController(req: Request, res: Response, next: Nex
                     quantity: element.quantity,
                     name: element.name,
                     productPrice: element.productPrice,
+                    media: element.media,
                     status: element.status,
                 }
                 OrderItems.push(OrderItemsTemp)

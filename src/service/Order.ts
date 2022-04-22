@@ -207,27 +207,6 @@ export class Order {
         return false;
       }
 
-      // // get orderItems
-      // for (let index = 0; index < getOrdersResponse.length; index++) {
-      //   const element = getOrdersResponse[index];
-      //   console.log('element', element)
-      //   const getOrderItems = {
-      //     orderId: element.orderId
-      //   }
-      //   const getOrderItemsResponse: any = await this.getOrderitemsFromDB(getOrderItems, 'orderId');
-      //   console.log("getOrderItemsResponse--------", getOrderItemsResponse);
-      //   if (!getOrderItemsResponse) {
-      //     console.log("Something went wrong in getOrderItemsResponse");
-      //     return false;
-      //   }
-      //   const temp2 = {
-      //     orderDetails: element,
-      //     OrderItems: getOrderItemsResponse
-      //   }
-      //   console.log('temp2', temp2)
-      //   temp.push(temp2)
-      // }
-
 
       // get orderItems  
       for (let index = 0; index < getOrdersResponse.length; index++) {
@@ -237,7 +216,7 @@ export class Order {
           orderId: element.orderId
         }
         const getOrderItemsResponse: any = await this.getOrderitemsFromDB(getOrderItems, 'orderId');
-        console.log("getOrderItemsResponse", getOrderItemsResponse);
+        console.log("getOrderItemsResponse ", getOrderItemsResponse);
         if (!getOrderItemsResponse) {
           console.log("Something went wrong in getOrderItemsResponse");
           return false;
@@ -270,7 +249,7 @@ export class Order {
 
   async getProductDetailsForOrder(data) {
     console.log("inside getProductDetailsForOrder");
-    let temp = []
+    let productDetailsTemp = []
     for (let index = 0; index < data.length; index++) {
       const element = data[index];
       console.log('element.productId', element.productId)
@@ -278,7 +257,7 @@ export class Order {
         productId: element.productId
       })
       let getProductByIdResponseTemp: any = getProductByIdResponse
-      console.log('getProductByIdResponseTemp.message[0].getProductByIdResponse.name', getProductByIdResponseTemp.message[0].getProductByIdResponse.name)
+      // console.log('getProductByIdResponseTemp.message[0].getProductByIdResponse.name', getProductByIdResponseTemp.message[0].getProductByIdResponse)
       let temp2 = {
         orderItemId: element.orderItemId,
         orderId: element.orderId,
@@ -291,13 +270,13 @@ export class Order {
         updatedAt: element.updatedAt,
         createdBy: element.createdBy,
         updatedBy: element.updatedBy,
+        media: getProductByIdResponseTemp.message[0].getProductByIdResponse.media,
         name: getProductByIdResponseTemp.message[0].getProductByIdResponse.name
       }
-      temp.push(temp2)
+      productDetailsTemp.push(temp2)
     }
-    console.log('first')
-    console.log('temp', temp)
-    return temp
+    console.log('productDetailsTemp', productDetailsTemp)
+    return productDetailsTemp
 
   }
 
