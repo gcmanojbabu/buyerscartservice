@@ -17,5 +17,5 @@ export const config: IConfig = {
     productAppPrefixURL: '/api/v1/product',
     rootDir: path.join(__dirname, '../')
   },
-  baseUrl: 'http://buyerscart.in'
+  baseUrl: 'http://www.buyerscart.in'
 };
