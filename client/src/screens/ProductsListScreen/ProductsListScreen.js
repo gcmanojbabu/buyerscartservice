@@ -1,8 +1,8 @@
 import React, { Component, useEffect, useState } from "react";
 // import Background from "assets/img/intro/intro-hero.jpg";
-import slide01 from "assets/img/grocery/slider/slide01.jpg";
-import slide02 from "assets/img/grocery/slider/slide02.jpg";
-import steps01 from "assets/img/grocery/steps/01.png";
+// import slide01 from "assets/img/grocery/slider/slide01.jpg";
+// import slide02 from "assets/img/grocery/slider/slide02.jpg";
+// import steps01 from "assets/img/grocery/steps/01.png";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
@@ -13,6 +13,8 @@ import { isExpired, decodeToken } from "react-jwt";
 import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import ArrowForwardIosTwoToneIcon from '@mui/icons-material/ArrowForwardIosTwoTone';
 
 export default function ProductsListScreen(props) {
   const [productsDetails, setProductsDetails] = useState([{
@@ -71,7 +73,7 @@ export default function ProductsListScreen(props) {
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
-            <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
+            {/* <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
               <nav aria-label="breadcrumb">
                 <ol
                   className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start"
@@ -79,18 +81,20 @@ export default function ProductsListScreen(props) {
                 >
                   <li className="breadcrumb-item">
                     <Link className="text-nowrap" to="/">
-                      <i className="ci-home"></i>Home
+                      <HomeOutlinedIcon style={{ width: '15px', height: '15px', marginRight: '5px' }} />
+                      Home
                     </Link>
                   </li>
                   <li
-                    className="breadcrumb-item text-nowrap active"
+                    className="breadcrumb-item  active"
                     aria-current="page"
                   >
+                    <ArrowForwardIosTwoToneIcon />
                     Products
                   </li>
                 </ol>
               </nav>
-            </div>
+            </div> */}
             <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
               <h1 className="h3 text-light mb-0">Product list</h1>
             </div>
@@ -169,17 +173,7 @@ export default function ProductsListScreen(props) {
                         </div> */}
                       </div>
 
-                      <p
-                        className="product-meta d-block fs-xs pb-1"
-                        style={{
-                          // width: "200px",
-                          // margin: '0',
-                          // marginRight: '0',
-                          // whiteSpace: 'nowrap',
-                          // overflow: 'hidden',
-                          // textOverflow: 'ellipsis'
-                        }}
-                      >
+                      <p className="product-meta d-block fs-xs pb-1">
                         {element.desc}
                       </p>
                     </div>
@@ -204,59 +198,6 @@ export default function ProductsListScreen(props) {
                 /> */}
               </div>
 
-              {/* <!-- Pagination--> */}
-              {/* <nav
-                className="d-flex justify-content-between pt-2"
-                aria-label="Page navigation"
-              >
-                <ul className="pagination">
-                  <li className="page-item">
-                    <a className="page-link" href="#">
-                      <i className="ci-arrow-left me-2"></i>Prev
-                    </a>
-                  </li>
-                </ul>
-                <ul className="pagination">
-                  <li className="page-item d-sm-none">
-                    <span className="page-link page-link-static">1 / 5</span>
-                  </li>
-                  <li
-                    className="page-item active d-none d-sm-block"
-                    aria-current="page"
-                  >
-                    <span className="page-link">
-                      1<span className="visually-hidden">(current)</span>
-                    </span>
-                  </li>
-                  <li className="page-item d-none d-sm-block">
-                    <a className="page-link" href="#">
-                      2
-                    </a>
-                  </li>
-                  <li className="page-item d-none d-sm-block">
-                    <a className="page-link" href="#">
-                      3
-                    </a>
-                  </li>
-                  <li className="page-item d-none d-sm-block">
-                    <a className="page-link" href="#">
-                      4
-                    </a>
-                  </li>
-                  <li className="page-item d-none d-sm-block">
-                    <a className="page-link" href="#">
-                      5
-                    </a>
-                  </li>
-                </ul>
-                <ul className="pagination">
-                  <li className="page-item">
-                    <a className="page-link" href="#" aria-label="Next">
-                      Next<i className="ci-arrow-right ms-2"></i>
-                    </a>
-                  </li>
-                </ul>
-              </nav> */}
             </section>
           </div>
         </div >

@@ -16,6 +16,9 @@ import { getUserId, getUserSessionId, setAuthToken } from "helpers/handleAuthTok
 import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
 import SearchIcon from '@mui/icons-material/Search';
 import httpClient from "helpers/http-common";
+import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import LocalMallOutlinedIcon from '@mui/icons-material/LocalMallOutlined';
+
 
 export default function HeaderLayout(props) {
 
@@ -100,17 +103,18 @@ export default function HeaderLayout(props) {
         <header className="bg-light shadow-sm" data-fixed-element>  {/* fixed-top */}
           <div className="navbar navbar-expand-lg navbar-light">
             <div className="container">
+
               <Link className="navbar-brand d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/"}  >
                 <img src={BuyersCartlogo1} width="142" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
               </Link>
               <Link className="navbar-brand d-sm-none me-2" to={"/"}  >
                 <img src={BuyersCartlogo1} width="74" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
               </Link>
+
               {/* <!-- Search--> */}
               <div className="input-group d-none d-lg-flex flex-nowrap mx-4">
-                <i className="ci-search position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                <SearchIcon className="position-absolute top-50 start-0 translate-middle-y ms-3" />
                 <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} />
-
                 <Button variant="outlined" onClick={handleSearchClick}>Search</Button>
 
                 {/* <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
@@ -119,19 +123,20 @@ export default function HeaderLayout(props) {
               </div>
               {/* <!-- Toolbar--> */}
               <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
-                <Link
+                <a
                   className="navbar-tool d-flex d-lg-none"
-                  to="searchBox"
+                  href="#searchBox"
                   data-bs-toggle="collapse"
                   role="button"
                   aria-expanded="false"
                   aria-controls="searchBox"
+                  style={{ marginRight: '1rem' }}
                 >
-                  <span className="navbar-tool-tooltip">Search</span>
+                  {/* <span className="navbar-tool-tooltip">Search</span> */}
                   <div className="navbar-tool-icon-box">
-                    <i className="navbar-tool-icon ci-search"></i>
+                    <SearchIcon className="position-absolute top-50 start-0 translate-middle-y ms-3" style={{ width: '35px', height: '35px' }} />
                   </div>
-                </Link>
+                </a>
 
                 <div>
                   <Toolbar disableGutters>
@@ -200,31 +205,24 @@ export default function HeaderLayout(props) {
                 </div>
 
                 <div className="navbar-tool dropdown ms-3">
-                  <Link to={"/cart"}
-                    className="navbar-tool-icon-box bg-secondary"
-                  >
-                    <div>
-                      <i className="navbar-tool-icon ci-cart"></i>
-                    </div>
+                  <Link to={"/cart"} className="navbar-tool-icon-box bg-secondary">
+                    <LocalMallOutlinedIcon />
                   </Link>
-                  <Link to={"/cart"} className="navbar-tool-icon-box dropdown-toggle">
+                  <Link className="navbar-tool-icon-box d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/cart"}  >
                     <span className="dropdown-toggle" >Cart</span>
                   </Link>
                 </div>
               </div>
             </div>
           </div>
+
           {/* <!-- Search collapse--> */}
           <div className="collapse" id="searchBox">
             <div className="card pt-2 pb-4 border-0 rounded-0">
               <div className="container">
                 <div className="input-group">
-                  <i className="ci-search position-absolute top-50 start-0 translate-middle-y ms-3"></i>
-                  <input
-                    className="form-control rounded-start"
-                    type="text"
-                    placeholder="Search for products"
-                  />
+                  <SearchIcon className="position-absolute top-50 start-0 translate-middle-y ms-3" />
+                  <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} />
                 </div>
               </div>
             </div>

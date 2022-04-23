@@ -2,7 +2,6 @@ import React, { Component, useState } from "react";
 // // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/grocery/slider/slide01.jpg";
 // import slide02 from "assets/img/grocery/slider/slide02.jpg";
-// import steps01 from "assets/img/grocery/steps/01.png";
 // import product01 from "assets/img/grocery/catalog/01.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
@@ -12,8 +11,18 @@ import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, D
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import phoneIcon from "assets/img/icon/phone-solid.svg";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { getUserId, getUserType } from "helpers/handleAuthToken";
+import SearchIcon from '@mui/icons-material/Search';
+import CallIcon from '@mui/icons-material/Call';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+// import youtubeLogo from "assets/img/icon/youtube-brands.svg";
+import youtubeLogo from "assets/img/icon/youtube-brands.png";
+import YouTubeIcon from '@mui/icons-material/YouTube';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import InstagramIcon from '@mui/icons-material/Instagram';
+import FacebookIcon from '@mui/icons-material/Facebook';
 
 export default function FooterLayout(props) {
 
@@ -30,8 +39,6 @@ export default function FooterLayout(props) {
 
   return (
     <>
-
-
       <hr />
       <div style={{
         backgroundColor: '#353c46'
@@ -91,12 +98,12 @@ export default function FooterLayout(props) {
                   <p className="widget-list-link" style={{ display: 'inline' }}>Call: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</p>
                   <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7358965885">
                     <Tooltip title="7358965885" placement="top">
-                      <i className="ci-phone"></i>
+                      <i><CallIcon /></i>
                     </Tooltip>
                   </a>
                   <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7868914689">
                     <Tooltip title="7868914689" placement="top">
-                      <i className="ci-phone"></i>
+                      <i><CallIcon /></i>
                     </Tooltip>
                   </a>
                 </li>
@@ -104,12 +111,12 @@ export default function FooterLayout(props) {
                   <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
                   <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885">
                     <Tooltip title="7358965885" placement="top">
-                      <i className="ci-whatsapp"></i>
+                      <i><WhatsAppIcon /></i>
                     </Tooltip>
                   </a>
                   <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689">
                     <Tooltip title="7868914689" placement="top">
-                      <i className="ci-whatsapp"></i>
+                      <i><WhatsAppIcon /></i>
                     </Tooltip>
                   </a>
                 </li>
@@ -117,7 +124,7 @@ export default function FooterLayout(props) {
                   <p className="widget-list-link" style={{ display: 'inline' }}>Mail: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;</p>
                   <a className="btn-social bs-light bs-twitter me-2 mb-2" href="mailto:buyerscartinfo@gmail.com">
                     <Tooltip title="buyerscartinfo@gmail.com" placement="top">
-                      <i className="ci-mail"></i>
+                      <i><EmailOutlinedIcon /></i>
                     </Tooltip>
                   </a>
                 </li>
@@ -128,16 +135,16 @@ export default function FooterLayout(props) {
               <h5 className='text-light'>Follow us</h5>
               <br />
               <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://twitter.com/Buyers_cart" target="_blank">
-                <i className="ci-twitter"></i>
+                <i><TwitterIcon /></i>
               </a>
               <a className="btn-social bs-light bs-facebook me-2 mb-2" href="https://www.facebook.com/buyerscartshoppy-103829758922483/" target="_blank">
-                <i className="ci-facebook"></i>
+                <i><FacebookIcon /></i>
               </a>
               <a className="btn-social bs-light bs-instagram me-2 mb-2" href="https://instagram.com/buyerscart_shoppy/" target="_blank">
-                <i className="ci-instagram"></i>
+                <i><InstagramIcon /></i>
               </a>
               <a className="btn-social bs-light bs-youtube me-2 mb-2" href="" target="_blank">
-                <i className="ci-youtube"></i>
+                <i><YouTubeIcon /></i>
               </a>
             </Grid>
             <Grid item xs={12}>

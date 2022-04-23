@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 // import Background from "assets/img/intro/intro-hero.jpg";
-import slide01 from "assets/img/grocery/slider/slide01.jpg";
-import slide02 from "assets/img/grocery/slider/slide02.jpg";
-import steps01 from "assets/img/grocery/steps/01.png";
+// import slide01 from "assets/img/grocery/slider/slide01.jpg";
+// import slide02 from "assets/img/grocery/slider/slide02.jpg";
+// import steps01 from "assets/img/grocery/steps/01.png";
 // import product01 from "assets/img/grocery/catalog/01.jpg";
-import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
-import product02 from "assets/img/products/PhotoEngarvedKeychain01/02.jpg";
-import product03 from "assets/img/products/PhotoEngarvedKeychain01/03.jpg";
-import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
+// import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
+// import product02 from "assets/img/products/PhotoEngarvedKeychain01/02.jpg";
+// import product03 from "assets/img/products/PhotoEngarvedKeychain01/03.jpg";
+// import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
@@ -122,6 +122,10 @@ export default function CartScreen(props) {
     }
   }
 
+  const handleCartClick = () => {
+    props.history.push("/checkout")
+  }
+
 
   return (
     <>
@@ -129,7 +133,7 @@ export default function CartScreen(props) {
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
-            <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
+            {/* <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
                   <li className="breadcrumb-item">
@@ -142,7 +146,7 @@ export default function CartScreen(props) {
                   </li>
                 </ol>
               </nav>
-            </div>
+            </div> */}
             <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
               <h1 className="h3 text-light mb-0">Your cart</h1>
             </div>
@@ -206,9 +210,10 @@ export default function CartScreen(props) {
                     <h2 className="h6 mb-3 pb-1">Subtotal</h2>
                     <h3 className="fw-normal">₹ {subtotal}</h3>
                   </div>
-                  <Link className="btn btn-primary d-block w-100 mt-4" to={"/checkout"}>
+                  <button className="btn btn-primary d-block w-100" disabled={!cartDetails.length} onClick={handleCartClick}>Proceed to Checkout</button>
+                  {/* <Link className="btn btn-primary d-block w-100 mt-4" to={"/checkout"}>
                     <i className="ci-card fs-lg me-2"></i>Proceed to Checkout
-                  </Link>
+                  </Link> */}
                 </div>
               </div>
             </aside>

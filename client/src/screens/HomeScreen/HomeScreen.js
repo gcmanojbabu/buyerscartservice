@@ -2,11 +2,11 @@ import React, { Component, useEffect, useState } from "react";
 // // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/slider/slide01.jpg";
 // import slide02 from "assets/img/slider/slide02.jpg";
-import slide022 from "assets/img/slider/slide022.jpg";
-import steps01 from "assets/img/grocery/steps/01.png";
-import steps02 from "assets/img/grocery/steps/02.png";
-import steps03 from "assets/img/grocery/steps/03.png";
-import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
+import homeScreenBackground from "assets/img/slider/homeScreenBackground.jpg";
+import steps01 from "assets/img/steps/01.png";
+import steps02 from "assets/img/steps/02.png";
+import steps03 from "assets/img/steps/03.png";
+// import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
@@ -171,7 +171,7 @@ export default function HomeScreen(props) {
             {/* <!-- Content--> */}
 
             <div className="card" data-background="image" style={{
-              backgroundImage: `url(${slide022})`,
+              backgroundImage: `url(${homeScreenBackground})`,
               backgroundPosition: 'right',
               backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',

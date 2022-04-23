@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 // import Background from "assets/img/intro/intro-hero.jpg";
-import slide01 from "assets/img/grocery/slider/slide01.jpg";
-import steps01 from "assets/img/grocery/steps/01.png";
+// import slide01 from "assets/img/grocery/slider/slide01.jpg";
+// import steps01 from "assets/img/grocery/steps/01.png";
 // import product01 from "assets/img/grocery/catalog/01.jpg";
 import { Row, Col } from "react-bootstrap";
 import { Box, Container, CssBaseline, Typography } from "@mui/material";
