@@ -19,6 +19,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
+import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 
 export default function OrdersScreen(props) {
   const [orderDetails, setOrderDetails] = useState([{
@@ -105,9 +106,9 @@ export default function OrdersScreen(props) {
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Details</h2>
                 <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  to={''} onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back
-                </Link>
-              </div>
+                  to={''} onClick={handleBack}>
+                  <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
+                </Link>              </div>
               <div className="table-responsive fs-md mb-4">
                 {!orderDetails.length && <>
                   <br />

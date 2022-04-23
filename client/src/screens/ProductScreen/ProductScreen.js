@@ -23,7 +23,7 @@ import { getUserId } from "helpers/handleAuthToken";
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import httpClient from "helpers/http-common";
 import productPlaceholder from "assets/img/products/productPlaceholder.jpg";
-
+import LocalMallOutlinedIcon from '@mui/icons-material/LocalMallOutlined';
 
 export default function ProductScreen(props) {
 
@@ -354,9 +354,11 @@ export default function ProductScreen(props) {
 
                         <div className="d-flex align-items-center pt-2 pb-4">
                           {isAddedToCart ?
-                            <button className="btn btn-primary d-block w-100" type="button" onClick={handleGoToCart}><i className="ci-cart fs-lg me-2"></i>Go to Cart</button>
+                            <button className="btn btn-primary d-block w-100" type="button" onClick={handleGoToCart}>
+                              <LocalMallOutlinedIcon />&nbsp;Go to Cart</button>
                             :
-                            <button className="btn btn-primary d-block w-100" disabled={productDetails.status === 'NOTAVAILABLE'} type="button" onClick={handleAddToCart}><i className="ci-cart fs-lg me-2"></i>Add to Cart</button>}
+                            <button className="btn btn-primary d-block w-100" disabled={productDetails.status === 'NOTAVAILABLE'} type="button" onClick={handleAddToCart}>
+                              <LocalMallOutlinedIcon />&nbsp; Add to Cart</button>}
                         </div>
                         <div className="d-flex mb-4">
                           {/* <div className="w-100 me-3"> */}

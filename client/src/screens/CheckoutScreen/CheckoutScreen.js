@@ -20,7 +20,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
-// import { useNavigate } from "react-router-dom";
+import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 
 export default function CheckoutScreen(props) {
 
@@ -137,7 +137,7 @@ export default function CheckoutScreen(props) {
         {/* <!-- Page Title--> */}
         <div className="page-title-overlap bg-dark pt-4">
           <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
-            <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
+            {/* <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
                   <li className="breadcrumb-item">
@@ -155,7 +155,7 @@ export default function CheckoutScreen(props) {
                   </li>
                 </ol>
               </nav>
-            </div>
+            </div> */}
             <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
               <h1 className="h3 text-light mb-0">Checkout</h1>
             </div>
@@ -168,7 +168,8 @@ export default function CheckoutScreen(props) {
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Details</h2>
                 <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  to={''} onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back
+                  to={''} onClick={handleBack}>
+                  <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
                 </Link>
               </div>
               <div className="rounded-3 shadow-lg mt-4 mb-5">

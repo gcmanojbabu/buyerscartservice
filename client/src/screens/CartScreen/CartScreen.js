@@ -22,6 +22,8 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
+import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 
 export default function CartScreen(props) {
   const [cartDetails, setCartDetails] = useState([{
@@ -159,7 +161,8 @@ export default function CartScreen(props) {
               <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
                 <h2 className="h6 text-light mb-0">Products</h2>
                 <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  to={''} onClick={handleBack}><i className="ci-arrow-left me-2"></i>Back
+                  to={''} onClick={handleBack}>
+                  <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
                 </Link>
               </div>
               {!cartDetails.length && <>
@@ -210,10 +213,9 @@ export default function CartScreen(props) {
                     <h2 className="h6 mb-3 pb-1">Subtotal</h2>
                     <h3 className="fw-normal">₹ {subtotal}</h3>
                   </div>
-                  <button className="btn btn-primary d-block w-100" disabled={!cartDetails.length} onClick={handleCartClick}>Proceed to Checkout</button>
-                  {/* <Link className="btn btn-primary d-block w-100 mt-4" to={"/checkout"}>
-                    <i className="ci-card fs-lg me-2"></i>Proceed to Checkout
-                  </Link> */}
+                  <button className="btn btn-primary d-block w-100" disabled={!cartDetails.length} onClick={handleCartClick}>
+                    <AccountBalanceWalletOutlinedIcon />
+                    &nbsp;Proceed to Checkout</button>
                 </div>
               </div>
             </aside>
