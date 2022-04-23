@@ -33,6 +33,16 @@ export default function ProductsListScreen(props) {
     sellerId: '',
   }])
 
+  const [maxWidth, setMaxWidth] = useState(false)
+  const mystyle = {
+    width: maxWidth ? '100%' : '200px',
+    height: maxWidth ? '100%' : '200px',
+    // '@media (maxWidth: 500px)': { // TODO: needs to fix media query issue
+    //   width: "100%",
+    //   height: "100%",
+    // }
+  };
+
   useEffect(() => {
 
     let searchtermTemp = ''
@@ -44,6 +54,10 @@ export default function ProductsListScreen(props) {
     const fetchData = async () => {
       console.log('searchTerm in fetch', searchtermTemp)
       try {
+        const mediaMatch = window.matchMedia('(max-width: 500px)');
+        console.log('mediaMatch.matches', mediaMatch.matches)
+        setMaxWidth(mediaMatch.matches)
+
         let temp = [];
         console.log('productsDetailsResponse1')
         const productsDetailsResponse = await httpClient.post('/product/getBySearch/', {
@@ -147,8 +161,14 @@ export default function ProductsListScreen(props) {
                     <i className="ci-heart"></i>
                   </button> */}
                   <div className="d-sm-flex align-items-center" style={{ margin: 'unset' }}>
+                    {/* <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
+                      <img src={element?.media[0]?.path} alt="Product" style={{
+                        width: maxWidth ? '100%' : '200px',
+                        height: maxWidth ? '100%' : '200px'
+                      }} />
+                    </Link> */}
                     <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
-                      <img src={element?.media[0]?.path} alt="Product" style={{ width: '200px', height: '200px' }} />
+                      <img src={element?.media[0]?.path} alt="Product" style={mystyle} />
                     </Link>
                     <div className="card-body py-2">
                       {/* <a className="product-meta d-block fs-xs pb-1" href="#">

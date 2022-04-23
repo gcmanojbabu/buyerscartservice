@@ -334,8 +334,8 @@ export default function ProductScreen(props) {
                         </div>
                         <div className="position-relative me-n4 mb-3">
                           {productDetails.status !== 'NOTAVAILABLE' ?
-                            < div className="product-badge product-available mt-n1"><i className="ci-security-check"></i>Product available</div> :
-                            < div className="product-badge product-not-available mt-n1"><i className="ci-security-check"></i>Out of stock</div>}
+                            < div className="product-badge product-available mt-n1">Product available</div> :
+                            < div className="product-badge product-not-available mt-n1">Out of stock</div>}
                         </div>
 
                         <br />
