@@ -24,6 +24,7 @@ import httpClient from "helpers/http-common";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
+import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
 
 export default function CartScreen(props) {
   const [cartDetails, setCartDetails] = useState([{
@@ -199,8 +200,10 @@ export default function CartScreen(props) {
                   <div className="pt-2 pt-sm-0 ps-sm-3 mx-auto mx-sm-0 text-center text-sm-start" style={{ maxWidth: '9rem' }}>
                     <label className="form-label" htmlFor="quantity1">Quantity</label>
                     <input className="form-control" type="number" id="quantity1" min="1" value={element.quantity} onChange={(e) => handleQuantity(element.cartId, index, e)} />
-                    <button className="btn btn-link px-0 text-danger" type="button" onClick={() => removeCart(element.cartId)}><i className="ci-close-circle me-2"></i><span
-                      className="fs-sm">Remove</span></button>
+                    <button className="btn btn-link px-0 text-danger" type="button" onClick={() => removeCart(element.cartId)}>
+                      {/* <i className="ci-close-circle me-2"></i> */}
+                      <RemoveCircleOutlineIcon style={{ width: '1rem', height: '1rem' }} /> <span className="fs-sm">Remove</span>
+                    </button>
                   </div>
                 </div>
               })}
