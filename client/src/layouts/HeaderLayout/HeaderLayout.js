@@ -77,6 +77,7 @@ export default function HeaderLayout(props) {
 
 
   const [anchorElUser, setAnchorElUser] = React.useState(null);
+
   const handleOpenUserMenu = (event) => {
     setAnchorElUser(event.currentTarget);
   };

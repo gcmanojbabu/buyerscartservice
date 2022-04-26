@@ -268,7 +268,122 @@ export const authController = async (req: Request, res: Response, next: NextFunc
     console.log(error);
     res.status(500).send({ status: "Error" });
   }
-};
+}
+
+export const loginController = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    console.log("inside loginController");
+    let message = [];
+    let responseMessage = {};
+    const currentTimestamp = moment().format();
+    let userData: any = {};
+    // fromDB
+    let isUserExist = false;
+    let isOtpVerified = false;
+    let isPasswordValide = false;
+    let newUserId = uuidv4();
+
+    //checking user exist in userdetails collection
+    const checkUserExistResponse = await checkUserExist(req.body.phoneNumber, "phoneNumber");
+    console.log("req.body.phoneNumber", req.body.phoneNumber);
+    console.log("!!checkUserExistResponse", !!checkUserExistResponse);
+    isUserExist = !!checkUserExistResponse;
+
+    if (isUserExist) {
+      userData = checkUserExistResponse;
+      console.log("userData", userData);
+      responseMessage = {
+        ...responseMessage,
+        isUserExist,
+        checkUserExistResponse,
+      };
+    }
+
+    // password verification
+    if (req.body.password) {
+      isPasswordValide = req.body.password === userData.password ? true : false;
+      console.log("isPasswordValide", isPasswordValide);
+      responseMessage = {
+        ...responseMessage,
+        isPasswordValide,
+      };
+    }
+
+    // create session
+    if (isUserExist && isPasswordValide) {
+      let createSessionData = {};
+
+      createSessionData = {
+        ...createSessionData,
+        userId: userData.userId,
+        authToken: "",
+        refreshToken: "",
+        createdAt: "",
+        createdBy: userData.userId,
+        updatedAt: "",
+        updatedBy: "",
+        expiry: 1,
+        loginThrough: req.body.channel,
+        isLoggedOut: false,
+      };
+
+      const createSessionResponse = await SessionController.createSession(createSessionData);
+      console.log("createSessionResponse", createSessionResponse);
+      if (!createSessionResponse) {
+        console.log("Something went wrong in createSessionResponse");
+        return false;
+      }
+      responseMessage = {
+        ...responseMessage,
+        createSessionResponse,
+      };
+    }
+
+    message.push(responseMessage);
+
+    //jwt
+    let jwtTokenData = {}
+
+    let token: any = message;
+    if (isUserExist) {
+      console.log('token[0].checkUserExistResponse.userId', token[0].checkUserExistResponse.userId);
+      token = token[0].checkUserExistResponse;
+    }
+
+    console.log('message[0].createSessionResponse.sessionDetailsId', message[0].createSessionResponse.sessionDetailsId);
+    token.sessionDetailsId = message[0].createSessionResponse.sessionDetailsId
+    token.authToken = message[0].createSessionResponse.authToken
+
+    jwtTokenData = {
+      isUserExist: isUserExist,
+      userData: {
+        userId: token.userId,
+        image: token.image,
+        name: token.name,
+        gender: token.gender,
+        userType: token.userType,
+        phoneNumber: token.phoneNumber,
+        emailId: token.emailId,
+        status: token.status,
+        joinedThrough: token.joinedThrough,
+        referralCode: token.referralCode
+      },
+      sessionData: {
+        sessionDetailsId: token.sessionDetailsId,
+        authToken: token.authToken
+      },
+      iss: "http://www.buyerscart.in"
+    }
+
+    var jwtToken = await new JwtToken().generateToken(jwtTokenData);
+    console.log("Generated token", jwtToken);
+
+    res.status(200).send({ status: "Success", data: { jwtToken }, message: 'authenticated successfully' });
+  } catch (error) {
+    console.log(error);
+    res.status(500).send({ status: "Error" });
+  }
+}
 
 export async function signUpController(req: Request, res: Response, next: NextFunction) {
   const signUpRequest = req.body;

@@ -1,4 +1,3 @@
-// not done
 import React, { Component, useEffect, useState } from "react";
 // // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/grocery/slider/slide01.jpg";
@@ -305,22 +304,28 @@ export default function AuthScreen(props) {
   return (
     <>
       <main className="page-wrapper" style={{ minHeight: '65vh' }}>
-        {/* <br />
         <br />
         <br />
-        <br /> */}
-        <div style={{
-          justifyContent: "center",
-          display: 'flex',
-          marginTop: '5vh'
-        }}>
-          {isLoggedinFailed &&
-            <>
-              <Alert variant="outlined" severity="error" style={{ width: '500px', margin: 'auto', border: '0' }}>
-                Signin failed <strong>Please try again</strong>
-              </Alert>
-              <br />
-            </>}
+        <br />
+
+        {isLoggedinFailed &&
+          <>
+            <Alert variant="outlined" severity="error" style={{
+              width: '500px',
+              margin: 'auto',
+              border: '0'
+            }}>
+              Signin failed <strong>Please try again</strong>
+            </Alert>
+            <br />
+          </>}
+
+        <Grid
+          container
+          direction="row"
+          justifyContent="center"
+          alignItems="center"
+        >
 
           <Grid
             container
@@ -374,7 +379,7 @@ export default function AuthScreen(props) {
                   <form className="needs-validation tab-pane show active" autoComplete="off" id="signin-tab">
                     <div className="mb-3">
                       <label className="form-label" htmlFor="si-email">Phone Number</label>
-                      <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
+                      <input className="form-control" type="number" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
                       <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
                         <AlertTitle>{loginFormObjErrors.phoneNumber}</AlertTitle>
                       </Alert>
@@ -414,7 +419,7 @@ export default function AuthScreen(props) {
                   <form className="needs-validation tab-pane show active" autoComplete="off" noValidate id="signup-tab">
                     <div className="mb-3">
                       <label className="form-label" htmlFor="si-email">Phone Number</label>
-                      <input className="form-control" type="text" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
+                      <input className="form-control" type="number" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
                       <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
                         <AlertTitle>{signupFormObjErrors.phoneNumber}</AlertTitle>
                       </Alert>
@@ -451,23 +456,19 @@ export default function AuthScreen(props) {
               </div>
             </div>
           </Grid>
-          <br />
-          <br />
-          <br />
-          <br />
-
-          <Snackbar
-            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-            open={SnackbarOpen}
-            autoHideDuration={3000}
-            onClose={handleSnackbarClose}
-            key={Math.random()}
-          >
-            <Alert onClose={handleSnackbarClose} severity="success">
-              <div dangerouslySetInnerHTML={{ __html: snackbarMessage }} />
-            </Alert>
-          </Snackbar>
-        </div>
+        </Grid>
+        <br />
+        <Snackbar
+          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+          open={SnackbarOpen}
+          autoHideDuration={3000}
+          onClose={handleSnackbarClose}
+          key={Math.random()}
+        >
+          <Alert onClose={handleSnackbarClose} severity="success">
+            <div dangerouslySetInnerHTML={{ __html: snackbarMessage }} />
+          </Alert>
+        </Snackbar>
       </main >
     </>
   )
