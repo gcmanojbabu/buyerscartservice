@@ -10,7 +10,7 @@
     "build": "tsc -p .",
     "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false && cd client && npm install && npm run build"
   },
-  "author": "manojbabugcm@gmail.com",
+  "author": "gcmanojbabug@gmail.com",
   "license": "",
   "dependencies": {
     "@emotion/react": "^11.8.1",
