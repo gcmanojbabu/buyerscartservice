@@ -326,7 +326,6 @@ export default function AuthScreen(props) {
           justifyContent="center"
           alignItems="center"
         >
-
           <Grid
             container
             direction="row"
