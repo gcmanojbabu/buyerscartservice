@@ -17,7 +17,6 @@ import { addImageController } from '../controllers/ImageController';
 import { addProductCollectionController, getProductCollectionController } from '../controllers/productCollectionController';
 import { addProductImage } from '../service/Image';
 
-
 // product
 router.post('/add', withAuth('admin'), addProductController);
 router.get('/:productId', getProductByIdController);
