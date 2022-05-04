@@ -22,8 +22,8 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import httpClient from "helpers/http-common";
-import productPlaceholder from "assets/img/products/productPlaceholder.jpg";
 import LocalMallOutlinedIcon from '@mui/icons-material/LocalMallOutlined';
+import placeholderImage from "assets/img/products/productPlaceholder.jpg";
 
 export default function ProductScreen(props) {
 
@@ -298,13 +298,13 @@ export default function ProductScreen(props) {
                       <div className="product-gallery">
                         <div className="product-gallery-preview order-sm-2">
                           <div className="product-gallery-preview-item active" id="first" >
-                            <img className="image-zoom" alt="product" src={productDetails?.media[productIndex]?.path} style={{ width: '100%', height: '100%' }} />
+                            <img className="image-zoom" alt="product" src={productDetails?.media[productIndex]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} style={{ width: '100%', height: '100%' }} />
                           </div>
                         </div>
 
                         <div className="product-gallery-thumblist order-sm-1">
                           {Object.keys(productDetails?.media).map((element, index) => {
-                            return <button className="product-gallery-thumblist-item" onClick={() => { handlProductIndexChange(index) }} key={index} style={{ padding: '0' }}><img src={productDetails?.media[element]?.path} alt="Product" /></button>
+                            return <button className="product-gallery-thumblist-item" onClick={() => { handlProductIndexChange(index) }} key={index} style={{ padding: '0' }}><img src={productDetails?.media[element]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} alt="Product" /></button>
                           })}
                           <Link className="product-gallery-thumblist-item" to={"https://wa.me/7358965885"} rel="noopener noreferrer">
                             <div className="product-gallery-thumblist-item-text" >

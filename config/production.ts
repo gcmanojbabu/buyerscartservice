@@ -4,7 +4,8 @@ const path = require('path');
 export const config: IConfig = {
   DBSERVICE: {
     mongoConnectionString:
-      'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDBProd?retryWrites=true&w=majority'
+      // 'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDBProd?retryWrites=true&w=majority'
+      'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDB?retryWrites=true&w=majority'
   },
   APP_LEVEL_CONFIG: {
     port: 8200,

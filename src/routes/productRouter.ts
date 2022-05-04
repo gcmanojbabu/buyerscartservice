@@ -17,31 +17,59 @@ import { addImageController } from '../controllers/ImageController';
 import { addProductCollectionController, getProductCollectionController } from '../controllers/productCollectionController';
 import { addProductImage } from '../service/Image';
 
+// // product TODO: needs to fix authMiddleware
+// router.post('/add', withAuth('admin'), addProductController);
+// router.get('/:productId', getProductByIdController);
+// router.post('/get', getProductsController); // by list of productId     
+// router.post('/getBySearch', getProductsBySearchController); // by searchterm 
+
+// // feedback
+// router.post('/addFeedback', withAuth(), addFeedbackController);
+// router.get('/getFeedbacks/:productId', getFeedbacksByIdController);
+
+// // cart
+// router.post('/addCart', withAuth(), addCartController);
+// router.post('/getCart', withAuth(), getCartController);
+// router.post('/updateCart', withAuth(), updateCartController);
+// router.post('/deleteCart', withAuth(), deleteCartController);
+
+// // order
+// router.post('/addOrder', withAuth(), addOrderController);
+// router.post('/getOrder', withAuth(), getOrdersController);
+
+// // image
+// router.post('/image', withAuth('admin'), addProductImage);
+
+// //productCollection
+// router.post('/addProductCollection', withAuth('admin'), addProductCollectionController);
+// router.post('/getProductCollection', getProductCollectionController);
+
+
 // product
-router.post('/add', withAuth('admin'), addProductController);
+router.post('/add', addProductController);
 router.get('/:productId', getProductByIdController);
 router.post('/get', getProductsController); // by list of productId     
 router.post('/getBySearch', getProductsBySearchController); // by searchterm 
 
 // feedback
-router.post('/addFeedback', withAuth(), addFeedbackController);
+router.post('/addFeedback', addFeedbackController);
 router.get('/getFeedbacks/:productId', getFeedbacksByIdController);
 
 // cart
-router.post('/addCart', withAuth(), addCartController);
-router.post('/getCart', withAuth(), getCartController);
-router.post('/updateCart', withAuth(), updateCartController);
-router.post('/deleteCart', withAuth(), deleteCartController);
+router.post('/addCart', addCartController);
+router.post('/getCart', getCartController);
+router.post('/updateCart', updateCartController);
+router.post('/deleteCart', deleteCartController);
 
 // order
-router.post('/addOrder', withAuth(), addOrderController);
-router.post('/getOrder', withAuth(), getOrdersController);
+router.post('/addOrder', addOrderController);
+router.post('/getOrder', getOrdersController);
 
 // image
-router.post('/image', withAuth('admin'), addProductImage);
+router.post('/image', addProductImage);
 
 //productCollection
-router.post('/addProductCollection', withAuth('admin'), addProductCollectionController);
+router.post('/addProductCollection', addProductCollectionController);
 router.post('/getProductCollection', getProductCollectionController);
 
 module.exports = router;

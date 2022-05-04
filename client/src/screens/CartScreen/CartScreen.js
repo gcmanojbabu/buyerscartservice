@@ -25,6 +25,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 import RemoveCircleOutlineIcon from '@mui/icons-material/RemoveCircleOutline';
+import placeholderImage from "assets/img/products/productPlaceholder.jpg";
 
 export default function CartScreen(props) {
   const [cartDetails, setCartDetails] = useState([{
@@ -180,7 +181,7 @@ export default function CartScreen(props) {
                 return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>
                   <div className="d-block d-sm-flex align-items-center text-center text-sm-start">
                     <Link className="d-inline-block flex-shrink-0 mx-auto me-sm-4" to={"/product/" + element.productId}>
-                      <img src={element?.media[0]?.path} width="160" alt="Product" />
+                      <img src={element?.media[0]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} width="160" alt="Product" />
                     </Link>
                     <div className="pt-2">
                       <h3 className="product-title fs-base mb-2"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>

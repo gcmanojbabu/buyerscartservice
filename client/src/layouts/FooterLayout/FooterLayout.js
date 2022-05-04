@@ -101,11 +101,11 @@ export default function FooterLayout(props) {
                       <i><CallIcon /></i>
                     </Tooltip>
                   </a>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7868914689">
+                  {/* <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7868914689">
                     <Tooltip title="7868914689" placement="top">
                       <i><CallIcon /></i>
                     </Tooltip>
-                  </a>
+                  </a> */}
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
@@ -114,11 +114,11 @@ export default function FooterLayout(props) {
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
                   </a>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689">
+                  {/* <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689">
                     <Tooltip title="7868914689" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
-                  </a>
+                  </a> */}
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Mail: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;</p>

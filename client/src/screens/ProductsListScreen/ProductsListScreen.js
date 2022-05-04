@@ -10,7 +10,8 @@ import HomeScreen from "screens/HomeScreen/HomeScreen";
 import { Grid, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
-import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
+import placeholderImage from "assets/img/products/productPlaceholder.jpg";
+// import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
@@ -168,7 +169,9 @@ export default function ProductsListScreen(props) {
                       }} />
                     </Link> */}
                     <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
-                      <img src={element?.media[0]?.path} alt="Product" style={mystyle} />
+                      <img src={element?.media[0]?.path}
+                        onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                        alt="Product" style={mystyle} />
                     </Link>
                     <div className="card-body py-2">
                       {/* <a className="product-meta d-block fs-xs pb-1" href="#">

@@ -20,6 +20,7 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import { getUserId } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
 import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
+import placeholderImage from "assets/img/products/productPlaceholder.jpg";
 
 export default function OrdersScreen(props) {
   const [orderDetails, setOrderDetails] = useState([{
@@ -207,7 +208,7 @@ export default function OrdersScreen(props) {
                         return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2} >
                           <div className="d-sm-flex text-center text-sm-start">
                             <Link className="d-inline-block flex-shrink-0 mx-auto" to={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}>
-                              <img src={OrderItemsElement?.media[0]?.path} alt="Product" />
+                              <img src={OrderItemsElement?.media[0]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} alt="Product" />
                             </Link>
                             <div className="ps-sm-4 pt-2">
                               <h3 className="product-title fs-base mb-2"><Link to={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.name}</Link></h3>

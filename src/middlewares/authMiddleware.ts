@@ -10,6 +10,7 @@ exports.withAuth = function (role) {
             res.status(401).send({
                 message: 'Authorisation token missing!'
             });
+            return;
         }
 
         try {
@@ -24,6 +25,8 @@ exports.withAuth = function (role) {
                 res.status(400).send({
                     message: 'Session expired!'
                 });
+                return;
+                // next();
             }
 
             // if ((role && role === 'admin' && userDetails.userType !== 'admin')) {
@@ -32,11 +35,14 @@ exports.withAuth = function (role) {
             //     });
             // }
 
-            next();
+            // next();
+
         } catch (error) {
             res.status(401).send({
                 message: 'Invalid authorisation token'
             });
+            return;
+            // next();
         }
     };
 }

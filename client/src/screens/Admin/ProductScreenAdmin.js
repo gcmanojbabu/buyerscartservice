@@ -1,4 +1,4 @@
-import React, { Component, useState, useRef } from "react";
+import React, { Component, useState, useRef, useEffect } from "react";
 // import Background from "assets/img/intro/intro-hero.jpg";
 // import slide01 from "assets/img/grocery/slider/slide01.jpg";
 // import slide02 from "assets/img/grocery/slider/slide02.jpg";
@@ -21,7 +21,7 @@ import PersonIcon from '@mui/icons-material/Person';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 // import { useNavigate } from "react-router-dom";
 import { InputUnstyled } from "@mui/base";
-import { getUserId } from "helpers/handleAuthToken";
+import { getUserId, getUserType } from "helpers/handleAuthToken";
 import httpClient from "helpers/http-common";
 import { v4 as uuidv4 } from "uuid";
 
@@ -44,11 +44,23 @@ export default function ProductScreenAdmin(props) {
 
   const exampleInput = useRef();
 
-
   const [isSucces, setIsSucces] = useState(false);
 
   const [filesData, setFilesData] = useState([])
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        if (getUserType() !== 'admin') {
+          props.history.push("/auth");
+        }
+      } catch (error) {
+        console.error(error.message);
+      }
+    }
+    fetchData();
+
+  }, []);
 
   const handleFileChange = (event) => {
     // filepreview: URL.createObjectURL(event.target.files[0])
@@ -59,6 +71,7 @@ export default function ProductScreenAdmin(props) {
   }
 
   const handleFileSubmit = async (e) => {
+    console.log('inside handleFileSubmit')
     const inputTest = exampleInput.current.files;
 
     const formdata = new FormData()
@@ -68,6 +81,7 @@ export default function ProductScreenAdmin(props) {
       formdata.append('image', inputTest[key])
     }
 
+    console.log('/product/image/')
     const imagepResponse = await httpClient.post("/product/image/", formdata, {
       headers: { "Content-Type": "multipart/form-data" }
     })

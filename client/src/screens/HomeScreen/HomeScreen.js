@@ -3,6 +3,7 @@ import React, { Component, useEffect, useState } from "react";
 // import slide01 from "assets/img/slider/slide01.jpg";
 // import slide02 from "assets/img/slider/slide02.jpg";
 import homeScreenBackground from "assets/img/slider/homeScreenBackground.jpg";
+import placeholderImage from "assets/img/products/productPlaceholder.jpg";
 import steps01 from "assets/img/steps/01.png";
 import steps02 from "assets/img/steps/02.png";
 import steps03 from "assets/img/steps/03.png";
@@ -223,6 +224,7 @@ export default function HomeScreen(props) {
                         <img
                           className="d-block my-2"
                           src={steps01}
+                          onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
                           width="72"
                           alt="Order online"
                         />
@@ -288,7 +290,11 @@ export default function HomeScreen(props) {
             <section className="container pt-5">
               <div className="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4">
                 <h2 className="h3 mb-0 pt-3 me-2">{productsDetailsCollection01Name.charAt(0).toUpperCase() + productsDetailsCollection01Name.slice(1)}</h2>
-                <div className="pt-3"><Link className="btn btn-outline-accent btn-sm" to="/productlist">More products<i className="ci-arrow-right ms-1 me-n1"></i></Link></div>
+                <div className="pt-3">
+                  <Link className="btn btn-outline-accent btn-sm" to="/productlist">More products
+                    {/* <i className="ci-arrow-right ms-1 me-n1"></i> */}
+                  </Link>
+                </div>
               </div>
               <div className="row pt-2 mx-n2">
                 {productsDetailsCollection01?.map((element, index) => {
@@ -298,7 +304,10 @@ export default function HomeScreen(props) {
                         <button className="btn-wishlist btn-sm" type="button" data-bs-toggle="tooltip" data-bs-placement="left" title="Add to wishlist"><i className="ci-heart"></i></button>
                       </div> */}
                       <Link className="card-img-top d-block overflow-hidden" to={"/product/" + element.productId}>
-                        {element?.media && <img src={element?.media[0]?.path} alt="Product" />}
+                        {element?.media && <img
+                          src={element?.media[0]?.path}
+                          onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                          alt="Product" />}
                       </Link>
                       <div className="card-body py-2">
                         <h3 className="product-title fs-sm"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
