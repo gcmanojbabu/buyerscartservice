@@ -4,8 +4,7 @@ const path = require('path');
 export const config: IConfig = {
   DBSERVICE: {
     mongoConnectionString:
-      // 'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDBProd?retryWrites=true&w=majority'
-      'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDB?retryWrites=true&w=majority'
+      'mongodb+srv://devdb:devdbauth@cluster0.jvvsy.mongodb.net/buyersCartDBProd?retryWrites=true&w=majority'
   },
   APP_LEVEL_CONFIG: {
     port: 8200,
@@ -16,7 +15,8 @@ export const config: IConfig = {
     prefixURL: '/api/v1',
     authAppPrefixURL: '/api/v1/auth',
     productAppPrefixURL: '/api/v1/product',
-    rootDir: path.join(__dirname, '../')
+    rootDir: path.join(__dirname, '../'),
+    productDir: path.join(__dirname, '../public/files/productImages'),
   },
   baseUrl: 'http://www.buyerscart.in'
 };

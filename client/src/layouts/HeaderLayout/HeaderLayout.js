@@ -43,18 +43,20 @@ export default function HeaderLayout(props) {
   const handleLogout = async () => {
     console.log('inside handleLogout')
 
+    // remove local storage
+    clearLocalStorage()
+
+    let userId = getUserId()
     handleCloseUserMenu()
     setIsLoggedin(false)
     console.log('isLoggedin', isLoggedin)
 
     const logoutResponse = await httpClient.post('/auth/logout', {
-      userId: getUserId(),
+      userId: userId,
       sessionDetailsId: getUserSessionId()
     })
     console.log('logoutResponse', logoutResponse);
 
-    // remove local storage
-    clearLocalStorage()
 
     console.log('loggedout');
     window.location.reload();

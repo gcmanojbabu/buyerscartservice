@@ -44,7 +44,8 @@ app.use(logger('dev'));
 app.use(cookieParser());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
-app.use("/static", express.static(__dirname + './../public/files/productImages/'));
+// app.use("/static", express.static(__dirname + './../public/files/productImages/'));
+app.use("/static", express.static(config.APP_LEVEL_CONFIG.productDir));
 
 
 app.use(config.APP_LEVEL_CONFIG.prefixURL, indexRouter);

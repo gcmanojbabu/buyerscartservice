@@ -1,5 +1,7 @@
 import { v4 as uuidv4 } from "uuid";
 import { checkUserExist } from "../controllers/authController";
+import { IConfig } from '../models/IConfig.model';
+const config: IConfig = require('./../../config/keys').config;
 
 const moment = require("moment");
 const sessionDetails = require("../models/ISessionDetails.model");
@@ -13,12 +15,14 @@ const storage = multer.diskStorage({
   destination: function (req, file, callback) {
     const { folderName } = req.body
 
-    var dir = path.join(__dirname, '../../public/files/productImages', folderName);
+    // var dir = path.join(__dirname, '../../public/files/productImages', folderName);
+    var dir = path.join(config.APP_LEVEL_CONFIG.productDir, folderName);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir);
     }
 
-    callback(null, path.join(__dirname, '../../public/files/productImages', folderName));
+    // callback(null, path.join(__dirname, '../../public/files/productImages', folderName));
+    callback(null, path.join(config.APP_LEVEL_CONFIG.productDir, folderName));
   },
   filename: function (req, file, cb) {
     console.log("heelo file")
@@ -31,14 +35,12 @@ const storage = multer.diskStorage({
 // export class imageDetails {
 export async function addProductImage(req: any, res) {
   console.log('inside addProductImage')
-
+  console.log('config.APP_LEVEL_CONFIG.productDir', config.APP_LEVEL_CONFIG.productDir)
   // try {
   // 'image' is the name of our file input field in the HTML form
   let upload = multer({ storage: storage }).array('image');
 
   upload(req, res, function (err) {
-    // req.files contains information of uploaded file
-    // req.body contains information of text fields
 
     if (!req.files) {
       return res.send('Please select an image to upload');
