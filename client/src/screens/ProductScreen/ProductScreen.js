@@ -378,7 +378,14 @@ export default function ProductScreen(props) {
             <div className="row justify-content-center">
               <h2 className="h3 pb-2">About</h2>
               <p>{productDetails.desc}</p>
+            </div>
+          </div>
 
+          {/* <!-- Product note--> */}
+          <div className="container pt-lg-3 pb-4 pb-sm-5">
+            <div className="row justify-content-center">
+              <h2 className="h3 pb-2">Note</h2>
+              <p>{productDetails.addonDetails}</p>
             </div>
           </div>
 
