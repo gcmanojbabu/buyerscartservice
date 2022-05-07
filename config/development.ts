@@ -16,7 +16,6 @@ export const config: IConfig = {
     authAppPrefixURL: '/api/v1/auth',
     productAppPrefixURL: '/api/v1/product',
     rootDir: path.join(__dirname, '../'),
-    // productDir: path.join(__dirname, '../public/files/productImages'),
     productDir: path.join(__dirname, '../public/files/productImagesDev'),
   },
   baseUrl: 'http://localhost:8200'
