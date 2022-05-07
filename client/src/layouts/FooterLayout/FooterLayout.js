@@ -109,12 +109,13 @@ export default function FooterLayout(props) {
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885">
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885" target="_blank">
                     <Tooltip title="7358965885" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
+
                   </a>
-                  {/* <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689">
+                  {/* <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689" target="_blank">
                     <Tooltip title="7868914689" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
