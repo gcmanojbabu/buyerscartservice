@@ -285,43 +285,44 @@ export default function HomeScreen(props) {
             </section>
 
             {/* <!-- Products grid (Trending products)--> */}
-            <section className="container pt-5">
-              <div className="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4">
-                <h2 className="h3 mb-0 pt-3 me-2">{productsDetailsCollection01Name.charAt(0).toUpperCase() + productsDetailsCollection01Name.slice(1)}</h2>
-                <div className="pt-3">
-                  <Link className="btn btn-outline-accent btn-sm" to="/productlist">More products
-                    {/* <i className="ci-arrow-right ms-1 me-n1"></i> */}
-                  </Link>
+            {productsDetailsCollection01[0]?.productId &&
+              <section className="container pt-5">
+                <div className="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4">
+                  <h2 className="h3 mb-0 pt-3 me-2">{productsDetailsCollection01Name.charAt(0).toUpperCase() + productsDetailsCollection01Name.slice(1)}</h2>
+                  <div className="pt-3">
+                    <Link className="btn btn-outline-accent btn-sm" to="/productlist">More products
+                      {/* <i className="ci-arrow-right ms-1 me-n1"></i> */}
+                    </Link>
+                  </div>
                 </div>
-              </div>
-              <div className="row pt-2 mx-n2">
-                {productsDetailsCollection01?.map((element, index) => {
-                  return <div className="col-lg-3 col-md-4 col-sm-6 px-2 mb-4" key={index}>
-                    <div className="card product-card">
-                      {/* <div className="product-card-actions d-flex align-items-center">
+                <div className="row pt-2 mx-n2">
+                  {productsDetailsCollection01?.map((element, index) => {
+                    return <div className="col-lg-3 col-md-4 col-sm-6 px-2 mb-4" key={index}>
+                      <div className="card product-card">
+                        {/* <div className="product-card-actions d-flex align-items-center">
                         <button className="btn-wishlist btn-sm" type="button" data-bs-toggle="tooltip" data-bs-placement="left" title="Add to wishlist"><i className="ci-heart"></i></button>
                       </div> */}
-                      <Link className="card-img-top d-block overflow-hidden" to={"/product/" + element.productId}>
-                        {element?.media && <img
-                          src={element?.media[0]?.path}
-                          onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
-                          alt="Product" />}
-                      </Link>
-                      <div className="card-body py-2">
-                        <h3 className="product-title fs-sm"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
-                        <div className="d-flex justify-content-between">
-                          <div className="product-price"><span className="text-accent">₹ {element.price}</span></div>
-                          {/* <div className="star-rating">
+                        <Link className="card-img-top d-block overflow-hidden" to={"/product/" + element.productId}>
+                          {element?.media && <img
+                            src={element?.media[0]?.path}
+                            onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                            alt="Product" />}
+                        </Link>
+                        <div className="card-body py-2">
+                          <h3 className="product-title fs-sm"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
+                          <div className="d-flex justify-content-between">
+                            <div className="product-price"><span className="text-accent">₹ {element.price}</span></div>
+                            {/* <div className="star-rating">
                           <i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-half active"></i><i className="star-rating-icon ci-star"></i><i className="star-rating-icon ci-star"></i>
                         </div> */}
+                          </div>
                         </div>
                       </div>
+                      <hr className="d-sm-none" />
                     </div>
-                    <hr className="d-sm-none" />
-                  </div>
-                })}
-              </div>
-            </section>
+                  })}
+                </div>
+              </section>}
 
             {/* <!-- Bestsellers-->
             <section className="container pb-4 pb-md-5">

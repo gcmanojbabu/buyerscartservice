@@ -109,7 +109,8 @@ export default function OrdersScreen(props) {
                 <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
                   to={''} onClick={handleBack}>
                   <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
-                </Link>              </div>
+                </Link>
+              </div>
               <div className="table-responsive fs-md mb-4">
                 {!orderDetails.length && <>
                   <br />
@@ -119,7 +120,7 @@ export default function OrdersScreen(props) {
                     Order is empty!
                   </Typography>
                 </>}
-                {orderDetails.length !== 0 ? <>
+                {orderDetails.length !== 0 && orderDetails[0]?.orderDetails?.createdAt ? <>
                   <table className="table table-hover mb-0">
                     <thead>
                       <tr>

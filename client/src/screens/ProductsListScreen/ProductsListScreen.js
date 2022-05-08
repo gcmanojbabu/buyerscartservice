@@ -33,15 +33,12 @@ export default function ProductsListScreen(props) {
     variation: '',
     sellerId: '',
   }])
+  const [productsDetailsT, setProductsDetailsT] = useState([{}])
 
   const [maxWidth, setMaxWidth] = useState(false)
   const mystyle = {
     width: maxWidth ? '100%' : '200px',
     height: maxWidth ? '100%' : '200px',
-    // '@media (maxWidth: 500px)': { // TODO: needs to fix media query issue
-    //   width: "100%",
-    //   height: "100%",
-    // }
   };
 
   useEffect(() => {
@@ -53,6 +50,8 @@ export default function ProductsListScreen(props) {
     }
 
     const fetchData = async () => {
+      window.scrollTo(0, 0)  // scroll to top
+
       console.log('searchTerm in fetch', searchtermTemp)
       try {
         const mediaMatch = window.matchMedia('(max-width: 500px)');
@@ -118,11 +117,11 @@ export default function ProductsListScreen(props) {
         <div className="container pb-5 mb-2 mb-md-4">
           <div className="row">
             {/* <!-- Sidebar--> */}
-
             {/* <!-- Content  --> */}
-            <section className="col-lg-10">
-              {/* <!-- Toolbar--> */}
-              {/* <div className="d-flex justify-content-center justify-content-sm-between align-items-center pt-2 pb-4 pb-sm-5">
+            {productsDetails[0]?.productId &&
+              <section className="col-lg-10">
+                {/* <!-- Toolbar--> */}
+                {/* <div className="d-flex justify-content-center justify-content-sm-between align-items-center pt-2 pb-4 pb-sm-5">
                 <div className="d-flex flex-wrap">
                   <div className="d-flex align-items-center flex-nowrap me-3 me-sm-4 pb-3">
                     <label
@@ -143,16 +142,16 @@ export default function ProductsListScreen(props) {
                 </div>
               </div> */}
 
-              <br />
-              <br />
-              <br />
-              <br />
+                <br />
+                <br />
+                <br />
+                <br />
 
-              {/* <!-- Products list--> */}
-              {/* <!-- Product--> */}
-              {productsDetails?.map((element, index) => {
-                return <div className="card product-card product-list" key={index}>
-                  {/* <button
+                {/* <!-- Products list--> */}
+                {/* <!-- Product--> */}
+                {productsDetails?.map((element, index) => {
+                  return <div className="card product-card product-list" key={index}>
+                    {/* <button
                     className="btn-wishlist btn-sm"
                     type="button"
                     data-bs-toggle="tooltip"
@@ -161,67 +160,66 @@ export default function ProductsListScreen(props) {
                   >
                     <i className="ci-heart"></i>
                   </button> */}
-                  <div className="d-sm-flex align-items-center" style={{ margin: 'unset' }}>
-                    {/* <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
+                    <div className="d-sm-flex align-items-center" style={{ margin: 'unset' }}>
+                      {/* <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
                       <img src={element?.media[0]?.path} alt="Product" style={{
                         width: maxWidth ? '100%' : '200px',
                         height: maxWidth ? '100%' : '200px'
                       }} />
                     </Link> */}
-                    <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
-                      <img src={element?.media[0]?.path}
-                        onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
-                        alt="Product" style={mystyle} />
-                    </Link>
-                    <div className="card-body py-2">
-                      {/* <a className="product-meta d-block fs-xs pb-1" href="#">
+                      <Link to={"/product/" + element.productId} style={{ minWidth: '200px' }}>
+                        <img src={element?.media[0]?.path}
+                          onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                          alt="Product" style={mystyle} />
+                      </Link>
+                      <div className="card-body py-2">
+                        {/* <a className="product-meta d-block fs-xs pb-1" href="#">
                         Sneakers &amp; Keds
                       </a> */}
-                      <h3 className="product-title fs-base">
-                        <Link to={"/product/" + element.productId}>
-                          {element.name}
-                        </Link>
-                        {/* <a href={"/product/" + element.productId}>{element.name}</a> */}
-                      </h3>
-                      <div className="d-flex justify-content-between">
-                        <div className="product-price">
-                          <span className="text-accent">₹ {element.price}</span>
-                        </div>
-                        {/* <div className="star-rating">
+                        <h3 className="product-title fs-base">
+                          <Link to={"/product/" + element.productId}>
+                            {element.name}
+                          </Link>
+                          {/* <a href={"/product/" + element.productId}>{element.name}</a> */}
+                        </h3>
+                        <div className="d-flex justify-content-between">
+                          <div className="product-price">
+                            <span className="text-accent">₹ {element.price}</span>
+                          </div>
+                          {/* <div className="star-rating">
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star-filled active"></i>
                           <i className="star-rating-icon ci-star"></i>
                         </div> */}
+                        </div>
+
+                        <p className="product-meta d-block fs-xs pb-1">
+                          {element.desc}
+                        </p>
                       </div>
-
-                      <p className="product-meta d-block fs-xs pb-1">
-                        {element.desc}
-                      </p>
                     </div>
+                    <div className="border-top pt-3 mt-3"></div>
                   </div>
-                  <div className="border-top pt-3 mt-3"></div>
-                </div>
-              })}
+                })}
 
-              {/* <!-- Banner--> */}
-              <div className="d-sm-flex justify-content-between align-items-center bg-secondary overflow-hidden my-4 rounded-3">
-                <div className="py-4 my-2 my-md-0 py-md-5 px-4 ms-md-3 text-center text-sm-start">
-                  <h4 className="fs-lg fw-light mb-2">Choose From Variety of Options</h4>
-                  <h3 className="mb-4">Customize Your Gift As Per Your Wish</h3>
-                  <Link className="btn btn-primary btn-sm" to="/productlist">
-                    Shop Now
-                  </Link>
-                </div>
-                {/* <img
+                {/* <!-- Banner--> */}
+                <div className="d-sm-flex justify-content-between align-items-center bg-secondary overflow-hidden my-4 rounded-3">
+                  <div className="py-4 my-2 my-md-0 py-md-5 px-4 ms-md-3 text-center text-sm-start">
+                    <h4 className="fs-lg fw-light mb-2">Choose From Variety of Options</h4>
+                    <h3 className="mb-4">Customize Your Gift As Per Your Wish</h3>
+                    <Link className="btn btn-primary btn-sm" to="/productlist">
+                      Shop Now
+                    </Link>
+                  </div>
+                  {/* <img
                   className="d-block ms-auto"
                   src="img/shop/catalog/banner.jpg"
                   alt="Shop Converse"
                 /> */}
-              </div>
-
-            </section>
+                </div>
+              </section>}
           </div>
         </div >
       </main >

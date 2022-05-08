@@ -49,6 +49,8 @@ export default function CartScreen(props) {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        window.scrollTo(0, 0)  // scroll to top
+
         // get getCartDetails
         setUpdateUseEffect(false)
         let temp = [];
@@ -177,37 +179,39 @@ export default function CartScreen(props) {
               </>}
 
               {/* <!-- Item--> */}
-              {cartDetails.map((element, index) => {
-                return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>
-                  <div className="d-block d-sm-flex align-items-center text-center text-sm-start">
-                    <Link className="d-inline-block flex-shrink-0 mx-auto me-sm-4" to={"/product/" + element.productId}>
-                      <img src={element?.media[0]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} width="160" alt="Product" />
-                    </Link>
-                    <div className="pt-2">
-                      <h3 className="product-title fs-base mb-2"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
-                      {element.variation ?
-                        <>
-                          {element.variation.map((element2, index2) => {
-                            return <div key={index2}>
-                              {element2.productId === element.productId ?
-                                <div className="fs-sm"><span className="text-muted me-2">Variation:</span>{element2.displayName}</div>
-                                : ''}
-                            </div>
-                          })}
-                        </> : ''}
-                      <div className="fs-lg text-accent pt-2">₹ {element.price}</div>
+              {cartDetails[0]?.productId && <div>
+                {cartDetails.map((element, index) => {
+                  return <div className="d-sm-flex justify-content-between align-items-center my-2 pb-3 border-bottom" key={index}>
+                    <div className="d-block d-sm-flex align-items-center text-center text-sm-start">
+                      <Link className="d-inline-block flex-shrink-0 mx-auto me-sm-4" to={"/product/" + element.productId}>
+                        <img src={element?.media[0]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} width="160" alt="Product" />
+                      </Link>
+                      <div className="pt-2">
+                        <h3 className="product-title fs-base mb-2"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
+                        {element.variation ?
+                          <>
+                            {element.variation.map((element2, index2) => {
+                              return <div key={index2}>
+                                {element2.productId === element.productId ?
+                                  <div className="fs-sm"><span className="text-muted me-2">Variation:</span>{element2.displayName}</div>
+                                  : ''}
+                              </div>
+                            })}
+                          </> : ''}
+                        <div className="fs-lg text-accent pt-2">₹ {element.price}</div>
+                      </div>
+                    </div>
+                    <div className="pt-2 pt-sm-0 ps-sm-3 mx-auto mx-sm-0 text-center text-sm-start" style={{ maxWidth: '9rem' }}>
+                      <label className="form-label" htmlFor="quantity1">Quantity</label>
+                      <input className="form-control" type="number" id="quantity1" min="1" value={element.quantity} onChange={(e) => handleQuantity(element.cartId, index, e)} />
+                      <button className="btn btn-link px-0 text-danger" type="button" onClick={() => removeCart(element.cartId)}>
+                        {/* <i className="ci-close-circle me-2"></i> */}
+                        <RemoveCircleOutlineIcon style={{ width: '1rem', height: '1rem' }} /> <span className="fs-sm">Remove</span>
+                      </button>
                     </div>
                   </div>
-                  <div className="pt-2 pt-sm-0 ps-sm-3 mx-auto mx-sm-0 text-center text-sm-start" style={{ maxWidth: '9rem' }}>
-                    <label className="form-label" htmlFor="quantity1">Quantity</label>
-                    <input className="form-control" type="number" id="quantity1" min="1" value={element.quantity} onChange={(e) => handleQuantity(element.cartId, index, e)} />
-                    <button className="btn btn-link px-0 text-danger" type="button" onClick={() => removeCart(element.cartId)}>
-                      {/* <i className="ci-close-circle me-2"></i> */}
-                      <RemoveCircleOutlineIcon style={{ width: '1rem', height: '1rem' }} /> <span className="fs-sm">Remove</span>
-                    </button>
-                  </div>
-                </div>
-              })}
+                })}
+              </div>}
             </section>
             {/* <!-- Sidebar--> */}
             <aside className="col-lg-4 pt-4 pt-lg-0 ps-xl-5">

@@ -24,6 +24,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import httpClient from "helpers/http-common";
 import LocalMallOutlinedIcon from '@mui/icons-material/LocalMallOutlined';
 import placeholderImage from "assets/img/products/productPlaceholder.jpg";
+import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
 
 export default function ProductScreen(props) {
 
@@ -75,6 +76,7 @@ export default function ProductScreen(props) {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        window.scrollTo(0, 0)  // scroll to top
 
         let productIdFromUrlTemp = window.location.href
         console.log('window.location.href', window.location.href)
@@ -256,12 +258,16 @@ export default function ProductScreen(props) {
     setProductIndex(index)
   }
 
+  const handleBack = () => {
+    props.history.goBack()
+  }
+
   return (
     <>
       <main className="page-wrapper" >
         {/* <!-- Custom page title--> */}
         <div className="page-title-overlap bg-dark pt-4">
-          <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
+          <div className="container py-2 py-lg-3">
             {/* <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
               <nav aria-label="breadcrumb">
                 <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
@@ -276,12 +282,16 @@ export default function ProductScreen(props) {
                 </ol>
               </nav>
             </div> */}
-            <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
+            <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
               <h1 className="h3 text-light mb-2">{productDetails.name}</h1>
               {/* <div>
-                  <div className="star-rating"><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star"></i>
-                  </div><span className="d-inline-block fs-sm text-white opacity-70 align-middle mt-1 ms-1">74 Reviews</span>
-                </div> */}
+                <div className="star-rating"><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star"></i>
+                </div><span className="d-inline-block fs-sm text-white opacity-70 align-middle mt-1 ms-1">74 Reviews</span>
+              </div> */}
+              <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
+                to={''} onClick={handleBack}>
+                <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
+              </Link>
             </div>
           </div>
         </div>
