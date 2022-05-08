@@ -165,7 +165,7 @@ export default function ProductScreen(props) {
       }
     }
     fetchData();
-  }, [window.location.pathname]);
+  }, [window.location.href]);
 
   const variationChange = (productId) => {
     console.log('insdie variationChange')

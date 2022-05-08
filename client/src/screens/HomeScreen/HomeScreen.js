@@ -173,7 +173,7 @@ export default function HomeScreen(props) {
 
             <div className="card" data-background="image" style={{
               backgroundImage: `url(${homeScreenBackground})`,
-              backgroundPosition: 'right',
+              backgroundPosition: 'center',
               backgroundSize: 'cover',
               backgroundRepeat: 'no-repeat',
               height: '400px'
@@ -181,7 +181,6 @@ export default function HomeScreen(props) {
               <div className="card-body">
                 <div
                   className="rounded-3 px-md-5 text-center text-xl-start"
-                // style={{ backgroundColor: "#59c879" }}
                 >
                   <div
                     className="d-xl-flex justify-content-between align-items-center px-4 px-sm-5 mx-auto"
@@ -191,14 +190,13 @@ export default function HomeScreen(props) {
                       className="py-5 me-xl-4 mx-auto mx-xl-0"
                       style={{ maxWidth: "1200px" }}
                     >
-                      <h2 className="h1 text-light">
+                      <h2 className="h1"
+                        style={{ color: '#7289a1ad' }}>
                         Get products directly from rural manufacturers
                       </h2>
-                      <p className="text-light pb-4">
-                      </p>
-                      <h5 className="text-light pb-3">
+                      {/* <h5 className="pb-3" style={{ color: '#7289a1ad' }}>
                         Take a look at Customisable gifts and etc.
-                      </h5>
+                      </h5> */}
                     </div>
                   </div>
                 </div>

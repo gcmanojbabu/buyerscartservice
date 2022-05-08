@@ -111,7 +111,7 @@ export default function HeaderLayout(props) {
                 <img src={BuyersCartlogo1} width="142" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
               </Link>
               <Link className="navbar-brand d-sm-none me-2" to={"/"}  >
-                <img src={BuyersCartlogo1} width="74" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
+                <img src={BuyersCartlogo1} width="74" alt="BuyersCart" style={{ height: '40px', width: '40px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
               </Link>
 
               {/* <!-- Search--> */}
