@@ -96,12 +96,12 @@ export default function FooterLayout(props) {
               <ul className="widget-list widget-light">
                 <li className="widget-list-item">
                   <p className="widget-list-link" style={{ display: 'inline' }}>Call: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7868914689">
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:+91 7868914689">
                     <Tooltip title="7868914689" placement="top">
                       <i><CallIcon /></i>
                     </Tooltip>
                   </a>
-                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:6383183062">
+                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:+91 6383183062">
                     <Tooltip title="6383183062" placement="top">
                       <i><CallIcon /></i>
                     </Tooltip>
@@ -109,13 +109,13 @@ export default function FooterLayout(props) {
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689" target="_blank">
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/+91 7868914689" target="_blank">
                     <Tooltip title="7868914689" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
 
                   </a>
-                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/6383183062" target="_blank">
+                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/+91 6383183062" target="_blank">
                     <Tooltip title="6383183062" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
