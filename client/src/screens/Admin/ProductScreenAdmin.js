@@ -160,12 +160,12 @@ export default function ProductScreenAdmin(props) {
                 <TextareaAutosize placeholder="desc" style={{ width: '100%' }} name="desc" value={productsDetails.desc} onChange={handleProductChange} minRows={5} />
               </Grid>
               <Grid item xs={12}>
-                <FormLabel component="legend">information</FormLabel>
-                <TextareaAutosize placeholder="information" style={{ width: '100%' }} name="information" value={productsDetails.information} onChange={handleProductChange} minRows={5} />
-              </Grid>
-              <Grid item xs={12}>
                 <FormLabel component="legend">addonDetails</FormLabel>
                 <TextareaAutosize placeholder="addonDetails" style={{ width: '100%' }} name="addonDetails" value={productsDetails.addonDetails} onChange={handleProductChange} minRows={2} />
+              </Grid>
+              <Grid item xs={12}>
+                <FormLabel component="legend">information</FormLabel>
+                <TextareaAutosize placeholder="information" style={{ width: '100%' }} name="information" value={productsDetails.information} onChange={handleProductChange} minRows={5} />
               </Grid>
               <Grid item xs={12}>
                 <FormLabel component="legend">variation</FormLabel>
