@@ -96,30 +96,30 @@ export default function FooterLayout(props) {
               <ul className="widget-list widget-light">
                 <li className="widget-list-item">
                   <p className="widget-list-link" style={{ display: 'inline' }}>Call: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7358965885">
-                    <Tooltip title="7358965885" placement="top">
-                      <i><CallIcon /></i>
-                    </Tooltip>
-                  </a>
-                  {/* <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7868914689">
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7868914689">
                     <Tooltip title="7868914689" placement="top">
                       <i><CallIcon /></i>
                     </Tooltip>
-                  </a> */}
+                  </a>
+                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7358965885">
+                    <Tooltip title="7358965885" placement="top">
+                      <i><CallIcon /></i>
+                    </Tooltip>
+                  </a> }
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885" target="_blank">
-                    <Tooltip title="7358965885" placement="top">
+                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689" target="_blank">
+                    <Tooltip title="7868914689" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
 
                   </a>
-                  {/* <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7868914689" target="_blank">
-                    <Tooltip title="7868914689" placement="top">
+                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885" target="_blank">
+                    <Tooltip title="7358965885" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
-                  </a> */}
+                  </a> }
                 </li>
                 <li>
                   <p className="widget-list-link" style={{ display: 'inline' }}>Mail: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;</p>
