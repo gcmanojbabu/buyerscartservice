@@ -1,6 +1,5 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import Test from 'Test';
 import BannerComponent from './components/BannerComponent/BannerComponent';
 import FooterLayout from './layouts/FooterLayout/FooterLayout';
 import HeaderLayout from './layouts/HeaderLayout/HeaderLayout';
