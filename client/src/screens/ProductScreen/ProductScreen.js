@@ -316,7 +316,7 @@ export default function ProductScreen(props) {
                           {Object.keys(productDetails?.media).map((element, index) => {
                             return <button className="product-gallery-thumblist-item" onClick={() => { handlProductIndexChange(index) }} key={index} style={{ padding: '0' }}><img src={productDetails?.media[element]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} alt="Product" /></button>
                           })}
-                          <a className="product-gallery-thumblist-item" href="https://wa.me/7358965885" target="_blank">
+                          <a className="product-gallery-thumblist-item" href="https://wa.me/6383183062" target="_blank">
                             <div className="product-gallery-thumblist-item-text" >
                               <WhatsAppIcon style={{ width: '100%', height: '100%' }} />
                             </div>
@@ -328,7 +328,7 @@ export default function ProductScreen(props) {
                           <a className="product-gallery-thumblist-item" href="#second"><img src={product02} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#third"><img src={product03} alt="Product thumb" /></a>
                           <a className="product-gallery-thumblist-item" href="#fourth"><img src={product04} alt="Product thumb" /></a>
-                          <a className="product-gallery-thumblist-item" href="https://wa.me/7358965885" rel="noopener noreferrer">
+                          <a className="product-gallery-thumblist-item" href="https://wa.me/6383183062" rel="noopener noreferrer">
                             <div className="product-gallery-thumblist-item-text" >
                               <WhatsAppIcon style={{width: '100%',height: '100%'}} />
                               </div>

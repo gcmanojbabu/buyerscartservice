@@ -101,8 +101,8 @@ export default function FooterLayout(props) {
                       <i><CallIcon /></i>
                     </Tooltip>
                   </a>
-                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:7358965885">
-                    <Tooltip title="7358965885" placement="top">
+                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:6383183062">
+                    <Tooltip title="6383183062" placement="top">
                       <i><CallIcon /></i>
                     </Tooltip>
                   </a> }
@@ -115,8 +115,8 @@ export default function FooterLayout(props) {
                     </Tooltip>
 
                   </a>
-                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/7358965885" target="_blank">
-                    <Tooltip title="7358965885" placement="top">
+                  { <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/6383183062" target="_blank">
+                    <Tooltip title="6383183062" placement="top">
                       <i><WhatsAppIcon /></i>
                     </Tooltip>
                   </a> }
