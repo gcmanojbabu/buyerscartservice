@@ -240,5 +240,3 @@ export default function CheckoutScreen(props) {
     </>
   )
 }
-
-

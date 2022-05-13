@@ -104,7 +104,10 @@ export default function HeaderLayout(props) {
       <div>
         {/* <!-- Navbar--> */}
         <header className="bg-light shadow-sm" data-fixed-element>  {/* fixed-top */}
-          <div className="navbar navbar-expand-lg navbar-light">
+          <div className="navbar navbar-expand-lg navbar-light" style={{
+            paddingTop: '0px',
+            paddingBottom: '0px',
+          }}>
             <div className="container">
 
               <Link className="navbar-brand d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/"}  >

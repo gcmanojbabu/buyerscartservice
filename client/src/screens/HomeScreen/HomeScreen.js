@@ -11,7 +11,6 @@ import steps03 from "assets/img/steps/03.png";
 import { Row, Col, Form } from "react-bootstrap";
 import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
 // import LoginScreen from "screens/LoginScreen/LoginScreen";
-import { Grid, TextField } from "@mui/material";
 import axios from "axios";
 import { isExpired, decodeToken } from "react-jwt";
 import { getUserId } from "helpers/handleAuthToken";
@@ -167,7 +166,7 @@ export default function HomeScreen(props) {
     <>
       {/* <!-- Page--> */}
       <main className=''>
-        <section className="ps-lg-4 pe-lg-3 pt-4">
+        <section className="ps-lg-4 pe-lg-3">
           <div className="px-3 pt-2">
             {/* <!-- Content--> */}
 
@@ -222,9 +221,8 @@ export default function HomeScreen(props) {
                         <img
                           className="d-block my-2"
                           src={steps01}
-                          onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
                           width="72"
-                          alt="Order online"
+                          alt="Grocery collected"
                         />
                         <p className="mb-3 pt-1">
                           You order your favorite products online
@@ -286,7 +284,7 @@ export default function HomeScreen(props) {
 
             {/* <!-- Products grid (Trending products)--> */}
             {productsDetailsCollection01[0]?.productId &&
-              <section className="container pt-5">
+              <section className="container" >
                 <div className="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4">
                   <h2 className="h3 mb-0 pt-3 me-2">{productsDetailsCollection01Name.charAt(0).toUpperCase() + productsDetailsCollection01Name.slice(1)}</h2>
                   <div className="pt-3">
