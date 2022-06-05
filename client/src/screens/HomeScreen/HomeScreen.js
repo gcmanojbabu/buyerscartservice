@@ -193,9 +193,6 @@ export default function HomeScreen(props) {
                         style={{ color: '#7289a1ad' }}>
                         Get products directly from rural manufacturers
                       </h2>
-                      {/* <h5 className="pb-3" style={{ color: '#7289a1ad' }}>
-                        Take a look at Customisable gifts and etc.
-                      </h5> */}
                     </div>
                   </div>
                 </div>
