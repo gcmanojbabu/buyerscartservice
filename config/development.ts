@@ -22,3 +22,4 @@ export const config: IConfig = {
   },
   baseUrl: 'http://localhost:8200'
 };
+
