@@ -117,7 +117,12 @@ export class CartDetails {
       console.log("data", data);
       let message = [];
       let responseMessage = {};
+      let UpdatedQuantity = data.quantity;
       const currentTimestamp = moment().format();
+
+      if (data.quantity < 1) {
+        UpdatedQuantity = 1
+      }
 
       // get cart
       let updateCartData = {};
@@ -125,7 +130,7 @@ export class CartDetails {
       updateCartData = {
         ...updateCartData,
         cartId: data.cartId,
-        quantity: data.quantity,
+        quantity: UpdatedQuantity,
         status: 'CREATED',
         updatedAt: currentTimestamp,
         updatedBy: data.userId,
