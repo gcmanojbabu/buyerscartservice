@@ -23,7 +23,7 @@ export async function addOrderController(req: Request, res: Response, next: Next
         responseData = true
     }
     else {
-        responseData = true
+        responseData = false
     }
 
     res.status(200).send({ status: "Success", data: responseData, message: 'order added successfully' });

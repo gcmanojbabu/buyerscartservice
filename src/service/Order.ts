@@ -135,6 +135,25 @@ export class Order {
 
       })
 
+      // remove items from cart
+      await getCartResponse.map(async (element, index) => {
+        console.log('element, index', element, index)
+        const deleteCartRequest = {
+          cartId: element.cartId,
+        };
+        const deleteCartItemsResponse = await new CartDetails().deleteCart(deleteCartRequest);
+        console.log("deleteCartItemsResponse", deleteCartItemsResponse);
+        if (!deleteCartItemsResponse) {
+          console.log("Something went wrong in deleteCartItemsResponse");
+          return false;
+        }
+        responseMessage = {
+          ...responseMessage,
+          deleteCartItemsResponse,
+        };
+
+      })
+
       message.push(responseMessage);
 
       return { message };
