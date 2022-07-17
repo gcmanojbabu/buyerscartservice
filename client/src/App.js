@@ -26,6 +26,9 @@ export default function App() {
   );
 }
 
+// TODO: needs to add withAuthHoc
+{/* <Route path='/cart' exact component={withAuthHoc(CartScreen)}></Route> */ }
+
 const GlobalLayout = (props) => {
   return <>
     <HeaderLayout history={props.history} />

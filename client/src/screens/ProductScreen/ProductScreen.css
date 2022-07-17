@@ -21,12 +21,16 @@
   border-color: #1b1f26 !important;
 }
 
-.css-xsqe0f-MuiButtonBase-root-MuiButton-root {
+/* .css-79xub is tot add style to prod */
+.css-xsqe0f-MuiButtonBase-root-MuiButton-root,
+.css-79xub {
   color: #2E3440 !important;
   border-color: #2E3440 !important;
 }
 
-.css-1rwt2y5-MuiButtonBase-root-MuiButton-root {
+/* .css-79xub is tot add style to prod */
+.css-1rwt2y5-MuiButtonBase-root-MuiButton-root,
+.css-79xub {
   color: #2E3440 !important;
   border-color: #2E3440 !important;
 }

@@ -3,8 +3,10 @@
   color: #2E3440 !important;
 }
 
+/* .css-1bp1ao6 is to add border radius to prod */
 .signup .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root,
-.login .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root {
+.login .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root,
+.css-1bp1ao6 { 
   border-radius: 15px !important;
 }
 

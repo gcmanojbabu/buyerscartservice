@@ -412,37 +412,43 @@ export default function ProductScreen(props) {
                   <Grid item xs={12} style={{
                     margin: '10px',
                     display: 'inline',
-                  }}>
-                    {Object.keys(productDetails?.media).map((element, index) => (
-                      <div key={index} style={{
-                        borderRadius: '15px',
-                        border: productIndex === index ? '1px solid #2E3440' : '1px solid #D8DEE9',
-                        marginBottom: '10px',
-                        opacity: productIndex === index ? '1' : '0.8',
-                        width: '70px',
-                      }}>
-                        <div style={{
+                  }}><Grid
+                    container
+                    direction="row"
+                    justifyContent="flex-start"
+                    alignItems="center"
+                  >
+                      {Object.keys(productDetails?.media).map((element, index) => (
+                        <div key={index} style={{
                           borderRadius: '15px',
+                          border: productIndex === index ? '1px solid #2E3440' : '1px solid #D8DEE9',
+                          marginBottom: '10px',
+                          opacity: productIndex === index ? '1' : '0.8',
+                          width: '70px',
                           margin: '5px',
                         }}>
-                          <CardMedia
-                            component="img"
-                            sx={{ width: '100%' }}
-                            // sx={{ height: '50px', width: '50px' }}
-                            onClick={() => handlProductIndexChange(index)}
-                            onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
-                            image={productDetails?.media[element]?.path}
-                            alt="product"
-                            style={{
-                              borderRadius: '15px',
-                            }}
-                          />
+                          <div style={{
+                            borderRadius: '15px',
+                            margin: '5px',
+                          }}>
+                            <CardMedia
+                              component="img"
+                              sx={{ width: '100%' }}
+                              // sx={{ height: '50px', width: '50px' }}
+                              onClick={() => handlProductIndexChange(index)}
+                              onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                              image={productDetails?.media[element]?.path}
+                              alt="product"
+                              style={{
+                                borderRadius: '15px',
+                              }}
+                            />
+                          </div>
                         </div>
-                      </div>
-                    ))}
+                      ))}
+                    </Grid>
                   </Grid>
                 </Box>
-
                 {!productDetails.productId ?
                   <Grid item xs={12}>
                     <Box sx={{ display: 'flex', flexDirection: 'column' }} style={{

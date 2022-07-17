@@ -162,7 +162,7 @@ export default function CheckoutScreen(props) {
 
     if (!fields.zipcode || fields.zipcode.length !== 6 || !(/^\d+$/.test(fields.zipcode))) {
       CheckoutFormValidation = false;
-      checkoutFormObjErrorsTemp.zipcode = "Please enter valid phone number";
+      checkoutFormObjErrorsTemp.zipcode = "Please enter valid zipcode";
       console.log('checkoutFormObjErrorsTemp.zipcode', checkoutFormObjErrorsTemp.zipcode)
     }
 

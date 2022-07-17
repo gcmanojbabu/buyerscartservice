@@ -559,7 +559,7 @@ export default function HomeScreen(props) {
                           padding: '10px',
                           fontWeight: '550',
                         }}>
-                          New Products
+                          Have a look at new products
                         </Typography>
                       </Link>
                     </Grid>
@@ -666,6 +666,9 @@ export default function HomeScreen(props) {
                               onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
                               image={element?.media[0]?.path}
                               alt="product"
+                              style={{
+                                borderRadius: '15px',
+                              }}
                             />}
                           </Link>
                           <Box sx={{ display: 'flex', flexDirection: 'column' }}>
@@ -784,6 +787,9 @@ export default function HomeScreen(props) {
                               onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
                               image={element?.media[0]?.path}
                               alt="product"
+                              style={{
+                                borderRadius: '15px',
+                              }}
                             />}
                           </Link>
                           <Box sx={{ display: 'flex', flexDirection: 'column' }}>

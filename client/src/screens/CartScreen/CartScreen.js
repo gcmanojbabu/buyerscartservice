@@ -132,7 +132,7 @@ export default function CartScreen(props) {
                       sx={{ width: 200 }}
                       onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
                       image={emptyCaartBackground}
-                      alt="no results"
+                      alt="product"
                       style={{
                         marginLeft: 'auto',
                         marginRight: 'auto',
