@@ -1,26 +1,23 @@
-import React, { Component, useEffect, useState } from "react";
-// // import Background from "assets/img/intro/intro-hero.jpg";
-// import slide01 from "assets/img/grocery/slider/slide01.jpg";
-// import slide02 from "assets/img/grocery/slider/slide02.jpg";
-// import steps01 from "assets/img/grocery/steps/01.png";
-// import product01 from "assets/img/grocery/catalog/01.jpg";
-import { Row, Col, Form } from "react-bootstrap";
-import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-// import LoginScreen from "screens/LoginScreen/LoginScreen";
-import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
-import axios from "axios";
-import { isExpired, decodeToken } from "react-jwt";
-import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
-import { getUserId, getUserSessionId, setAuthToken } from "helpers/handleAuthToken";
-import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
-import SearchIcon from '@mui/icons-material/Search';
-import httpClient from "helpers/http-common";
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import React, { useEffect, useState } from 'react'
+import './HeaderLayout.css'
+import { AppBar, Avatar, Button, Container, Grid, IconButton, InputAdornment, ListItemIcon, Menu, MenuItem, OutlinedInput, Tooltip, Typography } from "@mui/material";
+import { Box } from '@mui/system';
+import BuyersCartlogo1 from "../../assets/img/logo/BuyersCartlogo1.jpg";
 import LocalMallOutlinedIcon from '@mui/icons-material/LocalMallOutlined';
-
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
+import SettingsIcon from '@mui/icons-material/Settings';
+import LoginRoundedIcon from '@mui/icons-material/LoginRounded';
+import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
+import FormatListBulletedRoundedIcon from '@mui/icons-material/FormatListBulletedRounded';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import ExitToAppRoundedIcon from '@mui/icons-material/ExitToAppRounded';
+import { Link } from "react-router-dom";
+import { getUserId, getUserSessionId } from "./../../helpers/handleAuthToken";
+import { clearLocalStorage } from '../../helpers/localStorage';
+import httpClient from '../../helpers/http-common';
 
 export default function HeaderLayout(props) {
+  const [anchorElUser, setAnchorElUser] = useState(null);
 
   const [isLoggedin, setIsLoggedin] = useState(false);
   const [searchTerm, setSearchTerm] = useState('')
@@ -40,14 +37,27 @@ export default function HeaderLayout(props) {
     fetchData();
   }, [getUserSessionId()]);
 
+  const handleOpenUserMenu = (event) => {
+    setAnchorElUser(event.currentTarget);
+  };
+  const handleCloseUserMenu = () => {
+    setAnchorElUser(null);
+  };
+
+  const handleLoginClick = () => {
+    console.log('inside handleLoginClick')
+    handleCloseUserMenu()
+    props.history.push('/auth')
+  }
+
   const handleLogout = async () => {
     console.log('inside handleLogout')
 
     // remove local storage
     clearLocalStorage()
+    handleCloseUserMenu()
 
     let userId = getUserId()
-    handleCloseUserMenu()
     setIsLoggedin(false)
     console.log('isLoggedin', isLoggedin)
 
@@ -57,13 +67,20 @@ export default function HeaderLayout(props) {
     })
     console.log('logoutResponse', logoutResponse);
 
-
-    console.log('loggedout');
     window.location.reload();
+  }
 
+  const ordersRedirect = () => {
+    handleCloseUserMenu()
+    props.history.push("/orders")
+  }
+  const handleSearchClick = () => {
+    props.history.push("/productlist?search=" + searchTerm)
   }
 
   const handleSearchChange = (event) => {
+    console.log('inside handleSearchChange')
+    console.log(event.target.value)
     setSearchTerm(event.target.value)
   }
 
@@ -73,169 +90,360 @@ export default function HeaderLayout(props) {
     }
   }
 
-  const handleSearchClick = () => {
-    props.history.push("/productlist?search=" + searchTerm)
-  }
-
-
-  const [anchorElUser, setAnchorElUser] = React.useState(null);
-
-  const handleOpenUserMenu = (event) => {
-    setAnchorElUser(event.currentTarget);
-  };
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-
-  const handleOrderClick = () => {
-    console.log('inside handleOrderClick')
-    handleCloseUserMenu()
-    props.history.push('/orders')
-  }
-
-  const handleLoginClick = () => {
-    console.log('inside handleLoginClick')
-    handleCloseUserMenu()
-    props.history.push('/auth')
-  }
 
   return (
     <>
       <div>
-        {/* <!-- Navbar--> */}
-        <header className="bg-light shadow-sm" data-fixed-element>  {/* fixed-top */}
-          <div className="navbar navbar-expand-lg navbar-light" style={{
-            paddingTop: '0px',
-            paddingBottom: '0px',
+        {/* for desktop */}
+        <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "none", md: "none", lg: "inline" } }} >
+          <AppBar position="static" style={{
+            backgroundColor: 'white',
+            color: 'black',
+            boxShadow: 'none',
+            borderBottom: '1px solid #F3F6F9',
           }}>
-            <div className="container">
+            <Container maxWidth="xl">
+              <Grid
+                className="productSearchField"
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+                style={{
+                  marginTop: '10px',
+                  marginBottom: '10px',
+                }}>
+                {/* icon avator */}
+                <Link to={"/"} style={{
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  display: 'inherit',
+                }}>
+                  <Avatar alt="BuyersCart" src={BuyersCartlogo1}></Avatar>
+                  <Typography variant="h6" gutterBottom component="div" style={{
+                    margin: 'auto 0',
+                    marginLeft: '10px',
+                    color: '#2E3440',
+                  }}>
+                    <strong>BuyersCart</strong>
+                  </Typography>
+                </Link>
 
-              <Link className="navbar-brand d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/"}  >
-                <img src={BuyersCartlogo1} width="142" alt="BuyersCart" style={{ height: '50px', width: '50px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
-              </Link>
-              <Link className="navbar-brand d-sm-none me-2" to={"/"}  >
-                <img src={BuyersCartlogo1} width="74" alt="BuyersCart" style={{ height: '40px', width: '40px', display: 'inline', verticalAlign: 'middle' }} />BuyersCart
-              </Link>
+                <OutlinedInput
+                  id="outlined-adornment-weight"
+                  autoComplete='off'
+                  placeholder='Search for products'
+                  onKeyDown={handleSearchKeyDown}
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                  endAdornment={
+                    <Button variant="contained" style={{
+                      boxShadow: 'none',
+                      height: '100%',
+                      borderRadius: '10px',
+                      backgroundColor: '#4C566A',
+                    }}>
+                      <SearchRoundedIcon onClick={handleSearchClick} style={{
+                        height: '30px',
+                        width: '30px',
+                      }} />
+                    </Button>}
+                  style={{
+                    // width: '72%',
+                    width: '60%',
+                    height: '45px',
+                    marginLeft: '15px',
+                    borderRadius: '10px',
+                    paddingRight: '0px',
+                  }}
+                />
+                <Link to={"/cart"}>
+                  <Tooltip title="Cart">
+                    <IconButton
+                      // component="a"
+                      edge="start"
+                      color="inherit"
+                      // onClick={() => props.history.push("/cart")}
+                      style={{
+                        marginLeft: '15px',
+                        borderRadius: '10px',
+                        border: '1px solid #D8DEE9',
+                        height: '40px',
+                        width: '40px',
+                        color: '#4C566A',
+                      }}
+                    >
+                      <LocalMallOutlinedIcon />
+                    </IconButton>
+                  </Tooltip>
+                </Link>
 
-              {/* <!-- Search--> */}
-              <div className="input-group d-none d-lg-flex flex-nowrap mx-4">
-                <SearchIcon className="position-absolute top-50 start-0 translate-middle-y ms-3" />
-                <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} />
-                <Button variant="outlined" onClick={handleSearchClick}>Search</Button>
+                <Box>
+                  <Tooltip title="Account">
+                    {isLoggedin ?
+                      <IconButton
+                        onClick={handleOpenUserMenu}
+                        component="a"
+                        edge="start"
+                        color="inherit"
+                        style={{
+                          marginLeft: '15px',
+                          borderRadius: '10px',
+                          border: '1px solid #D8DEE9',
+                          height: '40px',
+                          width: '40px',
+                          color: '#4C566A',
+                        }}
+                      >
+                        <ManageAccountsIcon />
+                      </IconButton>
+                      :
+                      <IconButton
+                        onClick={handleLoginClick}
+                        component="a"
+                        edge="start"
+                        color="inherit"
+                        style={{
+                          marginLeft: '15px',
+                          borderRadius: '10px',
+                          border: '1px solid #D8DEE9',
+                          height: '40px',
+                          width: '80px',
+                          fontSize: '15px',
+                          color: '#4C566A',
+                        }}
+                      >
+                        Login
+                      </IconButton>}
+                  </Tooltip>
+                  <Menu
+                    sx={{ mt: '45px' }}
+                    id="menu-appbar"
+                    anchorEl={anchorElUser}
+                    anchorOrigin={{
+                      vertical: 'top',
+                      horizontal: 'right',
+                    }}
+                    keepMounted
+                    transformOrigin={{
+                      vertical: 'top',
+                      horizontal: 'right',
+                    }}
+                    open={Boolean(anchorElUser)}
+                    onClose={handleCloseUserMenu}
+                  >
+                    <MenuItem
+                      onClick={ordersRedirect}
+                      style={{
+                        margin: '5px',
+                      }}>
+                      <ListItemIcon>
+                        <FormatListBulletedRoundedIcon />
+                      </ListItemIcon>
+                      <Typography textAlign="center">Orders</Typography>
+                    </MenuItem>
+                    <MenuItem onClick={handleLogout} style={{
+                      margin: '5px',
+                    }}>
+                      <ListItemIcon>
+                        <ExitToAppRoundedIcon />
+                      </ListItemIcon>
+                      <Typography textAlign="center">Logout</Typography>
+                    </MenuItem>
+                  </Menu>
+                </Box>
+              </Grid>
 
-                {/* <select className="form-select flex-shrink-0" style={{ width: "10.5rem" }}>
-                  <option>All categories</option>
-                </select> */}
-              </div>
-              {/* <!-- Toolbar--> */}
-              <div className="navbar-toolbar d-flex flex-shrink-0 align-items-center ms-xl-2">
-                <a
-                  className="navbar-tool d-flex d-lg-none"
-                  href="#searchBox"
-                  data-bs-toggle="collapse"
-                  role="button"
-                  aria-expanded="false"
-                  aria-controls="searchBox"
-                  style={{ marginRight: '1rem' }}
+            </Container>
+          </AppBar>
+        </Box>
+
+
+        {/* for mobile */}
+        <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "inline", md: "inline", lg: "none" } }}>
+          <AppBar position="static" style={{
+            backgroundColor: 'white',
+            color: 'black',
+            boxShadow: 'none',
+            borderBottom: '1px solid #F3F6F9',
+          }}>
+            <Container maxWidth="xl">
+              <Grid
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+                style={{
+                  marginTop: '10px',
+                  marginBottom: '10px',
+
+                }}>
+                {/* icon avator */}
+                <Grid item container md={6} sm={6} xs={6}>
+                  <Link to={"/"} style={{
+                    textDecoration: 'none',
+                    color: 'inherit',
+                    display: 'inherit',
+                  }}>
+                    <Avatar alt="BuyersCart" src={BuyersCartlogo1}></Avatar>
+                    <Typography variant="h6" gutterBottom component="div" style={{
+                      margin: 'auto 0',
+                      marginLeft: '10px',
+                      color: '#2E3440',
+                    }}>
+                      <strong>BuyersCart</strong>
+                    </Typography>
+                  </Link>
+                </Grid>
+
+                <Grid item md={6} sm={6} xs={6}
+                  container
+                  direction="row"
+                  justifyContent="flex-end"
+                  alignItems="center"
                 >
-                  {/* <span className="navbar-tool-tooltip">Search</span> */}
-                  <div className="navbar-tool-icon-box">
-                    <SearchIcon className="position-absolute top-50 start-0 translate-middle-y ms-3" style={{ width: '35px', height: '35px' }} />
-                  </div>
-                </a>
 
-                <div>
-                  <Toolbar disableGutters>
-                    <Box sx={{ flexGrow: 0 }}>
-                      <Tooltip title="Account">
-                        <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                          <Avatar alt="" />
-                        </IconButton>
-                      </Tooltip>
-                      {isLoggedin ?
-                        <Menu
-                          sx={{ mt: '45px' }}
-                          id="menu-appbar"
-                          anchorEl={anchorElUser}
-                          anchorOrigin={{
-                            vertical: 'top',
-                            horizontal: 'right',
-                          }}
-                          keepMounted
-                          transformOrigin={{
-                            vertical: 'top',
-                            horizontal: 'right',
-                          }}
-                          open={Boolean(anchorElUser)}
-                          onClose={handleCloseUserMenu}
-                        >
-                          {/* <MenuItem>
-                            <Typography textAlign="center">Account</Typography>
-                          </MenuItem> */}
-                          <MenuItem>
-                            <Typography textAlign="center">
-                              <Button variant="text" onClick={() => { handleOrderClick() }} style={{ padding: '0px' }} >Orders</Button>
-                            </Typography>
-                          </MenuItem>
-                          <MenuItem>
-                            <Typography textAlign="center">
-                              <Button variant="text" onClick={() => { handleLogout() }} style={{ padding: '0px' }} >Logout</Button>
-                            </Typography>
-                          </MenuItem>
-                        </Menu>
-                        :
-                        <Menu
-                          sx={{ mt: '45px' }}
-                          id="menu-appbar"
-                          anchorEl={anchorElUser}
-                          anchorOrigin={{
-                            vertical: 'top',
-                            horizontal: 'right',
-                          }}
-                          keepMounted
-                          transformOrigin={{
-                            vertical: 'top',
-                            horizontal: 'right',
-                          }}
-                          open={Boolean(anchorElUser)}
-                          onClose={handleCloseUserMenu}
-                        >
-                          <MenuItem>
-                            <Typography textAlign="center">
-                              <Button variant="text" onClick={() => { handleLoginClick() }} style={{ padding: '0px' }} >Login</Button>
-                            </Typography>
-                          </MenuItem>
-                        </Menu>}
-                    </Box>
-                  </Toolbar>
-                </div>
-
-                <div className="navbar-tool dropdown ms-3">
-                  <Link to={"/cart"} className="navbar-tool-icon-box bg-secondary">
+                  {/* icon button */}
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    onClick={() => props.history.push("/cart")}
+                    style={{
+                      marginLeft: '15px',
+                      borderRadius: '10px',
+                      border: '1px solid #D8DEE9',
+                      height: '40px',
+                      width: '40px',
+                      color: '#4C566A',
+                    }}
+                  >
                     <LocalMallOutlinedIcon />
-                  </Link>
-                  <Link className="navbar-tool-icon-box d-none d-sm-block me-3 me-xl-4 flex-shrink-0" to={"/cart"}  >
-                    <span className="dropdown-toggle" >Cart</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
+                  </IconButton>
 
-          {/* <!-- Search collapse--> */}
-          <div className="collapse" id="searchBox">
-            <div className="card pt-2 pb-4 border-0 rounded-0">
-              <div className="container">
-                <div className="input-group">
-                  <SearchIcon className="position-absolute top-50 start-0 translate-middle-y ms-3" />
-                  <input className="form-control rounded-start w-100" type="text" placeholder="Search for products" style={{ borderColor: "#dae1e7" }} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} />
-                </div>
-              </div>
-            </div>
-          </div>
+                  <Box>
+                    {isLoggedin ?
+                      <>
+                        <Tooltip title="Account">
+                          <IconButton
+                            onClick={handleOpenUserMenu}
+                            component="a"
+                            edge="start"
+                            color="inherit"
+                            style={{
+                              marginLeft: '15px',
+                              borderRadius: '10px',
+                              border: '1px solid #D8DEE9',
+                              height: '40px',
+                              width: '40px',
+                              color: '#4C566A',
+                            }}
+                          >
+                            <ManageAccountsIcon />
+                          </IconButton>
+                        </Tooltip>
+                      </>
+                      :
+                      <IconButton
+                        onClick={handleLoginClick}
+                        component="a"
+                        edge="start"
+                        color="inherit"
+                        style={{
+                          marginLeft: '15px',
+                          borderRadius: '10px',
+                          border: '1px solid #D8DEE9',
+                          height: '40px',
+                          width: '80px',
+                          fontSize: '15px',
+                          color: '#4C566A',
+                        }}
+                      >
+                        Login
+                      </IconButton>}
+                    <Menu
+                      sx={{ mt: '45px' }}
+                      id="menu-appbar"
+                      anchorEl={anchorElUser}
+                      anchorOrigin={{
+                        vertical: 'top',
+                        horizontal: 'right',
+                      }}
+                      keepMounted
+                      transformOrigin={{
+                        vertical: 'top',
+                        horizontal: 'right',
+                      }}
+                      open={Boolean(anchorElUser)}
+                      onClose={handleCloseUserMenu}
+                    >
+                      {/* <MenuItem onClick={handleCloseUserMenu} style={{
+                        margin: '5px',
+                      }}>
+                        <ListItemIcon>
+                          <SettingsIcon />
+                        </ListItemIcon>
+                        <Typography textAlign="center">Account</Typography>
+                      </MenuItem> */}
+                      <MenuItem
+                        onClick={ordersRedirect}
+                        style={{
+                          margin: '5px',
+                        }}>
+                        <ListItemIcon>
+                          <FormatListBulletedRoundedIcon />
+                        </ListItemIcon>
+                        <Typography textAlign="center">Orders</Typography>
+                      </MenuItem>
+                      <MenuItem onClick={handleLogout} style={{
+                        margin: '5px',
+                      }}>
+                        <ListItemIcon>
+                          <ExitToAppRoundedIcon />
+                        </ListItemIcon>
+                        <Typography textAlign="center">Logout</Typography>
+                      </MenuItem>
+                    </Menu>
+                  </Box>
+                </Grid>
+              </Grid>
 
-        </header>
-      </div >
+              <Grid item xs={12}
+                className="productSearchField"
+                container style={{
+                  marginTop: '10px',
+                }}>
+                <OutlinedInput
+                  autoComplete='off'
+                  id="outlined-adornment-weight"
+                  placeholder='Search for products'
+                  onKeyDown={handleSearchKeyDown}
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                  endAdornment={
+                    <Button variant="contained" style={{
+                      boxShadow: 'none',
+                      height: '100%',
+                      borderRadius: '10px',
+                      backgroundColor: '#4C566A',
+                    }}>
+                      <SearchRoundedIcon onClick={handleSearchClick} onKeyDown={handleSearchKeyDown} value={searchTerm} onChange={handleSearchChange} style={{
+                        height: '30px',
+                        width: '30px',
+                      }} />
+                    </Button>}
+                  style={{
+                    width: '100%',
+                    height: '45px',
+                    borderRadius: '10px',
+                    paddingRight: '0px',
+                  }}
+                />
+              </Grid>
+            </Container>
+          </AppBar>
+        </Box>
+      </div>
     </>
-  );
+  )
 }

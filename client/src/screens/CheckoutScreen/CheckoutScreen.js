@@ -1,26 +1,10 @@
-import React, { useEffect, useState } from "react";
-// import Background from "assets/img/intro/intro-hero.jpg";
-// import slide01 from "assets/img/grocery/slider/slide01.jpg";
-// import slide02 from "assets/img/grocery/slider/slide02.jpg";
-// import steps01 from "assets/img/grocery/steps/01.png";
-// import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
-// import product02 from "assets/img/products/PhotoEngarvedKeychain01/02.jpg";
-// import product03 from "assets/img/products/PhotoEngarvedKeychain01/03.jpg";
-// import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
-import { Row, Col, Form } from "react-bootstrap";
-import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-// import LoginScreen from "screens/LoginScreen/LoginScreen";
-import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Grid, Snackbar, Stack, TextField } from "@mui/material";
-import axios from "axios";
-import { isExpired, decodeToken } from "react-jwt";
-import { SnackbarProvider, useSnackbar } from 'notistack';
-import moment from "moment";
-import PersonIcon from '@mui/icons-material/Person';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { getUserId } from "helpers/handleAuthToken";
-import httpClient from "helpers/http-common";
-import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
+import { Box, Card, CardContent, CardMedia, Container, FormControl, IconButton, Grid, InputLabel, MenuItem, Select, Skeleton, Typography, Chip, Button, TextField, TextareaAutosize, Alert } from '@mui/material'
+import React, { useEffect, useState } from 'react'
+import { getUserId } from '../../helpers/handleAuthToken';
+import httpClient from '../../helpers/http-common';
+import { Link } from "react-router-dom";
+import './CheckoutScreen.css'
+import ArrowForwardIosRoundedIcon from '@mui/icons-material/ArrowForwardIosRounded';
 
 export default function CheckoutScreen(props) {
 
@@ -49,8 +33,11 @@ export default function CheckoutScreen(props) {
     shippingAddress: '',
     city: '',
     zipcode: '',
-    deliveryType: 'payOnline',
+    deliveryType: 'NA',
   })
+
+  const [checkoutFormObjErrors, setCheckoutFormObjErrors] = useState({})
+  const [checkoutFormFailedMessage, setCheCkoutFormFailedMessage] = useState('')
 
   useEffect(() => {
     const fetchData = async () => {
@@ -77,7 +64,8 @@ export default function CheckoutScreen(props) {
         let miscTemp = 0
         let totalTemp = 0
         getCartDetailstTemp.map((element, index) => {
-          subtotalTemp += element.price
+          subtotalTemp += (element.price * Number(element.quantity))
+          console.log('element.quantity', element.quantity)
         })
         totalTemp = subtotalTemp + deliveryFeeTemp + miscTemp
         setSubtotal(subtotalTemp.toString())
@@ -93,10 +81,6 @@ export default function CheckoutScreen(props) {
 
   }, []);
 
-  const handleBack = () => {
-    props.history.goBack()
-  }
-
   const handleCheckoutFormChange = (e) => {
     console.log('inside handleCheckoutFormChange')
     let tempObj = JSON.parse(JSON.stringify(checkoutFormObj))
@@ -109,134 +93,413 @@ export default function CheckoutScreen(props) {
     console.log('inside handleCheckoutFormSubmit')
     e.preventDefault();
     let tempObj = JSON.parse(JSON.stringify(checkoutFormObj))
-    const addOrderData = {
-      userId: getUserId(),
-      name: tempObj.name,
-      phoneNumber: tempObj.phoneNumber,
-      shippingAddress: tempObj.shippingAddress,
-      city: tempObj.city,
-      zipcode: tempObj.zipcode,
-      deliveryType: tempObj.deliveryType,
-    }
-    console.log('addOrderData', addOrderData)
-    console.log('addOrderResponse1')
-    const addOrderResponse = await httpClient.post('/product/addOrder/', addOrderData)
-    console.log('addOrderResponse2')
-    console.log('addOrderResponse', addOrderResponse);
 
-    if (addOrderResponse.data.data) {
-      props.history.push("/orders")
+
+    const handleCheckoutFormValidationRes = handleCheckoutFormValidation()
+
+    try {
+      if (handleCheckoutFormValidationRes) {
+
+        if (!getUserId()) {  // is not loggedin, redirect to auth paghe
+          props.history.push("/auth")
+        }
+
+        const addOrderData = {
+          userId: getUserId(),
+          name: tempObj.name,
+          phoneNumber: tempObj.phoneNumber,
+          shippingAddress: tempObj.shippingAddress,
+          city: tempObj.city,
+          zipcode: tempObj.zipcode,
+          deliveryType: tempObj.deliveryType,
+        }
+        console.log('addOrderData', addOrderData)
+        console.log('addOrderResponse1')
+        const addOrderResponse = await httpClient.post('/product/addOrder/', addOrderData)
+        console.log('addOrderResponse2')
+        console.log('addOrderResponse', addOrderResponse);
+
+        if (addOrderResponse.data.data) {
+          props.history.push("/orders")
+        }
+
+      }
+    } catch (error) {
+      setCheCkoutFormFailedMessage('something went wrong! Please try again')
+      console.log('something went wrong with Checkout')
+    }
+  }
+
+  const handleCheckoutFormValidation = () => {
+    console.log('inside handleCheckoutFormValidation')
+    let fields = checkoutFormObj;
+    let checkoutFormObjErrorsTemp = {}
+    let CheckoutFormValidation = true;
+
+    if (!fields.name) {
+      CheckoutFormValidation = false;
+      checkoutFormObjErrorsTemp.name = "Please enter valid name";
+      console.log('checkoutFormObjErrorsTemp.name', checkoutFormObjErrorsTemp.name)
     }
 
+    if (!fields.phoneNumber || fields.phoneNumber.length !== 10 || !(/^\d+$/.test(fields.phoneNumber))) {
+      CheckoutFormValidation = false;
+      checkoutFormObjErrorsTemp.phoneNumber = "Please enter valid phone number";
+      console.log('checkoutFormObjErrorsTemp.phoneNumber', checkoutFormObjErrorsTemp.phoneNumber)
+    }
+
+    if (!fields.shippingAddress) {
+      CheckoutFormValidation = false;
+      checkoutFormObjErrorsTemp.shippingAddress = "Please enter valid Shipping Address";
+      console.log('checkoutFormObjErrorsTemp.shippingAddress', checkoutFormObjErrorsTemp.shippingAddress)
+    }
+
+    if (!fields.city) {
+      CheckoutFormValidation = false;
+      checkoutFormObjErrorsTemp.city = "Please enter valid city";
+      console.log('checkoutFormObjErrorsTemp.city', checkoutFormObjErrorsTemp.city)
+    }
+
+    if (!fields.zipcode || fields.zipcode.length !== 6 || !(/^\d+$/.test(fields.zipcode))) {
+      CheckoutFormValidation = false;
+      checkoutFormObjErrorsTemp.zipcode = "Please enter valid phone number";
+      console.log('checkoutFormObjErrorsTemp.zipcode', checkoutFormObjErrorsTemp.zipcode)
+    }
+
+    setCheckoutFormObjErrors(checkoutFormObjErrorsTemp)
+    return CheckoutFormValidation
   }
 
 
   return (
     <>
-      <main className="page-wrapper">
-        {/* <!-- Page Title--> */}
-        <div className="page-title-overlap bg-dark pt-4">
-          <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
-            {/* <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
-                  <li className="breadcrumb-item">
-                    <Link className="text-nowrap" to="/">
-                      <i className="ci-home"></i>Home
-                    </Link>
-                  </li>
-                  <li className="breadcrumb-item">
-                    <Link className="text-nowrap" to="/cart">
-                      Cart
-                    </Link>
-                  </li>
-                  <li className="breadcrumb-item text-nowrap active" aria-current="page">
-                    Checkout
-                  </li>
-                </ol>
-              </nav>
-            </div> */}
-            <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
-              <h1 className="h3 text-light mb-0">Checkout</h1>
-            </div>
-          </div>
-        </div>
-        <div className="container pb-5 mb-2 mb-md-4">
-          <div className="row">
-            {/* <!-- List of items--> */}
-            <section className="col-lg-12">
-              <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
-                <h2 className="h6 text-light mb-0">Details</h2>
-                <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  to={''} onClick={handleBack}>
-                  <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
-                </Link>
-              </div>
-              <div className="rounded-3 shadow-lg mt-4 mb-5">
-                <form className="needs-validation px-3 px-sm-4 px-xl-5 pt-sm-1 pb-4 pb-sm-5" noValidate>
-                  <div className="row pb-4 pt-3">
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-name">Your name<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="text" required id="fd-name" onChange={handleCheckoutFormChange} name="name" value={checkoutFormObj.name} />
-                      <div className="invalid-feedback">Please enter your name!</div>
-                    </div>
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-phone">Phone Number<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="number" required id="fd-phone" onChange={handleCheckoutFormChange} name="phoneNumber" value={checkoutFormObj.phoneNumber} />
-                      <div className="invalid-feedback">Please enter your phone Number!</div>
-                    </div>
-                  </div>
-                  <div className="row mb-4">
-                    <div className="col-12 mb-4">
-                      <label className="form-label mb-3" htmlFor="fd-comments">Shipping Address<sup className="text-danger ms-1">*</sup></label>
-                      <textarea className="form-control" rows="5" id="fd-comments" onChange={handleCheckoutFormChange} name="shippingAddress" value={checkoutFormObj.shippingAddress}  ></textarea>
-                    </div>
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-address">City<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="text" placeholder="" required
-                        id="fd-address" onChange={handleCheckoutFormChange} name="city" value={checkoutFormObj.city} />
-                      <div className="invalid-feedback">Please enter city!</div>
-                    </div>
-                    <div className="col-sm-6 mb-4">
-                      <label className="form-label" htmlFor="fd-address">Zipcode<sup className="text-danger ms-1">*</sup></label>
-                      <input className="form-control" type="number" placeholder="" required
-                        id="fd-address" onChange={handleCheckoutFormChange} name="zipcode" value={checkoutFormObj.zipcode} />
-                      <div className="invalid-feedback">Please enter zipcode!</div>
-                    </div>
-                  </div>
-                  <div className="row">
-                    <div className="col-sm-6 mb-4 mb-sm-0">
-                      <h2 className="h5 pb-2">Delivery</h2>
-                      <div className="form-check form-check-inline mb-3">
-                        <input className="form-check-input" type="radio" id="cash" checked={checkoutFormObj.deliveryType === 'payOnline'} onChange={handleCheckoutFormChange} name="deliveryType" value='payOnline' />
-                        <label className="form-check-label" htmlFor="cash">Pay Online</label>
+      <div style={{ minHeight: '79vh' }}>
+
+        <Box style={{
+          marginBottom: '50px',
+        }}>
+          <Container maxWidth='md' style={{
+            paddingLeft: '0',
+            paddingRight: '0',
+          }}>
+
+            < Typography variant="h5" component="div" style={{
+              padding: '25px',
+              color: '#2E3440',
+              fontWeight: 'bold',
+            }}>
+              Checkout
+            </Typography>
+
+            <Box>
+              <Grid
+                className='checkout'
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+              >
+
+                <Grid item xs={12}
+                  container
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  {checkoutFormFailedMessage &&
+                    <Alert variant="outlined" severity="error" style={{
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {checkoutFormFailedMessage}
+                    </Alert>}
+                </Grid>
+
+                {/* <Grid item xs={6} style={{ */}
+                <Grid item xs={11} md={11} lg={6} style={{
+                  padding: '0 10px',
+                }}>
+                  <TextField autoComplete='off' margin="normal" required fullWidth name="name" label="Your Name" type="text" value={checkoutFormObj.name} onChange={handleCheckoutFormChange} />
+                  <Alert variant="outlined" icon={false} severity="error" style={{
+                    width: '100%',
+                    padding: '0',
+                    border: '0',
+                    color: '#BF616A',
+                  }}>
+                    &nbsp;{checkoutFormObjErrors.name}
+                  </Alert>
+                </Grid>
+                {/* <Grid item xs={6} style={{ */}
+                <Grid item xs={11} md={11} lg={6} style={{
+                  padding: '0 10px',
+                }}>
+                  <TextField autoComplete='off' margin="normal" required fullWidth name="phoneNumber" label="Phone Number" type="number" value={checkoutFormObj.phoneNumber} onChange={handleCheckoutFormChange} />
+                  <Alert variant="outlined" icon={false} severity="error" style={{
+                    width: '100%',
+                    padding: '0',
+                    border: '0',
+                    color: '#BF616A',
+                  }}>
+                    &nbsp;{checkoutFormObjErrors.phoneNumber}
+                  </Alert>
+                </Grid>
+                <Grid item xs={11} md={11} lg={12} style={{
+                  padding: '0 10px',
+                }}>
+                  <TextField multiline rows={4} autoComplete='off' margin="normal" required fullWidth name="shippingAddress" label="Shipping Address" type="text" value={checkoutFormObj.shippingAddress} onChange={handleCheckoutFormChange} />
+                  <Alert variant="outlined" icon={false} severity="error" style={{
+                    width: '100%',
+                    padding: '0',
+                    border: '0',
+                    color: '#BF616A',
+                  }}>
+                    &nbsp;{checkoutFormObjErrors.shippingAddress}
+                  </Alert>
+                </Grid>
+                {/* <Grid item xs={6} style={{ */}
+                <Grid item xs={11} md={11} lg={6} style={{
+                  padding: '0 10px',
+                }}>
+                  <TextField autoComplete='off' margin="normal" required fullWidth name="city" label="Town / City" type="text" value={checkoutFormObj.city} onChange={handleCheckoutFormChange} />
+                  <Alert variant="outlined" icon={false} severity="error" style={{
+                    width: '100%',
+                    padding: '0',
+                    border: '0',
+                    color: '#BF616A',
+                  }}>
+                    &nbsp;{checkoutFormObjErrors.city}
+                  </Alert>
+                </Grid>
+                {/* <Grid item xs={6} style={{ */}
+                <Grid item xs={11} md={11} lg={6} style={{
+                  padding: '0 10px',
+                }}>
+                  <TextField autoComplete='off' margin="normal" required fullWidth name="zipcode" label="Pincode" type="number" value={checkoutFormObj.zipcode} onChange={handleCheckoutFormChange} />
+                  <Alert variant="outlined" icon={false} severity="error" style={{
+                    width: '100%',
+                    padding: '0',
+                    border: '0',
+                    color: '#BF616A',
+                  }}>
+                    &nbsp;{checkoutFormObjErrors.zipcode}
+                  </Alert>
+                </Grid>
+
+                {/* for desktop */}
+                <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "none", md: "none", lg: "inline" } }}>
+                  <Grid item xs={12}
+                    container
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="flex-end"
+                    style={{
+                      marginTop: '20px',
+                      padding: '10px',
+                      backgroundColor: '#ECEFF4',
+                      borderRadius: '15px',
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }} style={{
+                      display: 'inline',
+                      margin: '15px',
+                    }}>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Subtotal:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {subtotal}
+                        </Typography>
                       </div>
-                      <div className="form-check form-check-inline mb-3">
-                        <input className="form-check-input" type="radio" disabled checked={checkoutFormObj.deliveryType === 'COD'} id="cash" onChange={handleCheckoutFormChange} name="deliveryType" value='COD' />
-                        <label className="form-check-label" htmlFor="cash">Cash on delivery</label>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Delivery Fee:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {deliveryFee}
+                        </Typography>
                       </div>
-                      <button className="btn btn-primary d-block w-100 mt-3" type="submit" onClick={handleCheckoutFormSubmit}>Place Order</button>
-                    </div>
-                    <div className="col-sm-6">
-                      <div className="d-fle flex-column h-100 rounded-3 bg-secondary px-3 px-sm-4 py-4">
-                        <h2 className="h5 pb-3">Your total</h2>
-                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Subtotal:</span><span
-                          className="text-heading">₹ {subtotal}</span></div>
-                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Delivery Fee:</span><span
-                          className="text-heading">₹ {deliveryFee}</span></div>
-                        <div className="d-flex justify-content-between fs-md border-bottom pb-3 mb-3"><span>Misc:</span><span
-                          className="text-heading">₹ {misc}</span></div>
-                        <div className="d-flex justify-content-between fs-md mb-2"><span>Total:</span><span
-                          className="text-heading fw-medium">₹ {total}</span></div>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Misc:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {misc}
+                        </Typography>
                       </div>
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </section>
-          </div>
-        </div >
-      </main >
+                      <div>
+                        <Typography variant='h5' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Total:
+                        </Typography>
+                        <Typography variant='h5' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {total}
+                        </Typography>
+                      </div>
+                    </Box>
+
+                    <Button variant="contained"
+                      onClick={handleCheckoutFormSubmit}
+                      style={{
+                        borderRadius: '15px',
+                        // boxShadow: 'none',
+                        textTransform: 'none',
+                        backgroundColor: '#2E3440',
+                        padding: '15px 20px',
+                        fontWeight: '800',
+                        margin: '10px 0 10px 0',
+                      }}>
+                      Place Order &nbsp;
+                      <ArrowForwardIosRoundedIcon />
+                    </Button>
+                  </Grid>
+                </Box>
+
+                {/* for mobile */}
+                <Box sx={{ flexGrow: 1, display: { xs: "inline", md: "inline", lg: "none" } }} style={{
+                  margin: '10px',
+                }}>
+                  <Grid item xs={12}
+                    container
+                    direction="column"
+                    justifyContent="center"
+                    alignItems="flex-start"
+                    style={{
+                      marginTop: '20px',
+                      padding: '10px',
+                      backgroundColor: '#ECEFF4',
+                      borderRadius: '15px',
+                    }}
+                  >
+                    <Box sx={{ display: 'flex', flexDirection: 'column' }} style={{
+                      display: 'inline',
+                      margin: '15px',
+                    }}>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Subtotal:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {subtotal}
+                        </Typography>
+                      </div>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Delivery Fee:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {deliveryFee}
+                        </Typography>
+                      </div>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Misc:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {misc}
+                        </Typography>
+                      </div>
+                      <div>
+                        <Typography variant='h5' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Total:
+                        </Typography>
+                        <Typography variant='h5' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {total}
+                        </Typography>
+                      </div>
+                    </Box>
+
+                    <Button variant="contained"
+                      fullWidth
+                      onClick={handleCheckoutFormSubmit}
+                      style={{
+                        borderRadius: '15px',
+                        // boxShadow: 'none',
+                        textTransform: 'none',
+                        backgroundColor: '#2E3440',
+                        padding: '15px 20px',
+                        fontWeight: '800',
+                        margin: '10px 0 10px 0',
+                      }}>
+                      Place Order &nbsp;
+                      <ArrowForwardIosRoundedIcon />
+                    </Button>
+                  </Grid>
+                </Box>
+
+
+              </Grid>
+            </Box>
+          </Container>
+        </Box >
+
+      </div >
     </>
   )
 }

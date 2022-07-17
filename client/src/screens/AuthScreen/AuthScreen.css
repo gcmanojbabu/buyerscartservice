@@ -1,0 +1,20 @@
+.signup .Mui-focused,
+.login .Mui-focused {
+  color: #2E3440 !important;
+}
+
+.signup .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root,
+.login .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root {
+  border-radius: 15px !important;
+}
+
+.signup .MuiOutlinedInput-notchedOutline,
+.login .MuiOutlinedInput-notchedOutline {
+  border-color: #2E3440 !important;
+}
+
+.signup .css-1vhaqj4-MuiButtonBase-root-MuiButton-root:hover,
+.login .css-1vhaqj4-MuiButtonBase-root-MuiButton-root:hover {
+  border-color: #1b1f26 !important;
+  background-color: #1b1f26 !important;
+}

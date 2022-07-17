@@ -1,30 +1,14 @@
-import React, { Component, useState } from "react";
-// // import Background from "assets/img/intro/intro-hero.jpg";
-// import slide01 from "assets/img/grocery/slider/slide01.jpg";
-// import slide02 from "assets/img/grocery/slider/slide02.jpg";
-// import product01 from "assets/img/grocery/catalog/01.jpg";
-import { Row, Col, Form } from "react-bootstrap";
-import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-// import LoginScreen from "screens/LoginScreen/LoginScreen";
-import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Box, Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Fade, Grid, Modal, TextField, Tooltip, Typography, useMediaQuery, useTheme } from "@mui/material";
-import axios from "axios";
-import { isExpired, decodeToken } from "react-jwt";
-import phoneIcon from "assets/img/icon/phone-solid.svg";
-// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { getUserId, getUserType } from "helpers/handleAuthToken";
-import SearchIcon from '@mui/icons-material/Search';
-import CallIcon from '@mui/icons-material/Call';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-// import youtubeLogo from "assets/img/icon/youtube-brands.svg";
-import youtubeLogo from "assets/img/icon/youtube-brands.png";
+import { Box, Button, Container, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, IconButton, Link, Tooltip, Typography } from '@mui/material'
+import React, { useState } from 'react'
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import FacebookIcon from '@mui/icons-material/Facebook';
+import CallIcon from '@mui/icons-material/Call';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 
-export default function FooterLayout(props) {
+export default function FooterLayout() {
 
   const [open, setOpen] = useState(false);
 
@@ -39,120 +23,250 @@ export default function FooterLayout(props) {
 
   return (
     <>
-      <hr />
       <div style={{
-        backgroundColor: '#353c46'
-      }} >
-        <div className="container" >
-          <Grid
-            container
-            direction="row"
-            justifyContent="space-between"
-            alignItems="flex-start"
-          >
-            <Grid item xs={12}>
-              <br />
-            </Grid>
-            <Grid>
-              <h5 className="text-light">BuyersCart</h5>
-              <br />
-              <div className="widget widget-links widget-light pb-2 mb-4">
-                <ul className="widget-list">
-                  <li className="widget-list-item">
-                    <div>
-                      <Link className="widget-list-link" to={'/'} onClick={handleClickOpen}>
-                        About us
-                      </Link>
-                      <Dialog
-                        open={open}
-                        onClose={handleClose}
-                        aria-labelledby="alert-dialog-title"
-                        aria-describedby="alert-dialog-description"
-                      >
-                        <DialogTitle id="alert-dialog-title">
-                          {"About Us"}
-                        </DialogTitle>
-                        <DialogContent>
-                          <DialogContentText id="alert-dialog-description">
-                            BuyersCart is a place to buy products directly from rural manufacturers
-                          </DialogContentText>
-                        </DialogContent>
-                        <DialogActions>
-                          <Button onClick={handleClose} autoFocus>
-                            Close
-                          </Button>
-                        </DialogActions>
-                      </Dialog>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </Grid>
+        position: 'absolute',
+        backgroundColor: '#132F4C',
+        width: '100%',
+        paddingTop: '30px',
+        overflow: 'hidden',
+        minHeight: '150px',
+      }}>
+        <Container maxWidth="xl">
+          <Box>
+            <Grid
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+              style={{
+                color: 'white',
+              }}>
+              <Grid item lg={4} xs={12} style={{
+                marginBottom: '30px',
+              }}>
+                <Grid item xs={12}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  <Typography variant="h6" gutterBottom component="div">
+                    <strong>BuyersCart</strong>
+                  </Typography>
+                </Grid>
+                <Grid item xs={12}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                  style={{
+                    marginTop: '10px',
+                  }}>
+                  <Link onClick={handleClickOpen} style={{
+                    textDecorationLine: 'none',
+                    color: '#7b88a1',
+                  }}>
+                    <Typography variant="subtitle1" gutterBottom component="div" style={{
+                      cursor: 'pointer',
+                    }}>
+                      About us
+                    </Typography>
+                  </Link>
+                  <Dialog
+                    open={open}
+                    onClose={handleClose}
+                    aria-labelledby="alert-dialog-title"
+                    aria-describedby="alert-dialog-description"
+                  >
+                    <DialogTitle id="alert-dialog-title">
+                      {"About Us"}
+                    </DialogTitle>
+                    <DialogContent>
+                      <DialogContentText id="alert-dialog-description">
+                        BuyersCart is a place to buy products directly from rural manufacturers
+                      </DialogContentText>
+                    </DialogContent>
+                    <DialogActions>
+                      <Button onClick={handleClose}>
+                        Close
+                      </Button>
+                    </DialogActions>
+                  </Dialog>
+                </Grid>
+              </Grid>
 
-            <Grid>
-              <h5 className='text-light'>Contact</h5>
-              <br />
-              <ul className="widget-list widget-light">
-                <li className="widget-list-item">
-                  <p className="widget-list-link" style={{ display: 'inline' }}>Call: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:+91 7868914689">
-                    <Tooltip title="7868914689" placement="top">
-                      <i><CallIcon /></i>
-                    </Tooltip>
-                  </a>
-                  {<a className="btn-social bs-light bs-twitter me-2 mb-2" href="tel:+91 6383183062">
-                    <Tooltip title="6383183062" placement="top">
-                      <i><CallIcon /></i>
-                    </Tooltip>
-                  </a>}
-                </li>
-                <li>
-                  <p className="widget-list-link" style={{ display: 'inline' }}>Whatsapp:&nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/+91 7868914689" target="_blank">
-                    <Tooltip title="7868914689" placement="top">
-                      <i><WhatsAppIcon /></i>
-                    </Tooltip>
+              <Grid item lg={4} xs={12} style={{
+                marginBottom: '30px'
+              }}>
+                <Grid item xs={12}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  <Typography variant="h6" gutterBottom component="div">
+                    <strong>Contact</strong>
+                  </Typography>
+                </Grid>
+                <Grid item xs={12}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                  style={{
+                    marginTop: '10px',
+                  }}>
 
-                  </a>
-                  {<a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://wa.me/+91 6383183062" target="_blank">
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href="tel:+916383183062"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
                     <Tooltip title="6383183062" placement="top">
-                      <i><WhatsAppIcon /></i>
+                      <CallIcon />
                     </Tooltip>
-                  </a>}
-                </li>
-                <li>
-                  <p className="widget-list-link" style={{ display: 'inline' }}>Mail: &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;&nbsp;</p>
-                  <a className="btn-social bs-light bs-twitter me-2 mb-2" href="mailto:buyerscartinfo@gmail.com">
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href="https://wa.me/+916383183062"
+                    target="_blank"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
+                    <Tooltip title="6383183062" placement="top">
+                      <WhatsAppIcon />
+                    </Tooltip>
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href="mailto:buyerscartinfo@gmail.com"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
                     <Tooltip title="buyerscartinfo@gmail.com" placement="top">
-                      <i><EmailOutlinedIcon /></i>
+                      <EmailOutlinedIcon />
                     </Tooltip>
-                  </a>
-                </li>
-              </ul>
-            </Grid>
+                  </IconButton>
 
-            <Grid>
-              <h5 className='text-light'>Follow us</h5>
-              <br />
-              <a className="btn-social bs-light bs-twitter me-2 mb-2" href="https://twitter.com/Buyers_cart" target="_blank">
-                <i><TwitterIcon /></i>
-              </a>
-              <a className="btn-social bs-light bs-facebook me-2 mb-2" href="https://www.facebook.com/buyerscartshoppy-103829758922483/" target="_blank">
-                <i><FacebookIcon /></i>
-              </a>
-              <a className="btn-social bs-light bs-instagram me-2 mb-2" href="https://instagram.com/buyerscart_shoppy/" target="_blank">
-                <i><InstagramIcon /></i>
-              </a>
-              <a className="btn-social bs-light bs-youtube me-2 mb-2" href="" target="_blank">
-                <i><YouTubeIcon /></i>
-              </a>
+                </Grid>
+              </Grid>
+
+              <Grid item lg={4} xs={12} style={{
+                marginBottom: '30px'
+              }}>
+                <Grid item xs={12}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  <Typography variant="h6" gutterBottom component="div">
+                    <strong>Follow us</strong>
+                  </Typography>
+                </Grid>
+                <Grid item xs={12}
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                  style={{
+                    marginTop: '10px',
+                  }}>
+
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href='https://twitter.com/Buyers_cart'
+                    target="_blank"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
+                    <TwitterIcon />
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href='https://www.facebook.com/buyerscartshoppy-103829758922483/'
+                    target="_blank"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
+                    <FacebookIcon />
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href="https://instagram.com/buyerscart_shoppy/"
+                    target="_blank"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
+                    <InstagramIcon />
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    edge="start"
+                    color="inherit"
+                    href=""
+                    target="_blank"
+                    style={{
+                      borderRadius: '7px',
+                      color: '#7b88a1',
+                      height: '35px',
+                      width: '35px',
+                      margin: '0px 5px',
+                    }}
+                  >
+                    <YouTubeIcon />
+                  </IconButton>
+
+                </Grid>
+              </Grid>
+
             </Grid>
-            <Grid item xs={12}>
-              <br />
-            </Grid>
-          </Grid>
-        </div>
+          </Box>
+        </Container>
       </div>
     </>
-  );
+  )
 }

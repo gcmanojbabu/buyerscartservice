@@ -1,26 +1,21 @@
-import React, { useEffect, useState } from "react";
-// import Background from "assets/img/intro/intro-hero.jpg";
-// import slide01 from "assets/img/grocery/slider/slide01.jpg";
-// import slide02 from "assets/img/grocery/slider/slide02.jpg";
-// import steps01 from "assets/img/grocery/steps/01.png";
-// import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
-// import product02 from "assets/img/products/PhotoEngarvedKeychain01/02.jpg";
-// import product03 from "assets/img/products/PhotoEngarvedKeychain01/03.jpg";
-// import product04 from "assets/img/products/PhotoEngarvedKeychain01/04.jpg";
-import { Row, Col, Form } from "react-bootstrap";
-import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, Button, Chip, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Grid, Snackbar, Stack, TextField, Typography } from "@mui/material";
-import axios from "axios";
-import { isExpired, decodeToken } from "react-jwt";
-import { SnackbarProvider, useSnackbar } from 'notistack';
-import moment from "moment";
-import PersonIcon from '@mui/icons-material/Person';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { getUserId } from "helpers/handleAuthToken";
-import httpClient from "helpers/http-common";
-import ArrowBackIosNewOutlinedIcon from '@mui/icons-material/ArrowBackIosNewOutlined';
-import placeholderImage from "assets/img/products/productPlaceholder.jpg";
+import { Box, Card, CardContent, CardMedia, Container, FormControl, IconButton, Grid, InputLabel, MenuItem, Select, Skeleton, Typography, Chip, Button, Accordion, AccordionSummary, AccordionDetails, TableContainer, Table, TableHead, TableRow, TableCell, TableBody, Collapse, DialogActions, DialogContentText, DialogContent, DialogTitle, Dialog } from '@mui/material'
+import React, { useEffect, useState } from 'react'
+import { getUserId } from '../../helpers/handleAuthToken';
+import httpClient from '../../helpers/http-common';
+import { Link } from "react-router-dom";
+import placeholderImage from "./../../assets/img/products/productPlaceholder.jpg";
+import emptyOrderBackground from './../../assets/img/background/emptyOrder.svg'
+import './OrdersScreen.css'
+import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import ArrowForwardIosRoundedIcon from '@mui/icons-material/ArrowForwardIosRounded';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import Paper from '@mui/material/Paper';
+import KeyboardArrowUpRoundedIcon from '@mui/icons-material/KeyboardArrowUpRounded';
+import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
+import KeyboardArrowRightRoundedIcon from '@mui/icons-material/KeyboardArrowRightRounded';
+import moment from 'moment';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
 export default function OrdersScreen(props) {
   const [orderDetails, setOrderDetails] = useState([{
@@ -28,8 +23,8 @@ export default function OrdersScreen(props) {
     OrderItems: []
   }])
 
+  const [openDialogue, setOpenDialogue] = useState(false)
   const [index, setIndex] = useState(1)
-  const [openDialog, setOpenDialog] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -51,213 +46,824 @@ export default function OrdersScreen(props) {
 
   }, []);
 
-  const handleBack = () => {
-    props.history.goBack()
-  }
-
-  const handleOrderClick = (index) => {
-    console.log('inside handleOrderClick')
+  const handleDialogueOpen = (index) => {
     setIndex(index)
-    setOpenDialog(true);
-  }
-
-  const handleDialogClose = () => {
-    setOpenDialog(false);
+    setOpenDialogue(true);
   };
 
-  const handleDialogOpen = () => {
-    setOpenDialog(true);
+  const handleDialogueClose = () => {
+    setOpenDialogue(false);
+  };
+
+  const copyToClipBoard = (textToCopy) => {
+    console.log('inside copyToClipBoard')
+    navigator.clipboard.writeText(textToCopy);
   };
 
   return (
     <>
-      <main className="page-wrapper" style={{ minHeight: '65vh' }}>
-        {/* <!-- Page Title--> */}
-        <div className="page-title-overlap bg-dark pt-4">
-          <div className="container d-lg-flex justify-content-between py-2 py-lg-3">
-            {/* <div className="order-lg-2 mb-3 mb-lg-0 pt-lg-2">
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb breadcrumb-light flex-lg-nowrap justify-content-center justify-content-lg-start" style={{ backgroundColor: "unset" }}>
-                  <li className="breadcrumb-item">
-                    <Link className="text-nowrap" to="/">
-                      <i className="ci-home"></i>Home
-                    </Link>
-                  </li>
-                  <li className="breadcrumb-item">
-                    <Link className="text-nowrap" to="/cart">
-                      Cart
-                    </Link>
-                  </li>
-                  <li className="breadcrumb-item text-nowrap active" aria-current="page">
-                    Orders
-                  </li>
-                </ol>
-              </nav>
-            </div> */}
-            <div className="order-lg-1 pe-lg-4 text-center text-lg-start">
-              <h1 className="h3 text-light mb-0">Orders</h1>
-            </div>
-          </div>
-        </div>
+      <div style={{ minHeight: '79vh' }}>
 
-        <div className="container pb-5 mb-2 mb-md-4">
-          <div className="row">
-            <section className="col-lg-12">
-              {/* <!-- Orders list--> */}
-              <div className="d-flex justify-content-between align-items-center pt-3 pb-4 pb-sm-5 mt-1">
-                <h2 className="h6 text-light mb-0">Details</h2>
-                <Link className="btn btn-outline-primary btn-sm ps-2" style={{ color: '#FFFFFF' }}
-                  to={''} onClick={handleBack}>
-                  <ArrowBackIosNewOutlinedIcon style={{ width: '1rem', height: '1rem' }} />&nbsp;Back
-                </Link>
-              </div>
-              <div className="table-responsive fs-md mb-4">
-                {!orderDetails.length && <>
-                  <br />
-                  <br />
-                  <Typography variant="h3" style={{
-                  }}>
-                    Order is empty!
-                  </Typography>
-                </>}
-                {orderDetails.length !== 0 && orderDetails[0]?.orderDetails?.createdAt ? <>
-                  <table className="table table-hover mb-0">
-                    <thead>
-                      <tr>
-                        <th>Order #</th>
-                        <th>Date Purchased</th>
-                        <th>Tracking ID</th>
-                        <th>Tracking link</th>
-                        <th>Status</th>
-                        <th>Total</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {orderDetails.map((element, index) => {
-                        return <tr key={index} onClick={() => { handleOrderClick(index) }}>
-                          <td className="py-3">{index + 1}</td>
-                          <td className="py-3">{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}</td>
-                          <td className="py-3">{element?.orderDetails?.tracking?.trackingId || '--'}</td>
-                          {/* <td className="py-3"><Link to={element?.orderDetails?.tracking?.trackingUrl} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}</Link></td> */}
-                          <td className="py-3">
-                            <Link to={element?.orderDetails?.tracking?.trackingUrl || ''} target="_blank">{element?.orderDetails?.tracking?.trackingUrl}
-                            </Link>
-                          </td>
-                          {/* <td className="py-3"><span className="badge bg-info m-0">{element?.orderDetails?.status}</span></td> */}
-                          <td className="py-3"><Chip color="info" size="small" label={element?.orderDetails?.status} /></td>
-
-                          <td className="py-3">₹ {element?.orderDetails?.amount?.total}</td>
-
-                          {/* {index >= 0 && orderDetails[index] && (
-                          <td className="modal fade" id={'order-details' + index} onClick={() => { }}>
-                            <div className="modal-dialog modal-lg modal-dialog-scrollable">
-                              <div className="modal-content">
-                                <div className="modal-header">
-                                  <h5 className="modal-title">Order Id - {orderDetails[index].orderDetails.orderId}</h5>
-                                  <button className="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div className="modal-body pb-0">
-                                  {orderDetails[index].OrderItems.map((OrderItemsElement, index2) => {
-                                    return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2}>
-                                      <div className="d-sm-flex text-center text-sm-start"><a className="d-inline-block flex-shrink-0 mx-auto" href="#" style={{ width: '10rem' }}><img src={product01} alt="Product" /></a>
-                                        <div className="ps-sm-4 pt-2">
-                                          <h3 className="product-title fs-base mb-2"><a href="#">{OrderItemsElement.productId}</a></h3>
-                                          <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
-                                        </div>
-                                      </div>
-                                      <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                                        <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
-                                      </div>
-                                      <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                                        <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
-                                      </div>
-                                    </div>
-                                  })}
-                                </div>
-                                <div className="modal-footer flex-wrap justify-content-between bg-secondary fs-md">
-                                  <div className="px-2 py-1"><span className="text-muted">Subtotal:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.subtotal}</span></div>
-                                  <div className="px-2 py-1"><span className="text-muted">Delivery Fee:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.deliveryFee}</span></div>
-                                  <div className="px-2 py-1"><span className="text-muted">Misc:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.misc}</span></div>
-                                  <div className="px-2 py-1"><span className="text-muted">Total:&nbsp;</span><span>₹ {orderDetails[index]?.orderDetails?.amount?.total}</span></div>
-                                </div>
-                              </div>
-                            </div>
-                          </td>
-                        )} */}
-                        </tr>
-                      })}
-                    </tbody>
-                  </table>
-                </> : ''}
-              </div>
-              <div>
-                <Dialog
-                  open={openDialog}
-                  onClose={handleDialogClose}
-                  aria-labelledby="alert-dialog-title"
-                  aria-describedby="alert-dialog-description"
-                  fullWidth={true}
-                  maxWidth='md'
+        <Box style={{
+          marginBottom: '50px',
+        }}>
+          <Container maxWidth='md' style={{
+            paddingLeft: '0',
+            paddingRight: '0',
+          }}>
+            {!orderDetails.length &&
+              <>
+                <Grid
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
                 >
-                  <DialogTitle id="alert-dialog-title">
-                    order Id - {orderDetails[index]?.orderDetails?.orderId}
-                  </DialogTitle>
-                  <hr />
-                  <DialogContent style={{ padding: '0' }}>
-                    <div className="modal-body pb-0" style={{ paddingTop: '0' }}>
-                      {orderDetails[index]?.OrderItems?.map((OrderItemsElement, index2) => {
-                        return <div className="d-sm-flex justify-content-between my-4 pb-3 pb-sm-2 border-bottom" key={index2} >
-                          <div className="d-sm-flex text-center text-sm-start">
-                            <Link className="d-inline-block flex-shrink-0 mx-auto" to={"/product/" + OrderItemsElement.productId} style={{ width: '10rem' }}>
-                              <img src={OrderItemsElement?.media[0]?.path} onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)} alt="Product" />
-                            </Link>
-                            <div className="ps-sm-4 pt-2">
-                              <h3 className="product-title fs-base mb-2"><Link to={"/product/" + OrderItemsElement.productId}>{OrderItemsElement.name}</Link></h3>
-                              <div className="fs-lg text-accent pt-2">₹ {OrderItemsElement.productPrice}</div>
-                            </div>
-                          </div>
-                          <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                            <div className="text-muted mb-2">Quantity:</div>{OrderItemsElement.quantity}
-                          </div>
-                          <div className="pt-2 ps-sm-3 mx-auto mx-sm-0 text-center">
-                            <div className="text-muted mb-2">Subtotal</div>₹ {Number(OrderItemsElement.productPrice) * Number(OrderItemsElement.quantity)}
-                          </div>
-                        </div>
-                      })}
-                    </div>
-                  </DialogContent>
-                  <DialogActions id="alert-dialog-title">
+                  <Grid item xs={12}>
+                    <CardMedia
+                      component="img"
+                      sx={{ width: 200 }}
+                      onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                      image={emptyOrderBackground}
+                      alt="no results"
+                      style={{
+                        marginLeft: 'auto',
+                        marginRight: 'auto',
+                        marginTop: '10%',
+                        marginBottom: '30px',
+                      }}
+                    />
+                  </Grid>
+                  <Grid item xs={12}
+                    container
+                    direction="row"
+                    justifyContent="center"
+                    alignItems="center"
+                  >
+                    <Typography variant="h5" component="p" style={{
+                      color: '#2E3440',
+                      marginLeft: 'auto',
+                      marginRight: 'auto',
+                    }}>
+                      Oops! No order found
+                    </Typography>
+                  </Grid>
+                </Grid>
+              </>}
+            {orderDetails.length ?
+              <>
+                < Typography variant="h5" component="div" style={{
+                  padding: '25px',
+                  color: '#2E3440',
+                  fontWeight: 'bold',
+                }}>
+                  Orders
+                </Typography>
+                {orderDetails.map((element, index) => {
+                  return <Box key={index}>
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-evenly"
+                      justifyContent="flex-start"
                       alignItems="center"
                     >
-                      <Grid style={{ padding: '0 3px' }}>
-                        <p className="text-muted" style={{ display: 'inline' }}>Subtotal:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.subtotal}
-                      </Grid>
-                      <Grid style={{ padding: '0 3px' }}>
-                        <p className="text-muted" style={{ display: 'inline' }}>Delivery Fee:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.deliveryFee}
-                      </Grid>
-                      <Grid style={{ padding: '0 3px' }}>
-                        <p className="text-muted" style={{ display: 'inline' }}>Misc:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.misc}
-                      </Grid>
-                      <Grid style={{ padding: '0 3px' }}>
-                        <p className="text-muted" style={{ display: 'inline' }}>Total:</p> ₹ {orderDetails[index]?.orderDetails?.amount?.total}
-                      </Grid>
+
+                      {/* main card */}
+                      {orderDetails.length !== 0 && orderDetails[0]?.orderDetails?.createdAt ?
+                        <>
+                          <Box style={{
+                            width: '100%',
+                            border: '1px solid #E7EBF0',
+                            borderRadius: '15px',
+                            margin: '10px',
+                            marginBottom: '20px',
+                          }}>
+                            {/* for desktop */}
+                            <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "none", md: "none", lg: "inline" } }}>
+                              <Grid
+                                container
+                                direction="row"
+                                justifyContent="center"
+                                alignItems="center"
+                              >
+
+                                <Grid item xs={12}
+                                  container
+                                  direction="row"
+                                  justifyContent="space-between"
+                                  alignItems="center"
+                                  style={{
+                                    margin: '10px',
+                                  }}
+                                >
+                                  <div>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#4C566A',
+                                    }}>
+                                      Date Purchased:
+                                    </Typography>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#2E3440',
+                                    }}>
+                                      &nbsp;{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}
+                                    </Typography>
+                                  </div>
+
+                                  <div>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#4C566A',
+                                    }}>
+                                      Status:
+                                    </Typography>
+                                    &nbsp;&nbsp;
+                                    {element?.orderDetails?.status === 'DELIVERED' ?
+                                      <Chip label={element?.orderDetails?.status.charAt(0).toUpperCase() + element?.orderDetails?.status.slice(1).toLowerCase()} color="primary" variant="outlined" style={{
+                                        height: '24px',
+                                        fontSize: '10px',
+                                        fontWeight: '700',
+                                        border: '1px solid #21cc66',
+                                        backgroundColor: '#21cc661a',
+                                        color: '#178d46',
+                                      }} /> : ''}
+                                    {element?.orderDetails?.status === 'CANCELLED' ?
+                                      <Chip label={element?.orderDetails?.status.charAt(0).toUpperCase() + element?.orderDetails?.status.slice(1).toLowerCase()} color="primary" variant="outlined" style={{
+                                        height: '24px',
+                                        fontSize: '10px',
+                                        fontWeight: '700',
+                                        border: '1px solid #ff505f',
+                                        backgroundColor: '#ff505f1a',
+                                        color: '#eb0014',
+                                      }} /> : ''}
+                                    {element?.orderDetails?.status !== 'DELIVERED' && element?.orderDetails?.status !== 'CANCELLED' ?
+                                      <Chip label={element?.orderDetails?.status.charAt(0).toUpperCase() + element?.orderDetails?.status.slice(1).toLowerCase()} color="primary" variant="outlined" style={{
+                                        height: '24px',
+                                        fontSize: '10px',
+                                        fontWeight: '700',
+                                        border: '1px solid #007fff',
+                                        backgroundColor: '#007fff1a',
+                                        color: '#0072e5',
+                                      }} /> : ''}
+                                  </div>
+
+                                  <div>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#4C566A',
+                                    }}>
+                                      Total:
+                                    </Typography>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#2E3440',
+                                    }}>
+                                      &nbsp;₹ {element?.orderDetails?.amount?.total}
+                                    </Typography>
+                                  </div>
+
+                                  <Button
+                                    endIcon={
+                                      <KeyboardArrowRightRoundedIcon />}
+                                    variant=""
+                                    onClick={() => { handleDialogueOpen(index) }}
+                                    style={{
+                                      borderRadius: '15px',
+                                      textTransform: 'none',
+                                      fontWeight: '800',
+                                      margin: '0px',
+                                    }}>
+                                    More Details
+                                  </Button>
+
+                                </Grid>
+
+                                <Grid item xs={12} style={{
+                                  marginTop: '10px',
+                                }}>
+                                  {element?.OrderItems?.map((element, index) => (
+                                    <Box key={index} style={{
+                                      width: '100%',
+                                    }}>
+                                      <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "none", md: "none", lg: "inline" } }}>
+                                        <Grid item lg={12} md={12} xs={12} key={Math.random()}>
+                                          <Card className='productCard' sx={{ display: 'flex' }} style={{
+                                            border: '1px solid #E7EBF0',
+                                            borderRadius: '15px',
+                                            boxShadow: 'none',
+                                            marginBottom: '10px',
+                                            marginRight: '1%',
+                                            marginLeft: '1%',
+                                          }}>
+                                            <Link to={"/product/" + element.productId} style={{
+                                              textDecoration: 'none',
+                                              transition: 'color 0.25s ease-in-out',
+                                              display: 'inline',
+                                              marginTop: 'auto',
+                                              marginBottom: 'auto',
+                                            }}>
+                                              {element?.media && <CardMedia
+                                                className='productCardMedia'
+                                                component="img"
+                                                sx={{ maxWidth: 150 }}
+                                                onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                                                image={element?.media[0]?.path}
+                                                alt="product"
+                                                style={{
+                                                  borderRadius: '15px',
+                                                }}
+                                              />}
+                                            </Link>
+
+                                            <Grid
+                                              container
+                                              direction="row"
+                                              justifyContent="center"
+                                            // alignItems="center"
+                                            >
+
+                                              <Grid item xs={12} md={12} lg={9}>
+                                                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                                                  <CardContent sx={{ flex: '1 0 auto' }} style={{
+                                                    padding: '10px',
+                                                  }}>
+                                                    <Link to={"/product/" + 'element.productId'} style={{
+                                                      textDecoration: 'none',
+                                                      color: '#2E3440',
+                                                      marginBottom: '10px !important',
+                                                      paddingnBottom: '10px !important',
+                                                      transition: 'color 0.25s ease-in-out',
+                                                    }}>
+                                                      <Typography className='productCardName' variant="" component='p' style={{
+                                                        marginBottom: '10px !important',
+                                                      }}>
+                                                        {element.name}
+                                                      </Typography>
+
+                                                      {/* <div style={{
+                                                        display: 'inline',
+                                                        marginTop: '10px !important',
+                                                      }}>
+                                                        <Typography variant="" component="p" style={{
+                                                          marginBottom: '10px !important',
+                                                          color: '#4C566A',
+                                                          display: 'inline',
+                                                        }}>
+                                                          Variation:
+                                                        </Typography>
+                                                        {element.variation &&
+                                                          <>
+                                                            {element.variation.map((cartElement, index) => (
+                                                              <Typography variant="" key={index} component="p" style={{
+                                                                color: '#2E3440',
+                                                                display: 'inline',
+                                                              }}>
+                                                                {element.productId === cartElement.productId &&
+                                                                  <>
+                                                                    &nbsp; {cartElement.displayName}
+                                                                  </>}
+                                                              </Typography>
+                                                            ))}
+                                                          </>}
+                                                      </div> */}
+                                                      <Typography variant="h6" style={{
+                                                        marginTop: '10px',
+                                                        paddingBottom: '0px',
+                                                        color: '#007fff',
+                                                      }}>
+                                                        ₹ {element.productPrice}
+                                                      </Typography>
+
+                                                    </Link>
+                                                  </CardContent>
+                                                </Box>
+                                              </Grid>
+
+                                              <Grid item xs={3}
+                                                container
+                                                direction="column"
+                                                // direction="row"
+                                                justifyContent="space-evenly"
+                                                alignItems="center"
+                                              >
+                                                <Box sx={{ display: 'flex', flexDirection: 'column' }} style={{
+                                                  display: 'inline',
+                                                  // border: '1px solid #D8DEE9',
+                                                  // backgroundColor: '#ECEFF4', 
+                                                  // borderRadius: '15px',
+                                                }}>
+                                                  <Typography variant="" component="p" style={{
+                                                    marginBottom: '10px !important',
+                                                    color: '#4C566A',
+                                                    display: 'inline',
+                                                  }}>
+                                                    Quantity:
+                                                  </Typography>
+                                                  <Typography variant="" component="p" style={{
+                                                    color: '#2E3440',
+                                                    display: 'inline',
+                                                  }}>
+                                                    &nbsp;{element.quantity}
+                                                  </Typography>
+                                                </Box>
+
+                                              </Grid>
+                                            </Grid>
+                                          </Card>
+                                        </Grid>
+                                      </Box>
+                                    </Box>
+                                  ))}
+
+                                </Grid>
+                              </Grid>
+                            </Box>
+
+                            {/* for mobile */}
+                            <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "inline", md: "inline", lg: "none" } }}>
+                              <Grid
+                                container
+                                direction="row"
+                                justifyContent="center"
+                                alignItems="center"
+                              >
+
+                                <Grid item xs={12}
+                                  container
+                                  direction="column"
+                                  justifyContent="center"
+                                  alignItems="flex-start"
+                                  style={{
+                                    margin: '10px',
+                                  }}
+                                >
+                                  <div>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#4C566A',
+                                    }}>
+                                      Date Purchased:
+                                    </Typography>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#2E3440',
+                                    }}>
+                                      &nbsp;{moment(element?.orderDetails?.createdAt).format('DD MMM YYYY, h:mm a')}
+                                    </Typography>
+                                  </div>
+
+                                  <div>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#4C566A',
+                                    }}>
+                                      Status:
+                                    </Typography>
+                                    &nbsp;&nbsp;
+                                    {element?.orderDetails?.status === 'DELIVERED' ?
+                                      <Chip label={element?.orderDetails?.status.charAt(0).toUpperCase() + element?.orderDetails?.status.slice(1).toLowerCase()} color="primary" variant="outlined" style={{
+                                        height: '24px',
+                                        fontSize: '10px',
+                                        fontWeight: '700',
+                                        border: '1px solid #21cc66',
+                                        backgroundColor: '#21cc661a',
+                                        color: '#178d46',
+                                      }} /> : ''}
+                                    {element?.orderDetails?.status === 'CANCELLED' ?
+                                      <Chip label={element?.orderDetails?.status.charAt(0).toUpperCase() + element?.orderDetails?.status.slice(1).toLowerCase()} color="primary" variant="outlined" style={{
+                                        height: '24px',
+                                        fontSize: '10px',
+                                        fontWeight: '700',
+                                        border: '1px solid #ff505f',
+                                        backgroundColor: '#ff505f1a',
+                                        color: '#eb0014',
+                                      }} /> : ''}
+                                    {element?.orderDetails?.status !== 'DELIVERED' && element?.orderDetails?.status !== 'CANCELLED' ?
+                                      <Chip label={element?.orderDetails?.status.charAt(0).toUpperCase() + element?.orderDetails?.status.slice(1).toLowerCase()} color="primary" variant="outlined" style={{
+                                        height: '24px',
+                                        fontSize: '10px',
+                                        fontWeight: '700',
+                                        border: '1px solid #007fff',
+                                        backgroundColor: '#007fff1a',
+                                        color: '#0072e5',
+                                      }} /> : ''}
+                                  </div>
+
+                                  <div>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#4C566A',
+                                    }}>
+                                      Total:
+                                    </Typography>
+                                    <Typography variant="subtitle1" style={{
+                                      display: 'inline',
+                                      color: '#2E3440',
+                                    }}>
+                                      &nbsp;₹ {element?.orderDetails?.amount?.total}
+                                    </Typography>
+                                  </div>
+
+                                  <Button
+                                    endIcon={
+                                      <KeyboardArrowRightRoundedIcon />}
+                                    variant=""
+                                    onClick={() => { handleDialogueOpen(index) }}
+                                    style={{
+                                      borderRadius: '15px',
+                                      textTransform: 'none',
+                                      fontWeight: '800',
+                                      margin: '0px',
+                                      padding: '0px',
+                                      borderRadius: '0px !important'
+                                    }}>
+                                    More Details
+                                  </Button>
+
+                                </Grid>
+
+                                <Grid item xs={12} style={{
+                                  marginTop: '10px',
+                                }}>
+                                  {element?.OrderItems?.map((element, index) => (
+                                    <Box key={index} style={{
+                                      width: '100%',
+                                    }}>
+                                      <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "inline", md: "inline", lg: "none" } }}>
+                                        <Grid item lg={12} md={12} xs={12} key={Math.random()}>
+                                          <Card className='productCard' sx={{ display: 'flex' }} style={{
+                                            border: '1px solid #E7EBF0',
+                                            borderRadius: '15px',
+                                            boxShadow: 'none',
+                                            marginBottom: '10px',
+                                            marginRight: '1%',
+                                            marginLeft: '1%',
+                                          }}>
+                                            <Link to={"/product/" + element.productId} style={{
+                                              textDecoration: 'none',
+                                              transition: 'color 0.25s ease-in-out',
+                                              display: 'inline',
+                                              marginTop: 'auto',
+                                              marginBottom: 'auto',
+                                            }}>
+                                              {element?.media && <CardMedia
+                                                className='productCardMedia'
+                                                component="img"
+                                                sx={{ maxWidth: 150 }}
+                                                onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                                                image={element?.media[0]?.path}
+                                                alt="product"
+                                                style={{
+                                                  borderRadius: '15px',
+                                                }}
+                                              />}
+                                            </Link>
+
+                                            <Grid
+                                              container
+                                              direction="row"
+                                              justifyContent="center"
+                                            // alignItems="center"
+                                            >
+
+                                              <Grid item xs={12} md={12} lg={9}>
+                                                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                                                  <CardContent sx={{ flex: '1 0 auto' }} style={{
+                                                    padding: '10px',
+                                                  }}>
+                                                    <Link to={"/product/" + 'element.productId'} style={{
+                                                      textDecoration: 'none',
+                                                      color: '#2E3440',
+                                                      marginBottom: '10px !important',
+                                                      paddingnBottom: '10px !important',
+                                                      transition: 'color 0.25s ease-in-out',
+                                                    }}>
+                                                      <Typography className='productCardName' variant="" component='p' style={{
+                                                        marginBottom: '10px !important',
+                                                      }}>
+                                                        {element.name}
+                                                      </Typography>
+
+                                                      {/* <div style={{
+                                                        display: 'inline',
+                                                        marginTop: '10px !important',
+                                                      }}>
+                                                        <Typography variant="" component="p" style={{
+                                                          marginBottom: '10px !important',
+                                                          color: '#4C566A',
+                                                          display: 'inline',
+                                                        }}>
+                                                          Variation:
+                                                        </Typography>
+                                                        {element.variation &&
+                                                          <>
+                                                            {element.variation.map((cartElement, index) => (
+                                                              <Typography variant="" key={index} component="p" style={{
+                                                                color: '#2E3440',
+                                                                display: 'inline',
+                                                              }}>
+                                                                {element.productId === cartElement.productId &&
+                                                                  <>
+                                                                    &nbsp; {cartElement.displayName}
+                                                                  </>}
+                                                              </Typography>
+                                                            ))}
+                                                          </>}
+                                                      </div> */}
+                                                      <Typography variant="h6" style={{
+                                                        marginTop: '10px',
+                                                        paddingBottom: '0px',
+                                                        color: '#007fff',
+                                                      }}>
+                                                        ₹ {element.productPrice}
+                                                      </Typography>
+                                                      <Typography variant="" component="p" style={{
+                                                        marginBottom: '10px !important',
+                                                        color: '#4C566A',
+                                                        display: 'inline',
+                                                      }}>
+                                                        Quantity:
+                                                      </Typography>
+                                                      <Typography variant="" component="p" style={{
+                                                        color: '#2E3440',
+                                                        display: 'inline',
+                                                      }}>
+                                                        &nbsp;{element.quantity}
+                                                      </Typography>
+
+                                                    </Link>
+                                                  </CardContent>
+                                                </Box>
+                                              </Grid>
+
+                                            </Grid>
+                                          </Card>
+                                        </Grid>
+                                      </Box>
+                                    </Box>
+                                  ))}
+
+                                </Grid>
+                              </Grid>
+                            </Box>
+
+
+                          </Box>
+
+
+                        </>
+                        :
+                        <>
+                          {[0, 1, 2, 3, 4, 5].map(i => (
+                            <Grid item lg={12} md={12} xs={12} key={i}>
+                              <Card className='productCard' sx={{ display: 'flex' }} style={{
+                                border: '1px solid #E7EBF0',
+                                borderRadius: '10px',
+                                boxShadow: 'none',
+                                marginBottom: '10px',
+                                marginRight: '1%',
+                                marginLeft: '1%',
+                              }}>
+                                <Skeleton variant="rectangular" width={150} height={150} />
+                                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                                  <CardContent sx={{ flex: '1 0 auto' }} style={{
+                                    padding: '10px',
+                                  }}>
+                                    <Skeleton variant="text" style={{
+                                      // paddingRight: '200px',
+                                    }} />
+                                    <Skeleton />
+                                    <Skeleton />
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                    <Skeleton variant="text" style={{
+                                      width: '50px',
+                                    }} />
+                                  </CardContent>
+                                </Box>
+                              </Card>
+                            </Grid>
+                          ))}
+                        </>
+                      }
+
                     </Grid>
-                  </DialogActions>
-                  <DialogActions>
-                    <Button variant="outlined" onClick={handleDialogClose} autoFocus>
-                      Close
-                    </Button>
-                  </DialogActions>
-                </Dialog>
-              </div>
-            </section>
-          </div>
-        </div >
-      </main >
+                  </Box>
+                })}
+              </> : ''}
+
+            <Dialog
+              fullWidth
+              open={openDialogue}
+              onClose={handleDialogueClose}
+              aria-labelledby="alert-dialog-title"
+              aria-describedby="alert-dialog-description"
+            >
+              <DialogTitle id="alert-dialog-title">
+                {"Order Id: "} {orderDetails[index]?.orderDetails?.orderId}
+              </DialogTitle>
+
+              <DialogContent>
+                <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                  <Grid
+                    container
+                    direction="row"
+                    justifyContent="center"
+                    alignItems="center"
+                  >
+
+                    <Grid item xs={12}
+                      container
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                    >
+
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Tracking ID:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp; {orderDetails[index]?.orderDetails?.tracking?.trackingId} &nbsp;
+                        </Typography>
+                        <IconButton
+                          color="inherit"
+                          onClick={() => { copyToClipBoard(orderDetails[index]?.orderDetails?.tracking?.trackingId) }}
+                          style={{
+                            borderRadius: '7px',
+                            color: '#7b88a1',
+                            height: '35px',
+                            width: '35px',
+                            margin: '0px 5px 0px 0px',
+                          }}
+                        >
+                          <ContentCopyIcon />
+                        </IconButton>
+                        <Button
+                          href={orderDetails[index]?.orderDetails?.tracking?.trackingUrl}
+                          target="_blank"
+                          style={{
+                            borderRadius: '15px',
+                            textTransform: 'none',
+                            fontWeight: '800',
+                            margin: '0px',
+                          }}>
+                          <u>Track</u>
+                        </Button>
+                      </div>
+                    </Grid>
+
+                    <Grid item xs={12}
+                      container
+                      direction="column"
+                      justifyContent="center"
+                      alignItems="flex-start"
+                    >
+
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                        }}>
+                          Address:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                        }}>
+                          {orderDetails[index]?.orderDetails?.orderInfo?.name}
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                        }}>
+                          {orderDetails[index]?.orderDetails?.orderInfo?.phoneNumber}
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                        }}>
+                          {orderDetails[index]?.orderDetails?.orderInfo?.shippingAddress}
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                        }}>
+                          {orderDetails[index]?.orderDetails?.orderInfo?.city}
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                        }}>
+                          {orderDetails[index]?.orderDetails?.orderInfo?.zipcode}
+                        </Typography>
+                      </div>
+                    </Grid>
+
+                    <Grid item xs={12}
+                      container
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                    >
+
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Subtotal:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {orderDetails[index]?.orderDetails?.amount?.subtotal}
+                        </Typography>
+                      </div>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Delivery Fee:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {orderDetails[index]?.orderDetails?.amount?.deliveryFee}
+                        </Typography>
+                      </div>
+                      <div style={{
+                        marginBottom: '10px',
+                      }}>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Misc:
+                        </Typography>
+                        <Typography variant='subtitle1' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {orderDetails[index]?.orderDetails?.amount?.misc}
+                        </Typography>
+                      </div>
+                    </Grid>
+
+                    <Grid item xs={12}
+                      container
+                      direction="row"
+                      justifyContent="space-between"
+                      alignItems="center"
+                    >
+                      <div>
+                        <Typography variant='h5' component="div" style={{
+                          color: '#4C566A',
+                          fontWeight: 'bold',
+                          display: 'inline',
+                        }}>
+                          Total:
+                        </Typography>
+                        <Typography variant='h5' component="div" style={{
+                          color: '#2E3440',
+                          display: 'inline',
+                        }}>
+                          &nbsp;₹ {orderDetails[index]?.orderDetails?.amount?.total}
+                        </Typography>
+                      </div>
+                    </Grid>
+
+                  </Grid>
+
+                </Box>
+              </DialogContent>
+
+              <DialogActions>
+                <Button onClick={handleDialogueClose}>
+                  Close
+                </Button>
+              </DialogActions>
+            </Dialog>
+          </Container>
+        </Box >
+
+      </div >
     </>
   )
 }

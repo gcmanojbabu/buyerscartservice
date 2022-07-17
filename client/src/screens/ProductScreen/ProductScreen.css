@@ -1,0 +1,42 @@
+.mainDetails .css-1869usk-MuiFormControl-root {
+  border-radius: 10px !important;
+  max-width: 300px !important;
+}
+
+.mainDetails .css-1rxz5jq-MuiSelect-select-MuiInputBase-input-MuiInput-input {
+  color: #2E3440 !important;
+}
+
+.mainDetails .css-sghohy-MuiButtonBase-root-MuiButton-root:hover {
+  background-color: #1b1f26 !important;
+}
+
+.mainDetails .css-1rwt2y5-MuiButtonBase-root-MuiButton-root {
+  color: #2E3440 !important;
+  border-color: #2E3440 !important;
+}
+
+.mainDetails .css-1rwt2y5-MuiButtonBase-root-MuiButton-root:hover {
+  color: #1b1f26 !important;
+  border-color: #1b1f26 !important;
+}
+
+.css-xsqe0f-MuiButtonBase-root-MuiButton-root {
+  color: #2E3440 !important;
+  border-color: #2E3440 !important;
+}
+
+.css-1rwt2y5-MuiButtonBase-root-MuiButton-root {
+  color: #2E3440 !important;
+  border-color: #2E3440 !important;
+}
+
+/* add to cart desktop */
+.css-1rwt2y5-MuiButtonBase-root-MuiButton-root:hover {
+  color: black !important;
+  border-color: black !important;
+}
+
+.css-sghohy-MuiButtonBase-root-MuiButton-root:hover {
+  background-color: #1b1f26 !important;
+}

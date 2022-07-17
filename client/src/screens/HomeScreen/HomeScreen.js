@@ -1,22 +1,106 @@
-import React, { Component, useEffect, useState } from "react";
-// // import Background from "assets/img/intro/intro-hero.jpg";
-// import slide01 from "assets/img/slider/slide01.jpg";
-// import slide02 from "assets/img/slider/slide02.jpg";
-import homeScreenBackground from "assets/img/slider/homeScreenBackground.jpg";
-import placeholderImage from "assets/img/products/productPlaceholder.jpg";
-import steps01 from "assets/img/steps/01.png";
-import steps02 from "assets/img/steps/02.png";
-import steps03 from "assets/img/steps/03.png";
-// import product01 from "assets/img/products/PhotoEngarvedKeychain01/01.jpg";
-import { Row, Col, Form } from "react-bootstrap";
-import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-// import LoginScreen from "screens/LoginScreen/LoginScreen";
-import axios from "axios";
-import { isExpired, decodeToken } from "react-jwt";
-import { getUserId } from "helpers/handleAuthToken";
-import httpClient from "helpers/http-common";
+import { useTheme } from '@emotion/react';
+import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
+import { Avatar, Button, Card, CardActions, CardContent, CardMedia, Grid, IconButton, ImageList, ImageListItem, ImageListItemBar, MobileStepper, Paper, Skeleton, Typography } from '@mui/material'
+import { Box, Container } from '@mui/system'
+import React, { useEffect, useState } from 'react'
+import './HomeScreen.css'
+import { Link } from "react-router-dom";
+import SwipeableViews from 'react-swipeable-views';
+import { autoPlay } from 'react-swipeable-views-utils';
+import homeScreenBackground from "../../assets/img/slider/homeScreenBackground.jpg";
+import ArrowForwardIosRoundedIcon from '@mui/icons-material/ArrowForwardIosRounded';
+// import homebackgroundImage from './../../assets/img/background/homebackgroundImage.png'
+import homebackgroundImage from './../../assets/img/background/homebackgroundImage02.png'
+import category01 from "./../../assets/img/category/gifts.png";
+import category02 from "./../../assets/img/category/electronics01.png";
+import category03 from "./../../assets/img/category/more.png";
+import httpClient from '../../helpers/http-common';
+import { getUserId } from "./../../helpers/handleAuthToken";
+import placeholderImage from "./../../assets/img/products/productPlaceholder.jpg";
+
+
+const AutoPlaySwipeableViews = autoPlay(SwipeableViews);
+
+const itemData = [
+  {
+    img: 'https://images.unsplash.com/photo-1549388604-817d15aa0110',
+    title: 'Bed',
+    name: 'Carved Wooden Infinity Night Lamp',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1525097487452-6278ff080c31',
+    title: 'Books',
+    name: 'Pavel Nekoranec',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6',
+    title: 'Sink',
+    name: 'Charles Deluvio',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1563298723-dcfebaa392e3',
+    title: 'Kitchen',
+    name: 'Christian Mackie',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1588436706487-9d55d73a39e3',
+    title: 'Blinds',
+    name: 'Darren Richardson',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1574180045827-681f8a1a9622',
+    title: 'Chairs',
+    name: 'Taylor Simpson',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1530731141654-5993c3016c77',
+    title: 'Laptop',
+    name: 'Ben Kolde',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1481277542470-605612bd2d61',
+    title: 'Doors',
+    name: 'Philipp Berndt',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1517487881594-2787fef5ebf7',
+    title: 'Coffee',
+    name: 'Jen P.',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1516455207990-7a41ce80f7ee',
+    title: 'Storage',
+    name: 'Douglas Sheppard',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1597262975002-c5c3b14bbd62',
+    title: 'Candle',
+    name: 'Fi Bell',
+  },
+  {
+    img: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4',
+    title: 'Coffee table',
+    name: 'Hutomo Abrianto',
+  },
+];
+
+const images = [
+  {
+    imgPath: homeScreenBackground,
+  },
+  {
+    imgPath: homeScreenBackground,
+  },
+  {
+    imgPath: homeScreenBackground,
+  },
+];
 
 export default function HomeScreen(props) {
+
+  const theme = useTheme();
+  const [activeStep, setActiveStep] = React.useState(0);
+  const maxSteps = images.length;
   const [productsDetailsCollection01, setProductsDetailsCollection01] = useState([{
     name: '',
     productId: '',
@@ -31,7 +115,6 @@ export default function HomeScreen(props) {
     variation: '',
     sellerId: '',
   }])
-
   const [productsDetailsCollection02, setProductsDetailsCollection02] = useState([{
     name: '',
     productId: '',
@@ -47,40 +130,8 @@ export default function HomeScreen(props) {
     sellerId: '',
   }])
 
-  const [productsDetailsCollection03, setProductsDetailsCollection03] = useState([{
-    name: '',
-    productId: '',
-    price: '',
-    information: '',
-    desc: '',
-    discountId: '',
-    categoryId: '',
-    status: '',
-    relatedProductsId: '',
-    addonDetails: '',
-    variation: '',
-    sellerId: '',
-  }])
-
-  const [productsDetailsCollection04, setProductsDetailsCollection04] = useState([{
-    name: '',
-    productId: '',
-    price: '',
-    information: '',
-    desc: '',
-    discountId: '',
-    categoryId: '',
-    status: '',
-    relatedProductsId: '',
-    addonDetails: '',
-    variation: '',
-    sellerId: '',
-  }])
-
-  const [productsDetailsCollection01Name, setProductsDetailsCollection01Name] = useState('trending products')
-  const [productsDetailsCollection02Name, setProductsDetailsCollection02Name] = useState('bestsellers')
-  const [productsDetailsCollection03Name, setProductsDetailsCollection03Name] = useState('new arrivals')
-  const [productsDetailsCollection04Name, setProductsDetailsCollection04Name] = useState('top rated')
+  const [productsDetailsCollection01Name, setProductsDetailsCollection01Name] = useState('best sellings')
+  const [productsDetailsCollection02Name, setProductsDetailsCollection02Name] = useState('trending products')
 
   useEffect(() => {
     const fetchData = async () => {
@@ -98,63 +149,24 @@ export default function HomeScreen(props) {
         })
 
         setProductsDetailsCollection01(temp)
+
+        temp = [];
+        console.log('productsDetailsCollection02Response1')
+        const productsDetailsCollection02Response = await httpClient.post('/product/getProductCollection/', {
+          "productCollectionName": productsDetailsCollection02Name,
+          "userId": getUserId()
+        })
+        console.log('productsDetailsCollection02Response2')
+        console.log('productsDetailsCollection02Response', productsDetailsCollection02Response)
+        productsDetailsCollection02Response.data.data.map((element, index) => {
+          temp.push(element)
+        })
+
+        setProductsDetailsCollection02(temp)
+
       } catch (error) {
         console.error(error.message);
       }
-
-      // try {
-      //   let temp = [];
-      //   console.log('productsDetailsCollection02Response1')
-      //   const productsDetailsCollection02Response = await httpClient.post('/product/getProductCollection/', {
-      //     "productCollectionName": productsDetailsCollection02Name,
-      //     "userId": getUserId()
-      //   })
-      //   console.log('productsDetailsCollection02Response2')
-      //   console.log('productsDetailsCollection02Response', productsDetailsCollection02Response)
-      //   productsDetailsCollection02Response.data.data.map((element, index) => {
-      //     temp.push(element)
-      //   })
-
-      //   setProductsDetailsCollection02(temp)
-      // } catch (error) {
-      //   console.error(error.message);
-      // }
-
-      // try {
-      //   let temp = [];
-      //   console.log('productsDetailsCollection03Response1')
-      //   const productsDetailsCollection03Response = await httpClient.post('/product/getProductCollection/', {
-      //     "productCollectionName": productsDetailsCollection03Name,
-      //     "userId": getUserId()
-      //   })
-      //   console.log('productsDetailsCollection03Response2')
-      //   console.log('productsDetailsCollection03Response', productsDetailsCollection03Response)
-      //   productsDetailsCollection03Response.data.data.map((element, index) => {
-      //     temp.push(element)
-      //   })
-
-      //   setProductsDetailsCollection03(temp)
-      // } catch (error) {
-      //   console.error(error.message);
-      // }
-
-      // try {
-      //   let temp = [];
-      //   console.log('productsDetailsCollection04Response1')
-      //   const productsDetailsCollection04Response = await httpClient.post('/product/getProductCollection/', {
-      //     "productCollectionName": productsDetailsCollection04Name,
-      //     "userId": getUserId()
-      //   })
-      //   console.log('productsDetailsCollection04Response2')
-      //   console.log('productsDetailsCollection04Response', productsDetailsCollection04Response)
-      //   productsDetailsCollection04Response.data.data.map((element, index) => {
-      //     temp.push(element)
-      //   })
-
-      //   setProductsDetailsCollection04(temp)
-      // } catch (error) {
-      //   console.error(error.message);
-      // }
 
     }
 
@@ -162,229 +174,689 @@ export default function HomeScreen(props) {
 
   }, []);
 
+  const handleNext = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep + 1);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleStepChange = (step) => {
+    setActiveStep(step);
+  };
+
   return (
     <>
-      {/* <!-- Page--> */}
-      <main className=''>
-        <section className="ps-lg-4 pe-lg-3">
-          <div className="px-3 pt-2">
-            {/* <!-- Content--> */}
+      <div style={{ minHeight: '79vh' }}>
 
-            <div className="card" data-background="image" style={{
-              backgroundImage: `url(${homeScreenBackground})`,
-              backgroundPosition: 'center',
-              backgroundSize: 'cover',
-              backgroundRepeat: 'no-repeat',
-              height: '400px'
+        {/* for desktop */}
+        <Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "none", md: "none", lg: "inline" } }} >
+          <Grid container >
+            <Grid item xs={12} lg={6}
+              container
+              direction="row"
+              justifyContent="flex-start"
+              alignItems="center"
+              style={{
+                minHeight: '750px',
+                backgroundImage: `url(${homebackgroundImage})`,
+                backgroundPosition: 'left',
+                backgroundRepeat: 'no-repeat',
+              }}
+            >
+              <Grid item xs={5}>
+              </Grid>
+              <Grid item xs={7}
+                container
+                direction="row"
+                justifyContent="flex-start"
+                alignItems="center"
+              >
+                <Grid >
+                  <Typography variant="h3" component="p" style={{
+                    color: '#2E3440',
+                    margin: '10px 0 10px 0',
+                  }}>
+                    <strong>BuyersCart</strong>
+                  </Typography>
+                </Grid>
+                <Grid>
+                  <Typography variant="h6" component="p" style={{
+                    color: '#7b88a1',
+                    margin: '10px 0 10px 0',
+                  }}>
+                    <strong>Get products directly from rural manufacturers</strong>
+                  </Typography>
+                </Grid>
+                <Grid>
+                  <div className='AllBotton'>
+                    <Button variant="contained"
+                      onClick={() => props.history.push("/productlist")}
+                      style={{
+                        borderRadius: '15px',
+                        // boxShadow: 'none',
+                        textTransform: 'none',
+                        backgroundColor: '#2E3440',
+                        padding: '15px 20px',
+                        fontWeight: '800',
+                        margin: '10px 0 10px 0',
+                      }}>
+                      All Products&nbsp;
+                      <ArrowForwardIosRoundedIcon />
+                    </Button>
+                  </div>
+                </Grid>
+              </Grid>
+            </Grid>
+            <Grid item xs={6} style={{
+              height: '700px',
+              margin: '25px 0px 25px 0px ',
+              backgroundColor: '#F3F6F9',
+              borderRadius: '10px 0 0 10px',
             }}>
-              <div className="card-body">
-                <div
-                  className="rounded-3 px-md-5 text-center text-xl-start"
+              <Box sx={{ maxWidth: '95%', flexGrow: 1 }} style={{
+                borderRadius: '15px',
+              }}>
+                <Grid
+                  container
+                  direction="row"
+                  justifyContent="center"
+                  alignItems="center"
+                  style={{
+                    margin: '20px',
+                  }}
                 >
-                  <div
-                    className="d-xl-flex justify-content-between align-items-center px-4 px-sm-5 mx-auto"
-                    style={{ maxWidth: "1226px" }}
-                  >
-                    <div
-                      className="py-5 me-xl-4 mx-auto mx-xl-0"
-                      style={{ maxWidth: "1200px" }}
-                    >
-                      <h2 className="h1"
-                        style={{ color: '#7289a1ad' }}>
-                        Get products directly from rural manufacturers
-                      </h2>
-                    </div>
+                  <Box sx={{ width: '100%', height: 660, overflowY: 'scroll' }} style={{
+                    borderRadius: '15px',
+                  }}>
+                    <Card style={{
+                      paddingLeft: '20px',
+                    }}>
+                      <ImageList variant="masonry" cols={3} gap={15}>
+                        {itemData.map((item) => (
+                          <ImageListItem key={item.img}>
+                            <img
+                              src={`${item.img}?w=248&fit=crop&auto=format`}
+                              srcSet={`${item.img}?w=248&fit=crop&auto=format&dpr=2 2x`}
+                              alt={item.title}
+                              loading="lazy"
+                            />
+                          </ImageListItem>
+                        ))}
+                      </ImageList>
+                    </Card>
+                  </Box>
+                </Grid>
+              </Box>
+            </Grid>
+          </Grid>
+        </Box >
+
+
+        {/* for mobile */}
+        < Box sx={{ maxWidth: '100%', flexGrow: 1, display: { xs: "inline", md: "inline", lg: "none" } }
+        }>
+          <Grid container >
+            <Grid item xs={12}
+              container
+              direction="row"
+              justifyContent="center"
+              alignItems="center"
+              style={{
+                minHeight: '500px',
+                backgroundImage: `url(${homebackgroundImage})`,
+                backgroundPosition: 'right',
+                backgroundRepeat: 'no-repeat',
+              }}
+            >
+              <Grid item xs={11} sm={8}
+                container
+                direction="row"
+                justifyContent="center"
+                alignItems="center"
+                style={{
+                  display: 'block',
+                }}
+              >
+                <Grid >
+                  <Typography variant="h3" component="p" style={{
+                    color: '#2E3440',
+                    margin: '10px 0 10px 0',
+                  }}>
+                    <strong>BuyersCart</strong>
+                  </Typography>
+                </Grid>
+                <Grid>
+                  <Typography variant="h6" component="p" style={{
+                    color: '#7b88a1',
+                    margin: '10px 0 10px 0',
+                  }}>
+                    <strong>Get products directly from rural manufacturers</strong>
+                  </Typography>
+                </Grid>
+                <Grid>
+                  <div className='AllBotton'>
+                    <Button variant="contained"
+                      onClick={() => props.history.push("/productlist")}
+                      style={{
+                        borderRadius: '15px',
+                        boxShadow: 'none',
+                        textTransform: 'none',
+                        backgroundColor: '#2E3440',
+                        padding: '15px 20px',
+                        fontWeight: '800',
+                        margin: '10px 0 10px 0',
+                      }}>
+                      All Products&nbsp;
+                      <ArrowForwardIosRoundedIcon />
+                    </Button>
                   </div>
-                </div>
+                </Grid>
+              </Grid>
+            </Grid>
+          </Grid>
+        </Box >
+
+        {/* main content 2 slider for mobile */}
+        {/* <Box sx={{ maxWidth: '100%', flexGrow: 1 }}>
+          <SwipeableViews
+            axis={theme.direction === 'rtl' ? 'x-reverse' : 'x'}
+            index={activeStep}
+            onChangeIndex={handleStepChange}
+            enableMouseEvents
+          >
+            {images.map((step, index) => (
+              <div key={index}>
+                {Math.abs(activeStep - index) <= 2 ? (
+                  <Card style={{
+                    margin: '20px',
+                    borderRadius: '15px',
+                    border: '0',
+                    boxShadow: 'rgba(0, 0, 0, 0.1) 0px 5px 5px, rgba(0, 0, 0, 0.04) 0px 10px 10px',
+                  }}>
+                    <CardContent style={{
+                      padding: '0',
+                    }}>
+                      <div style={{
+                        backgroundImage: `url(${homeScreenBackground})`,
+                        backgroundPosition: 'center',
+                        backgroundSize: 'cover',
+                        backgroundRepeat: 'no-repeat',
+                      }}>
+                        <Grid
+                          container
+                          direction="row"
+                          // justifyContent="space-between"
+                          // alignItems="center"
+                          style={{
+                            minHeight: '400px',
+                          }}
+                        >
+                          <Grid item xs={2}
+                            container
+                            direction="row"
+                            justifyContent="flex-start"
+                            alignItems="center">
+                            <IconButton
+                              edge="start"
+                              color="inherit"
+                              onClick={handleBack}
+                              disabled={activeStep === 0}
+                              style={{
+                                marginLeft: '15px',
+                                borderRadius: '15px',
+                                border: '1px solid #F3F6F9',
+                                height: '40px',
+                                width: '40px',
+                              }}
+                            >
+                              <KeyboardArrowLeft />
+                            </IconButton>
+                          </Grid>
+                          <Grid item xs={8}
+                            container
+                            direction="row"
+                            justifyContent="center"
+                            alignItems="flex-start">
+                            <Typography variant="h4" component="p" style={{
+                              color: '#4C566A',
+                              textAlign: 'center',
+                              paddingTop: '3rem',
+                              paddingBottom: '3rem',
+                            }}>
+                              <strong>Get products directly from rural manufacturers</strong>
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={2}
+                            container
+                            direction="row"
+                            justifyContent="flex-end"
+                            alignItems="center"
+                          >
+                            <IconButton
+                              edge="start"
+                              color="inherit"
+                              onClick={handleNext}
+                              disabled={activeStep === maxSteps - 1}
+                              style={{
+                                marginRight: '15px',
+                                borderRadius: '15px',
+                                border: '1px solid #F3F6F9',
+                                height: '40px',
+                                width: '40px',
+                              }}
+                            >
+                              <KeyboardArrowRight />
+                            </IconButton>
+                          </Grid>
+                        </Grid>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ) : null}
               </div>
-            </div>
+            ))}
+          </SwipeableViews>
+          <Grid
+            container
+            direction="row"
+            justifyContent="center"
+            alignItems="center"
+          >
+            <MobileStepper
+              steps={maxSteps}
+              position="static"
+              activeStep={activeStep}
+              style={{
+                paddingTop: '0',
+                backgroundColor: 'transparent',
+              }}
+            >
+            </MobileStepper>
+          </Grid>
+        </Box> */}
 
-            {/* <!-- How it works--> */}
-            <section className="container pt-4 mb-4 mb-md-5">
-              <h2 className="h3 text-center mb-grid-gutter pt-2">
-                How it works?
-              </h2>
-              <div className="row g-0 bg-light rounded-3">
-                <div className="col-xl-4 col-lg-12 col-md-4 border-end">
-                  <div className="py-3">
-                    <div
-                      className="d-flex align-items-center mx-auto py-3 px-3"
-                      style={{ maxWidth: "362px" }}
-                    >
-                      <div className="display-3 fw-normal opacity-15 me-4">
-                        01
-                      </div>
-                      <div className="ps-2">
-                        <img
-                          className="d-block my-2"
-                          src={steps01}
-                          width="72"
-                          alt="Grocery collected"
-                        />
-                        <p className="mb-3 pt-1">
-                          You order your favorite products online
-                        </p>
-                      </div>
-                    </div>
-                    <hr className="d-md-none d-lg-block d-xl-none" />
-                  </div>
-                </div>
-                <div className="col-xl-4 col-lg-12 col-md-4 border-end">
-                  <div className="py-3">
-                    <div
-                      className="d-flex align-items-center mx-auto py-3 px-3"
-                      style={{ maxWidth: "362px" }}
-                    >
-                      <div className="display-3 fw-normal opacity-15 me-4">
-                        02
-                      </div>
-                      <div className="ps-2">
-                        <img
-                          className="d-block my-2"
-                          src={steps02}
-                          width="72"
-                          alt="Grocery collected"
-                        />
-                        <p className="mb-3 pt-1">
-                          Manufacturer collects the products from your list
-                        </p>
-                      </div>
-                    </div>
-                    <hr className="d-md-none d-lg-block d-xl-none" />
-                  </div>
-                </div>
-                <div className="col-xl-4 col-lg-12 col-md-4">
-                  <div className="py-3">
-                    <div
-                      className="d-flex align-items-center mx-auto py-3 px-3"
-                      style={{ maxWidth: "362px" }}
-                    >
-                      <div className="display-3 fw-normal opacity-15 me-4">
-                        03
-                      </div>
-                      <div className="ps-2">
-                        <img
-                          className="d-block my-2"
-                          src={steps03}
-                          width="72"
-                          alt="Delivery"
-                        />
-                        <p className="mb-3 pt-1">
-                          We deliver to the door at a time convenient for you
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
 
-            {/* <!-- Products grid (Trending products)--> */}
-            {productsDetailsCollection01[0]?.productId &&
-              <section className="container" >
-                <div className="d-flex flex-wrap justify-content-between align-items-center pt-1 border-bottom pb-4 mb-4">
-                  <h2 className="h3 mb-0 pt-3 me-2">{productsDetailsCollection01Name.charAt(0).toUpperCase() + productsDetailsCollection01Name.slice(1)}</h2>
-                  <div className="pt-3">
-                    <Link className="btn btn-outline-accent btn-sm" to="/productlist">More products
-                      {/* <i className="ci-arrow-right ms-1 me-n1"></i> */}
-                    </Link>
-                  </div>
-                </div>
-                <div className="row pt-2 mx-n2">
-                  {productsDetailsCollection01?.map((element, index) => {
-                    return <div className="col-lg-3 col-md-4 col-sm-6 px-2 mb-4" key={index}>
-                      <div className="card product-card">
-                        {/* <div className="product-card-actions d-flex align-items-center">
-                        <button className="btn-wishlist btn-sm" type="button" data-bs-toggle="tooltip" data-bs-placement="left" title="Add to wishlist"><i className="ci-heart"></i></button>
-                      </div> */}
-                        <Link className="card-img-top d-block overflow-hidden" to={"/product/" + element.productId}>
-                          {element?.media && <img
-                            src={element?.media[0]?.path}
-                            onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
-                            alt="Product" />}
-                        </Link>
-                        <div className="card-body py-2">
-                          <h3 className="product-title fs-sm"><Link to={"/product/" + element.productId}>{element.name}</Link></h3>
-                          <div className="d-flex justify-content-between">
-                            <div className="product-price"><span className="text-accent">₹ {element.price}</span></div>
-                            {/* <div className="star-rating">
-                          <i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-filled active"></i><i className="star-rating-icon ci-star-half active"></i><i className="star-rating-icon ci-star"></i><i className="star-rating-icon ci-star"></i>
-                        </div> */}
-                          </div>
-                        </div>
-                      </div>
-                      <hr className="d-sm-none" />
-                    </div>
-                  })}
-                </div>
-              </section>}
+        <Box style={{
+          marginBottom: '50px',
+        }}>
+          <Container maxWidth="xl" style={{
+            paddingLeft: '0',
+            paddingRight: '0',
+          }}>
+            <Typography variant="h5" component="div" style={{
+              paddingLeft: '25px',
+              paddingBottom: '25px',
+            }}>
+              <strong>Categories</strong>
+            </Typography>
 
-            {/* <!-- Bestsellers-->
-            <section className="container pb-4 pb-md-5">
-              <div className="row">
-                <div className="col-md-4 col-sm-6 mb-2 py-3">
-                  <div className="widget">
-                    <h3 className="widget-title">{productsDetailsCollection02Name.charAt(0).toUpperCase() + productsDetailsCollection02Name.slice(1)}</h3>
+            <Box>
+              <Grid
+                container
+                direction="row"
+                justifyContent="flex-start"
+                alignItems="center"
+              >
 
-                    {productsDetailsCollection02.map((element, index) => {
-                      return <div key={index}>
-                        <div className="d-flex align-items-center py-2 border-bottom"><a className="d-block flex-shrink-0" href={"/product/" + element.productId}><img src={product01} width="64" alt="Product" /></a>
-                          <div className="ps-2">
-                            <h6 className="widget-product-title"><a href={"/product/" + element.productId}>{element.name}</a></h6>
-                            <div className="widget-product-meta"><span className="text-accent">₹ {element.price}</span></div>
-                          </div>
-                        </div>
-                      </div>
-                    })}
-                    <p className="mb-0">...</p><a className="fs-sm" href="/productlist">View more<i className="ci-arrow-right fs-xs ms-1"></i></a>
-                  </div>
-                </div>
+                <Grid item lg={4} md={6} xs={12} >
+                  <Card className='productCard' sx={{ height: 200, display: 'flex' }} style={{
+                    border: '1px solid #E7EBF0',
+                    borderRadius: '15px',
+                    boxShadow: 'none',
+                    marginBottom: '3%',
+                    marginRight: '3%',
+                    marginLeft: '3%',
+                    backgroundColor: '#f0e8d5',
+                  }}>
+                    <Grid style={{
+                      margin: 'auto',
+                    }}>
+                      <Link to="/productlist" style={{
+                        textDecoration: 'none',
+                        color: '#2E3440',
+                        display: 'inline',
+                      }}>
+                        <Typography className='productCardName' variant="h6" component='p' style={{
+                          padding: '10px',
+                          fontWeight: '550',
+                        }}>
+                          Have a look at Customizable gifts
+                        </Typography>
+                      </Link>
+                    </Grid>
+                    <CardMedia
+                      component="img"
+                      sx={{ width: 150, height: 150 }}
+                      image={category01}
+                      alt="product"
+                      style={{
+                        margin: 'auto',
+                      }}
+                    />
+                  </Card>
+                </Grid>
+                <Grid item lg={4} md={6} xs={12} >
+                  <Card className='productCard' sx={{ height: 200, display: 'flex' }} style={{
+                    border: '1px solid #E7EBF0',
+                    borderRadius: '15px',
+                    boxShadow: 'none',
+                    marginBottom: '3%',
+                    marginRight: '3%',
+                    marginLeft: '3%',
+                    backgroundColor: '#f3e8e8',
+                  }}>
+                    <Grid style={{
+                      margin: 'auto',
+                    }}>
+                      <Link to="/productlist" style={{
+                        textDecoration: 'none',
+                        color: '#2E3440',
+                        display: 'inline',
+                      }}>
+                        <Typography className='productCardName' variant="h6" component='p' style={{
+                          padding: '10px',
+                          fontWeight: '550',
+                        }}>
+                          New Products
+                        </Typography>
+                      </Link>
+                    </Grid>
+                    <CardMedia
+                      component="img"
+                      sx={{ width: 150, height: 150 }}
+                      image={category02}
+                      alt="product"
+                      style={{
+                        margin: 'auto',
+                      }}
+                    />
+                  </Card>
+                </Grid>
 
-                <!-- New arrivals-->
-                <div className="col-md-4 col-sm-6 mb-2 py-3">
-                  <div className="widget">
-                    <h3 className="widget-title">{productsDetailsCollection03Name.charAt(0).toUpperCase() + productsDetailsCollection03Name.slice(1)}</h3>
+                <Grid item lg={4} md={6} xs={12} >
+                  <Card className='productCard' sx={{ height: 200, display: 'flex' }} style={{
+                    border: '1px solid #E7EBF0',
+                    borderRadius: '15px',
+                    boxShadow: 'none',
+                    marginBottom: '3%',
+                    marginRight: '3%',
+                    marginLeft: '3%',
+                    backgroundColor: '#e7eaf3',
+                  }}>
+                    <Grid style={{
+                      margin: 'auto',
+                    }}>
+                      <Link to="/productlist" style={{
+                        textDecoration: 'none',
+                        color: '#2E3440',
+                        display: 'inline',
+                      }}>
+                        <Typography className='productCardName' variant="h6" component='p' style={{
+                          padding: '10px',
+                          fontWeight: '550',
+                        }}>
+                          More Products
+                        </Typography>
+                      </Link>
+                    </Grid>
+                    <CardMedia
+                      component="img"
+                      sx={{ width: 150, height: 150 }}
+                      image={category03}
+                      alt="product"
+                      style={{
+                        margin: 'auto',
+                      }}
+                    />
+                  </Card>
+                </Grid>
 
-                    {productsDetailsCollection03.map((element, index) => {
-                      return <div key={index}>
-                        <div className="d-flex align-items-center py-2 border-bottom"><a className="d-block flex-shrink-0" href={"/product/" + element.productId}><img src={product01} width="64" alt="Product" /></a>
-                          <div className="ps-2">
-                            <h6 className="widget-product-title"><a href={"/product/" + element.productId}>{element.name}</a></h6>
-                            <div className="widget-product-meta"><span className="text-accent">₹ {element.price}</span></div>
-                          </div>
-                        </div>
-                      </div>
-                    })}
-                    <p className="mb-0">...</p><a className="fs-sm" href="/productlist">View more<i className="ci-arrow-right fs-xs ms-1"></i></a>
-                  </div>
-                </div>
+              </Grid>
+            </Box>
+          </Container>
+        </Box>
 
-                <!-- Top rated-->
-                <div className="col-md-4 col-sm-6 mb-2 py-3">
-                  <div className="widget">
-                    <h3 className="widget-title">{productsDetailsCollection04Name.charAt(0).toUpperCase() + productsDetailsCollection04Name.slice(1)}</h3>
+        <Box style={{
+          marginBottom: '50px',
+        }}>
+          <Container maxWidth="xl" style={{
+            paddingLeft: '0',
+            paddingRight: '0',
+          }}>
+            <Typography variant="h5" component="div" style={{
+              paddingLeft: '25px',
+              paddingBottom: '25px',
+              color: '#2E3440'
+            }}>
+              <strong>Best Sellings</strong>
+            </Typography>
 
-                    {productsDetailsCollection04.map((element, index) => {
-                      return <div key={index}>
-                        <div className="d-flex align-items-center py-2 border-bottom"><a className="d-block flex-shrink-0" href={"/product/" + element.productId}><img src={product01} width="64" alt="Product" /></a>
-                          <div className="ps-2">
-                            <h6 className="widget-product-title"><a href={"/product/" + element.productId}>{element.name}</a></h6>
-                            <div className="widget-product-meta"><span className="text-accent">₹ {element.price}</span></div>
-                          </div>
-                        </div>
-                      </div>
-                    })}
-                    <p className="mb-0">...</p><a className="fs-sm" href="/productlist">View more<i className="ci-arrow-right fs-xs ms-1"></i></a>
-                  </div>
-                </div>
+            <Box>
+              <Grid
+                container
+                direction="row"
+                justifyContent="flex-start"
+                alignItems="center"
+              >
 
-              </div>
-            </section> */}
+                {/* main card */}
+                {productsDetailsCollection01[0]?.productId &&
+                  <>
+                    {productsDetailsCollection01?.map((element, index) => (
+                      <Grid item lg={4} md={6} xs={12} key={Math.random()}>
+                        <Card className='productCard' sx={{ display: 'flex' }} style={{
+                          border: '1px solid #E5E9F0',
+                          borderRadius: '15px',
+                          boxShadow: 'none',
+                          marginBottom: '3%',
+                          marginRight: '1%',
+                          marginLeft: '1%',
+                        }}>
+                          <Link to={"/product/" + element.productId} style={{
+                            textDecoration: 'none',
+                            display: 'inline',
+                            marginTop: 'auto',
+                            marginBottom: 'auto',
+                          }}>
+                            {element?.media && <CardMedia
+                              component="img"
+                              sx={{ width: 150 }}
+                              onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                              image={element?.media[0]?.path}
+                              alt="product"
+                            />}
+                          </Link>
+                          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                            <CardContent sx={{ flex: '1 0 auto' }} style={{
+                              padding: '10px',
+                            }}>
+                              <Link to={"/product/" + element.productId} style={{
+                                textDecoration: 'none',
+                                color: '#2E3440',
+                                display: 'inline',
+                              }}>
+                                <Typography className='productCardName' variant="" component='p'>
+                                  {element.name}
+                                </Typography>
+                                <Typography variant="h6" style={{
+                                  marginTop: '10px',
+                                  paddingBottom: '0px',
+                                  color: '#007fff',
+                                }}>
+                                  ₹ {element.price}
+                                </Typography>
+                              </Link>
+                            </CardContent>
+                          </Box>
+                        </Card>
+                      </Grid>
+                    ))}
+                  </>
+                }
 
-          </div>
-        </section>
+                {/* skeleton */}
+                {!productsDetailsCollection01[0]?.productId &&
+                  <>
+                    {[0, 1, 2].map(i => (
+                      <Grid item lg={4} md={6} xs={12} key={Math.random()}>
+                        <Card className='productCard' sx={{ display: 'flex' }} style={{
+                          border: '1px solid #E5E9F0',
+                          borderRadius: '15px',
+                          boxShadow: 'none',
+                          marginBottom: '3%',
+                          marginRight: '1%',
+                          marginLeft: '1%',
+                        }}>
+                          <Skeleton variant="rectangular" width={150} height={150} />
+                          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                            <CardContent sx={{ flex: '1 0 auto' }} style={{
+                              padding: '10px',
+                            }}>
+                              <Skeleton variant="text" style={{
+                                // paddingRight: '200px',
+                              }} />
+                              <Skeleton />
+                              <Skeleton />
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              <Skeleton variant="text" style={{
+                                width: '50px',
+                              }} />
+                            </CardContent>
+                          </Box>
+                        </Card>
+                      </Grid>
+                    ))}
+                  </>
+                }
 
-      </main >
+              </Grid>
+            </Box>
+          </Container>
+        </Box>
+
+        <Box style={{
+          marginBottom: '50px',
+        }}>
+          <Container maxWidth="xl" style={{
+            paddingLeft: '0',
+            paddingRight: '0',
+          }}>
+            <Typography variant="h5" component="div" style={{
+              paddingLeft: '25px',
+              paddingBottom: '25px',
+              color: '#2E3440'
+            }}>
+              <strong>Trending Products</strong>
+            </Typography>
+
+            <Box>
+              <Grid
+                container
+                direction="row"
+                justifyContent="flex-start"
+                alignItems="center"
+              >
+
+                {/* main card */}
+                {productsDetailsCollection02[0]?.productId &&
+                  <>
+                    {productsDetailsCollection02?.map((element, index) => (
+                      <Grid item lg={4} md={6} xs={12} key={Math.random()}>
+                        <Card className='productCard' sx={{ display: 'flex' }} style={{
+                          border: '1px solid #E5E9F0',
+                          borderRadius: '15px',
+                          boxShadow: 'none',
+                          marginBottom: '3%',
+                          marginRight: '1%',
+                          marginLeft: '1%',
+                        }}>
+                          <Link to={"/product/" + element.productId} style={{
+                            textDecoration: 'none',
+                            display: 'inline',
+                            marginTop: 'auto',
+                            marginBottom: 'auto',
+                          }}>
+                            {element?.media && <CardMedia
+                              component="img"
+                              sx={{ width: 150 }}
+                              onError={(e) => (e.target.onerror = null, e.target.src = placeholderImage)}
+                              image={element?.media[0]?.path}
+                              alt="product"
+                            />}
+                          </Link>
+                          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                            <CardContent sx={{ flex: '1 0 auto' }} style={{
+                              padding: '10px',
+                            }}>
+                              <Link to={"/product/" + element.productId} style={{
+                                textDecoration: 'none',
+                                color: '#2E3440',
+                                display: 'inline',
+                              }}>
+                                <Typography className='productCardName' variant="" component='p'>
+                                  {element.name}
+                                </Typography>
+                                <Typography variant="h6" style={{
+                                  marginTop: '10px',
+                                  paddingBottom: '0px',
+                                  color: '#007fff',
+                                }}>
+                                  ₹ {element.price}
+                                </Typography>
+                              </Link>
+                            </CardContent>
+                          </Box>
+                        </Card>
+                      </Grid>
+                    ))}
+                  </>
+                }
+
+                {/* skeleton */}
+                {!productsDetailsCollection02[0]?.productId &&
+                  <>
+                    {[0, 1, 2].map(i => (
+                      <Grid item lg={4} md={6} xs={12} key={Math.random()}>
+                        <Card className='productCard' sx={{ display: 'flex' }} style={{
+                          border: '1px solid #E7EBF0',
+                          borderRadius: '15px',
+                          boxShadow: 'none',
+                          marginBottom: '3%',
+                          marginRight: '1%',
+                          marginLeft: '1%',
+                        }}>
+                          <Skeleton variant="rectangular" width={150} height={150} />
+                          <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+                            <CardContent sx={{ flex: '1 0 auto' }} style={{
+                              padding: '10px',
+                            }}>
+                              <Skeleton variant="text" style={{
+                                // paddingRight: '200px',
+                              }} />
+                              <Skeleton />
+                              <Skeleton />
+                              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                              <Skeleton variant="text" style={{
+                                width: '50px',
+                              }} />
+                            </CardContent>
+                          </Box>
+                        </Card>
+                      </Grid>
+                    ))}
+                  </>
+                }
+
+              </Grid>
+            </Box>
+          </Container>
+        </Box>
+
+
+
+      </div >
     </>
-  );
+  )
 }

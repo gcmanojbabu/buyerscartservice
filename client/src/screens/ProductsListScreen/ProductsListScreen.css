@@ -1,0 +1,13 @@
+.productCardMedia {
+  width: 200px !important;
+}
+
+.productCard {
+  max-height: 200px !important;
+}
+
+@media only screen and (max-width: 600px) {
+  .productCardMedia {
+    width: 150px !important;
+  }
+}

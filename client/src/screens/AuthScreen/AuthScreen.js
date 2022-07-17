@@ -1,30 +1,15 @@
-import React, { Component, useEffect, useState } from "react";
-// // import Background from "assets/img/intro/intro-hero.jpg";
-// import slide01 from "assets/img/grocery/slider/slide01.jpg";
-// import slide02 from "assets/img/grocery/slider/slide02.jpg";
-// import steps01 from "assets/img/grocery/steps/01.png";
-// import product01 from "assets/img/grocery/catalog/01.jpg";
-import { Row, Col, Form } from "react-bootstrap";
-import { BrowserRouter, Router, Routes, Route, Link } from "react-router-dom";
-// import LoginScreen from "screens/LoginScreen/LoginScreen";
-import HomeScreen from "screens/HomeScreen/HomeScreen";
-import { Alert, AlertTitle, Avatar, Box, Button, Grid, IconButton, Menu, MenuItem, Snackbar, Tab, Tabs, TextField, Toolbar, Tooltip, Typography } from "@mui/material";
-import axios from "axios";
+import { Alert, Button, Checkbox, Grid, TextField, Typography } from '@mui/material'
+import { Box, Container } from '@mui/system'
+import React, { useEffect, useState } from 'react'
+import './AuthScreen.css'
+import httpClient from "./../../helpers/http-common";
+import { getUserSessionId, setAuthToken } from "./../../helpers/handleAuthToken";
 import { isExpired, decodeToken } from "react-jwt";
-import BuyersCartlogo1 from "assets/img/logo/BuyersCartlogo1.jpg";
-import { getUserSessionId, setAuthToken } from "helpers/handleAuthToken";
-import { clearLocalStorage, getLocalStorageItem } from "helpers/localStorage";
-import TabPanel from '@mui/lab/TabPanel';
-import TabContext from '@mui/lab/TabContext';
-import TabList from '@mui/lab/TabList';
-import httpClient from "helpers/http-common";
-// import { useHistory } from "react-router-dom";
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
-import LockOpenOutlinedIcon from '@mui/icons-material/LockOpenOutlined';
+import { Link } from 'react-router-dom/cjs/react-router-dom';
+import axios from 'axios';
 
 export default function AuthScreen(props) {
-  const [isLoggedin, setIsLoggedin] = useState(false);
+
   const [loginFormObj, setLoginFormObj] = useState({
     userId: '',
     phoneNumber: '',
@@ -39,33 +24,11 @@ export default function AuthScreen(props) {
     isLoginAgree: false,
     isSignupAgree: false,
   })
+  const [haveAccount, setHaveAccount] = useState(true)
   const [loginFormObjErrors, setLoginFormObjErrors] = useState({})
   const [signupFormObjErrors, setSignupFormObjErrors] = useState({})
-
   const [dataFromApi, setDataFromApi] = useState({})
-  const [haveAccount, setHaveAccount] = useState(true)
-
-  const [SnackbarOpen, setSnackbarOpen] = useState(false)
-  const [snackbarMessage, setSnackbarMessage] = useState('')
-  const [isLoggedinFailed, setIsLoggedinFailed] = useState(false)
-  const [isSignnUpFormValid, setIsSignnUpFormValid] = useState(false)
-  const [isLogInFormValid, setIsLogInFormValid] = useState(false)
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-
-        if (getUserSessionId()) {
-          setIsLoggedin(true)
-        }
-
-      } catch (error) {
-        console.error(error.message);
-      }
-    }
-    fetchData();
-
-  }, []);
+  const [AuthFailedMessage, setAuthFailedMessage] = useState('')
 
   const handleLogInChange = (e) => {
     const tempObj = loginFormObj;
@@ -73,6 +36,11 @@ export default function AuthScreen(props) {
 
     setLoginFormObj({ ...tempObj })
     console.log('tempObj', tempObj);
+  }
+
+  const toggleForm = () => {
+    console.log('inside toggleForm')
+    setHaveAccount(!haveAccount)
   }
 
   const handleLoginValidation = () => {
@@ -94,9 +62,42 @@ export default function AuthScreen(props) {
     }
 
     setLoginFormObjErrors(loginFormObjErrorsTemp)
-    setIsLogInFormValid(isLogInFormValidTemp)
     return isLogInFormValidTemp
   }
+
+  const handleLogInSubmit = async (e) => {
+    console.log('inside handleLogInSubmit')
+    e.preventDefault();
+    setLoginFormObj(loginFormObj);
+    console.log('loginFormObj, ', loginFormObj);
+
+    const handleLogInValidationRes = handleLoginValidation()
+
+    try {
+      if (handleLogInValidationRes) {
+        console.log('createSessionResponse1')
+        const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
+        console.log('createSessionResponse2')
+        console.log('createSessionResponse', createSessionResponse);
+
+        const token = createSessionResponse.data.data.jwtToken.message[0]
+        const myDecodedToken = decodeToken(token);
+        const isMyTokenExpired = isExpired(token);
+        setAuthToken(token)
+        console.log('myDecodedToken', myDecodedToken);
+        console.log('isMyTokenExpired', isMyTokenExpired);
+        if (!isMyTokenExpired) {
+          setDataFromApi(myDecodedToken);
+          console.log('dataFromApi, ', dataFromApi);
+          props.history.push("/");
+        }
+      }
+    } catch (error) {
+      setAuthFailedMessage('Login Failed! Please try again')
+      console.log('unable to login')
+    }
+  }
+
 
   const handleSignupValidation = () => {
     console.log('inside handleSignupValidation')
@@ -123,105 +124,8 @@ export default function AuthScreen(props) {
     }
 
     setSignupFormObjErrors(signupFormObjErrorsTemp)
-    setIsSignnUpFormValid(isSignnUpFormValidTemp)
     return isSignnUpFormValidTemp
   }
-
-  const handleGetOtp = async (e) => {
-    console.log('inside handleGetOtp')
-    e.preventDefault();
-    loginFormObj.isOtpRequested = true
-    setLoginFormObj(loginFormObj);
-    console.log('loginFormObj', loginFormObj);
-
-    console.log('getOtpResponse1')
-    const getOtpResponse = await httpClient.post('/auth/login', loginFormObj)
-    console.log('getOtpResponse2')
-    console.log('getOtpResponse', getOtpResponse);
-    const token = getOtpResponse.data.data.jwtToken.message[0]
-
-    const myDecodedToken = decodeToken(token);
-    const isMyTokenExpired = isExpired(token);
-    console.log('myDecodedToken', myDecodedToken);
-    console.log('isMyTokenExpired', isMyTokenExpired);
-    if (!isMyTokenExpired) {
-      setDataFromApi(myDecodedToken)
-    }
-    console.log('dataFromApi, ', dataFromApi);
-  }
-
-  const handleLogInSubmit = async (e) => {
-    console.log('inside handleLogInSubmit')
-    e.preventDefault();
-    loginFormObj.isOtpRequested = false
-    setLoginFormObj(loginFormObj);
-    console.log('loginFormObj, ', loginFormObj);
-
-    const handleLogInValidationRes = handleLoginValidation()
-
-    try {
-      if (handleLogInValidationRes) {
-        console.log('createSessionResponse1')
-        const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
-        console.log('createSessionResponse2')
-        console.log('createSessionResponse', createSessionResponse);
-
-        const token = createSessionResponse.data.data.jwtToken.message[0]
-        const myDecodedToken = decodeToken(token);
-        const isMyTokenExpired = isExpired(token);
-        setAuthToken(token)
-        console.log('myDecodedToken', myDecodedToken);
-        console.log('isMyTokenExpired', isMyTokenExpired);
-        if (!isMyTokenExpired) {
-          setDataFromApi(myDecodedToken);
-          console.log('dataFromApi, ', dataFromApi);
-          setIsLoggedin(true)
-          props.history.push("/");
-        }
-      }
-    } catch (error) {
-      setIsLoggedin(false)
-      setIsLoggedinFailed(true)
-
-      console.log('unable to loggin')
-    }
-  }
-
-  // login with otp
-  // const handleLogInSubmit = async (e) => {
-  //   console.log('inside handleLogInSubmit')
-  //   e.preventDefault();
-  //   loginFormObj.isOtpRequested = false
-  //   if (!loginFormObj.password) {
-  //     loginFormObj.userId = dataFromApi.userData.userId
-  //     loginFormObj.otpDetailsId = dataFromApi.otpData.otpDetailsId
-  //   }
-  //   if (loginFormObj.password) {
-  //     loginFormObj.userId = ''
-  //     loginFormObj.otpDetailsId = ''
-  //   }
-
-  //   setLoginFormObj(loginFormObj);
-  //   console.log('loginFormObj, ', loginFormObj);
-
-  //   console.log('createSessionResponse1')
-  //   const createSessionResponse = await httpClient.post('/auth/login', loginFormObj)
-  //   console.log('createSessionResponse2')
-  //   console.log('createSessionResponse', createSessionResponse);
-
-  //   const token = createSessionResponse.data.data.jwtToken.message[0]
-  //   const myDecodedToken = decodeToken(token);
-  //   const isMyTokenExpired = isExpired(token);
-  //   setAuthToken(token)
-  //   console.log('myDecodedToken', myDecodedToken);
-  //   console.log('isMyTokenExpired', isMyTokenExpired);
-  //   if (!isMyTokenExpired) {
-  //     setDataFromApi(myDecodedToken);
-  //     console.log('dataFromApi, ', dataFromApi);
-  //     setIsLoggedin(true)
-  //     props.history.push("/");
-  //   }
-  // }
 
   const handleSignUpSubmit = async (e) => {
     console.log('inside handleSignUpSubmit')
@@ -230,7 +134,6 @@ export default function AuthScreen(props) {
     const handleSignupValidationRes = handleSignupValidation()
     let signUpResponse = {}
     try {
-      console.log('isSignnUpFormValid', isSignnUpFormValid)
       if (handleSignupValidationRes) {
         console.log('signUpResponse1')
         signUpResponse = await httpClient.post('/auth/signUp', {
@@ -247,228 +150,168 @@ export default function AuthScreen(props) {
         }
 
         if (signUpResponse.data.data.isUserExisted) {
-          setSnackbarMessage('Account already existed! <strong> Please Login</strong>')
-          handleSnackbarClick()
+          handleLogInSubmit(e)
+          setAuthFailedMessage('Account already existed! Please Login')
         }
       }
     } catch (error) {
-
+      setAuthFailedMessage('SignUp Failed! Please try again')
     }
-
-  }
-
-  // Snackbar bar
-  const handleSnackbarClick = (value) => {
-    setSnackbarOpen(true)
-  };
-  const handleSnackbarClose = () => {
-    setSnackbarOpen(false)
-  };
-
-  const toggleForm = () => {
-    console.log('inside toggleForm')
-    if (haveAccount) {
-      setHaveAccount(false)
-    }
-    else {
-      setHaveAccount(true)
-    }
-  }
-
-  const toggleLoginAgree = () => {
-    console.log('inside toggleAgree')
-    const tempObj = loginFormObj;
-    if (tempObj.isLoginAgree) {
-      tempObj['isLoginAgree'] = false;
-    }
-    else {
-      tempObj['isLoginAgree'] = true;
-    }
-
-    setLoginFormObj({ ...tempObj })
-  }
-
-  const toggleSignupAgree = () => {
-    console.log('inside toggleAgree')
-    const tempObj = loginFormObj;
-    if (tempObj.isSignupAgree) {
-      tempObj['isSignupAgree'] = false;
-    }
-    else {
-      tempObj['isSignupAgree'] = true;
-    }
-
-    setLoginFormObj({ ...tempObj })
   }
 
   return (
     <>
-      <main className="page-wrapper" style={{ minHeight: '65vh' }}>
-        <br />
-        <br />
-        <br />
-
-        {isLoggedinFailed &&
-          <>
-            <Alert variant="outlined" severity="error" style={{
-              width: '500px',
-              margin: 'auto',
-              border: '0'
-            }}>
-              Signin failed <strong>Please try again</strong>
-            </Alert>
-            <br />
-          </>}
-
-        <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-        >
-          <Grid
-            container
-            direction="row"
-            justifyContent="center"
-            alignItems="center"
-            item sm={4}
-          >
-            <div className="modal-content" >
-              <div className="modal-header bg-secondary">
-
+      <div style={{ minHeight: '79vh' }}>
+        <Box style={{
+        }}>
+          <Container maxWidth="xl">
+            <Container>
+              <Grid
+                container
+                justifyContent="center"
+                alignItems="center"
+                style={{
+                  paddingTop: '10%',
+                }}
+              >
+                <Grid item xs={12}
+                  container
+                  justifyContent="center"
+                  alignItems="center"
+                >
+                  {AuthFailedMessage &&
+                    <Alert variant="outlined" severity="error" style={{
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {AuthFailedMessage}
+                    </Alert>}
+                </Grid>
                 {haveAccount ?
-                  <ul className="nav nav-tabs card-header-tabs" role="tablist">
-                    <li className="nav-item">
-                      <Button variant="text" >
-                        <div className="nav-link fw-medium active" >
-                          {/* <i className="ci-unlocked me-2 mt-n1"></i> */}
-                          <LockOpenOutlinedIcon />
-                          <p style={{ fontWeight: 'bold', display: 'inline' }}>&nbsp;Sign in</p></div>
-                      </Button>
-                    </li>
-                    <li className="nav-item" >
-                      <Button variant="text" onClick={toggleForm} style={{ color: "#4b566b" }}>
-                        <div className="nav-link fw-medium">
-                          <AccountCircleOutlinedIcon />
-                          <p style={{ fontWeight: 'bold', display: 'inline' }}>&nbsp;Create Account</p></div>
-                      </Button>
-                    </li>
-                  </ul>
+                  // login
+                  <Grid item lg={6}
+                    container
+                    justifyContent="center"
+                    alignItems="center"
+                    className='login'
+                  >
+
+                    <Typography variant="h4" component="h4" style={{
+                      textAlign: 'center',
+                      color: '#2E3440',
+                      margin: '10px 0 10px 0',
+                    }}>
+                      <strong>Login</strong>
+                    </Typography>
+                    <TextField autoComplete='off' margin="normal" required autoFocus fullWidth name="phoneNumber" label="Phone Number" type="number" id="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
+                    <Alert variant="outlined" icon={false} severity="error" style={{
+                      width: '100%',
+                      padding: '0',
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {loginFormObjErrors.phoneNumber}
+                    </Alert>
+                    <TextField autoComplete='off' margin="normal" required fullWidth name="password" label="Password" type="password" id="password" value={loginFormObj.password} onChange={handleLogInChange} />
+                    <Alert variant="outlined" icon={false} severity="error" style={{
+                      width: '100%',
+                      padding: '0',
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {loginFormObjErrors.password}
+                    </Alert>
+                    <Button type="" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }} onClick={handleLogInSubmit} style={{
+                      borderRadius: '15px',
+                      border: '1px solid #2E3440',
+                      backgroundColor: '#2E3440',
+                      // boxShadow: 'none',
+                      marginBottom: '24px',
+                    }}>
+                      Login
+                    </Button>
+                    <Link to={"/auth"} onClick={toggleForm} style={{
+                      textDecoration: 'none',
+                      color: '#2E3440',
+                    }}>
+                      Click here to&nbsp;<strong><u>Create Account</u></strong>
+                    </Link>
+                  </Grid>
                   :
-                  <ul className="nav nav-tabs card-header-tabs" role="tablist">
-                    <li className="nav-item">
-                      <Button variant="text" onClick={toggleForm} style={{ color: "#4b566b" }}>
-                        <div className="nav-link fw-medium " >
-                          <LockOpenOutlinedIcon />
-                          <p style={{ fontWeight: 'bold', display: 'inline' }}>&nbsp;Sign in</p></div>
-                      </Button>
-                    </li>
-                    <li className="nav-item">
-                      <Button variant="text">
-                        <div className="nav-link fw-medium active">
-                          <AccountCircleOutlinedIcon />
-                          <p style={{ fontWeight: 'bold', display: 'inline' }}>&nbsp;Create Account</p></div>
-                      </Button>
-                    </li>
-                  </ul>}
-              </div>
+                  // create account
+                  <Grid item lg={6}
+                    container
+                    justifyContent="center"
+                    alignItems="center"
+                    className='signup'
+                  >
+                    <Typography variant="h4" component="p" style={{
+                      color: '#2E3440',
+                      margin: '10px 0 10px 0',
+                    }}>
+                      <strong>Create Account</strong>
+                    </Typography>
+                    <TextField autoComplete='off' margin="normal" required fullWidth autoFocus type="number" name="phoneNumber" label="Phone Number" id="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
+                    <Alert variant="outlined" icon={false} severity="error" style={{
+                      width: '100%',
+                      padding: '0',
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {signupFormObjErrors.phoneNumber}
+                    </Alert>
+                    <TextField autoComplete='off' margin="normal" required fullWidth name="password" label="Password" type="password" id="password" value={loginFormObj.password} onChange={handleLogInChange} />
+                    <Alert variant="outlined" icon={false} severity="error" style={{
+                      width: '100%',
+                      padding: '0',
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {signupFormObjErrors.password}
+                    </Alert>
+                    <TextField autoComplete='off' margin="normal" required fullWidth name="confirmPassword" label="Confirm Password" type="password" id="password" value={loginFormObj.confirmPassword} onChange={handleLogInChange} />
+                    <Alert variant="outlined" icon={false} severity="error" style={{
+                      width: '100%',
+                      padding: '0',
+                      border: '0',
+                      color: '#BF616A',
+                    }}>
+                      {signupFormObjErrors.confirmPassword}
+                    </Alert>
+                    {/* <Checkbox />
+                    <Typography variant="" component="div" style={{
+                      color: '#2E3440',
+                      margin: '10px 0 10px 0',
+                    }}>
+                      I agree to&nbsp;
+                      <Link to={"/terms"} style={{
+                        textDecoration: 'none',
+                      }}>
+                        terms and conditions
+                      </Link>
+                    </Typography> */}
+                    <Button type="" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }} onClick={handleSignUpSubmit} style={{
+                      borderRadius: '15px',
+                      border: '1px solid #2E3440',
+                      backgroundColor: '#2E3440',
+                      // boxShadow: 'none',
+                      marginBottom: '24px',
+                    }}>
+                      Create Account
+                    </Button>
+                    <Link to={"/auth"} onClick={toggleForm} style={{
+                      textDecoration: 'none',
+                      color: '#2E3440',
+                    }}>
+                      Click here to&nbsp;<strong><u>Login</u></strong>
+                    </Link>
+                  </Grid>}
+              </Grid>
+            </Container>
+          </Container>
+        </Box>
 
-              <div className="modal-body tab-content py-4">
-                {haveAccount ?
-                  <form className="needs-validation tab-pane show active" autoComplete="off" id="signin-tab">
-                    <div className="mb-3">
-                      <label className="form-label" htmlFor="si-email">Phone Number</label>
-                      <input className="form-control" type="number" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
-                      <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
-                        <AlertTitle>{loginFormObjErrors.phoneNumber}</AlertTitle>
-                      </Alert>
-                    </div>
-
-                    {/* otp */}
-                    {/* <div className="mb-3">
-                    <label className="form-label" htmlFor="si-otp">Enter OTP</label>
-                    <button className="btn btn-link btn-shadow fs-sm" onClick={handleGetOtp} > Get OTP </button>
-                    <input className="form-control" type="text" id="si-otp" placeholder="Enter OTP" name="otp" value={loginFormObj.otp} onChange={handleLogInChange} />
-                    <div className="invalid-feedback"> Please provide a valid OTP.</div>
-                  </div>
-
-                  <div className="mb-3 d-flex flex-wrap justify-content-between">
-                    <label className="form-label"> <strong>OR</strong> </label>
-                  </div> */}
-
-                    <div className="mb-3">
-                      <label className="form-label" htmlFor="si-password">Password</label>
-                      <div className="password-toggle">
-                        <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
-                        <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
-                          <AlertTitle>{loginFormObjErrors.password}</AlertTitle>
-                        </Alert>
-                      </div>
-                    </div>
-
-                    <div className="mb-3 d-flex flex-wrap justify-content-between">
-                      <div className="form-check mb-2">
-                        <input className="form-check-input" type="checkbox" id="si-remember" checked={loginFormObj.isLoginAgree} onChange={toggleLoginAgree} />
-                        <label className="form-check-label" htmlFor="si-remember">I agree to <a href='#'>terms and conditions</a></label>
-                      </div>
-                    </div>
-                    <button className="btn btn-primary d-block w-100" disabled={!loginFormObj.isLoginAgree} onClick={handleLogInSubmit}>Submit</button>
-                  </form>
-                  :
-                  <form className="needs-validation tab-pane show active" autoComplete="off" noValidate id="signup-tab">
-                    <div className="mb-3">
-                      <label className="form-label" htmlFor="si-email">Phone Number</label>
-                      <input className="form-control" type="number" id="si-email" placeholder="Enter Phone number" name="phoneNumber" value={loginFormObj.phoneNumber} onChange={handleLogInChange} />
-                      <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
-                        <AlertTitle>{signupFormObjErrors.phoneNumber}</AlertTitle>
-                      </Alert>
-                    </div>
-
-                    <div className="mb-3">
-                      <label className="form-label" htmlFor="si-password">Password</label>
-                      <div className="password-toggle">
-                        <input className="form-control" type="password" id="si-password" placeholder="Enter Password" name="password" value={loginFormObj.password} onChange={handleLogInChange} autoComplete="off" />
-                        <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
-                          <AlertTitle>{signupFormObjErrors.password}</AlertTitle>
-                        </Alert>
-                      </div>
-                    </div>
-
-                    <div className="mb-3">
-                      <label className="form-label" htmlFor="si-password">Confirm Password</label>
-                      <div className="password-toggle">
-                        <input className="form-control" type="password" id="si-password" placeholder="Re-Enter Password" name="confirmPassword" value={loginFormObj.confirmPassword} onChange={handleLogInChange} autoComplete="off" />
-                        <Alert variant="outlined" icon={false} severity="error" style={{ width: '500px', margin: '0', padding: '0', border: '0' }}>
-                          <AlertTitle>{signupFormObjErrors.confirmPassword}</AlertTitle>
-                        </Alert>
-                      </div>
-                    </div>
-
-                    <div className="mb-3 d-flex flex-wrap justify-content-between">
-                      <div className="form-check mb-2">
-                        <input className="form-check-input" type="checkbox" id="si-remember" checked={loginFormObj.isSignupAgree} onChange={toggleSignupAgree} />
-                        <label className="form-check-label" htmlFor="si-remember">I agree to <a href='#'>terms and conditions</a></label>
-                      </div>
-                    </div>
-                    <button className="btn btn-primary d-block w-100" disabled={!loginFormObj.isSignupAgree} onClick={handleSignUpSubmit}>Submit</button>
-                  </form>}
-              </div>
-            </div>
-          </Grid>
-        </Grid>
-        <br />
-        <Snackbar
-          anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-          open={SnackbarOpen}
-          autoHideDuration={3000}
-          onClose={handleSnackbarClose}
-          key={Math.random()}
-        >
-          <Alert onClose={handleSnackbarClose} severity="success">
-            <div dangerouslySetInnerHTML={{ __html: snackbarMessage }} />
-          </Alert>
-        </Snackbar>
-      </main >
+      </div>
     </>
   )
 }

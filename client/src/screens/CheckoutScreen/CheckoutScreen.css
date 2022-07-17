@@ -1,0 +1,30 @@
+.checkout .Mui-focused {
+    color: #2E3440 !important;
+}
+
+.checkout .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root {
+    border-radius: 15px !important;
+}
+
+.checkout .MuiOutlinedInput-notchedOutline {
+    border-color: #2E3440 !important;
+}
+
+.checkout .css-1vhaqj4-MuiButtonBase-root-MuiButton-root:hover {
+    border-color: #1b1f26 !important;
+    background-color: #1b1f26 !important;
+}
+
+/* Shipping Address */
+.checkout .css-8ewcdo-MuiInputBase-root-MuiOutlinedInput-root{
+    border-radius: 15px !important;
+}
+/* checkout validatioon alert message  */
+.checkout .css-acap47-MuiAlert-message{
+    padding: 0px !important;
+}
+
+/* alert icon to make icon and alert display in same height */
+.checkout .css-1ytlwq5-MuiAlert-icon{
+    padding: 0px !important;
+}
