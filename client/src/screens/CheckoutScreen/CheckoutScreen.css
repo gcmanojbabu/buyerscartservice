@@ -2,7 +2,8 @@
     color: #2E3440 !important;
 }
 
-.checkout .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root {
+.checkout .css-md26zr-MuiInputBase-root-MuiOutlinedInput-root,
+.css-15kq27i {
     border-radius: 15px !important;
 }
 
@@ -16,7 +17,8 @@
 }
 
 /* Shipping Address */
-.checkout .css-8ewcdo-MuiInputBase-root-MuiOutlinedInput-root{
+.checkout .css-8ewcdo-MuiInputBase-root-MuiOutlinedInput-roo,
+.css-15kq27it{
     border-radius: 15px !important;
 }
 /* checkout validatioon alert message  */
