@@ -1,4 +1,4 @@
-import { getUserType, isTokenExpired, isValidToken, logout } from 'helpers/handleAuthToken';
+import { getUserType, isTokenExpired, isValidToken, logout } from '../helpers/handleAuthToken';
 import React, { Component } from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
 

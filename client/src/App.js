@@ -11,6 +11,8 @@ import ProductScreen from './screens/ProductScreen/ProductScreen';
 import CartScreen from './screens/CartScreen/CartScreen';
 import CheckoutScreen from './screens/CheckoutScreen/CheckoutScreen';
 import OrdersScreen from './screens/OrdersScreen/OrdersScreen';
+import withAuthHoc from './hoc/WithAuthLayout';
+import ProductScreenAdmin from './screens/Admin/ProductScreenAdmin';
 
 export default function App() {
   return (
@@ -36,9 +38,10 @@ const GlobalLayout = (props) => {
       <Route path="/auth" exact component={AuthScreen}></Route>
       <Route path="/productlist" exact component={ProductsListScreen}></Route>
       <Route path="/product/:productId" exact component={ProductScreen}></Route>
-      <Route path="/cart" exact component={CartScreen}></Route>
+      <Route path="/cart" exact component={withAuthHoc(CartScreen)}></Route>
       <Route path="/checkout" exact component={CheckoutScreen}></Route>
       <Route path="/orders" exact component={OrdersScreen}></Route>
+      <Route path="/admin" component={withAuthHoc(ProductScreenAdmin)}></Route>
       <Route path='*' component={HomeScreen}></Route>
     </Switch>
     <FooterLayout />

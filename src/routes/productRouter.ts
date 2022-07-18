@@ -56,7 +56,8 @@ router.post('/addFeedback', addFeedbackController);
 router.get('/getFeedbacks/:productId', getFeedbacksByIdController);
 
 // cart
-router.post('/addCart', addCartController);
+// router.post('/addCart', addCartController);
+router.post('/addCart', withAuth(), addCartController);
 router.post('/getCart', getCartController);
 router.post('/updateCart', updateCartController);
 router.post('/deleteCart', deleteCartController);

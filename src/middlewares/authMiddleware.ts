@@ -7,6 +7,7 @@ exports.withAuth = function (role) {
     return async (req, res, next) => {
         let token = req.headers.authorization;
         if (!token) {
+            console.log('withAuth01')
             res.status(401).send({
                 message: 'Authorisation token missing!'
             });
@@ -14,6 +15,7 @@ exports.withAuth = function (role) {
         }
 
         try {
+            console.log('withAuth02')
             token = token.toString().split(' ')[1];
             const userDetails = jwt.verify(
                 token,
@@ -22,12 +24,15 @@ exports.withAuth = function (role) {
             );
 
             if (!(Date.now() <= userDetails.exp * 1000)) {
+                console.log('withAuth03')
                 res.status(400).send({
                     message: 'Session expired!'
                 });
-                return;
-                // next();
+                // return;
+                next();
             }
+            console.log('withAuth04')
+
 
             // if ((role && role === 'admin' && userDetails.userType !== 'admin')) {
             //     res.status(401).send({
@@ -35,9 +40,10 @@ exports.withAuth = function (role) {
             //     });
             // }
 
-            // next();
+            next();
 
         } catch (error) {
+            console.log('withAuth05')
             res.status(401).send({
                 message: 'Invalid authorisation token'
             });
