@@ -1,6 +1,6 @@
 import { useTheme } from '@emotion/react';
 import { KeyboardArrowLeft, KeyboardArrowRight } from '@mui/icons-material'
-import { Avatar, Button, Card, CardActions, CardContent, CardMedia, Grid, IconButton, ImageList, ImageListItem, ImageListItemBar, MobileStepper, Paper, Skeleton, Typography } from '@mui/material'
+import { Avatar, Button, Card, CardActions, CardContent, CardMedia, Chip, Grid, IconButton, ImageList, ImageListItem, ImageListItemBar, MobileStepper, Paper, Skeleton, Typography } from '@mui/material'
 import { Box, Container } from '@mui/system'
 import React, { useEffect, useState } from 'react'
 import './HomeScreen.css'
@@ -9,6 +9,7 @@ import SwipeableViews from 'react-swipeable-views';
 import { autoPlay } from 'react-swipeable-views-utils';
 import homeScreenBackground from "../../assets/img/slider/homeScreenBackground.jpg";
 import ArrowForwardIosRoundedIcon from '@mui/icons-material/ArrowForwardIosRounded';
+import WhatsappRoundedIcon from '@mui/icons-material/WhatsappRounded';
 // import homebackgroundImage from './../../assets/img/background/homebackgroundImage.png'
 import homebackgroundImage from './../../assets/img/background/homebackgroundImage02.png'
 import category01 from "./../../assets/img/category/gifts.png";
@@ -312,6 +313,43 @@ export default function HomeScreen(props) {
                       <ArrowForwardIosRoundedIcon />
                     </Button>
                   </div>
+                  <div className='WhatsappTooltip'>
+                    <IconButton
+                      component="a"
+                      edge="start"
+                      color="inherit"
+                      href="https://wa.me/+916383183062"
+                      target="_blank"
+                      style={{
+                        marginLeft: '0px',
+                        borderRadius: '15px',
+                        // border: '1px solid #4C566A',
+                        height: '55px',
+                        width: '55px',
+                        // padding: '0',
+                      }}
+                    >
+                      <WhatsappRoundedIcon style={{
+                        height: '40px',
+                        width: '40px',
+                        color: '#128C7E',
+                      }}></WhatsappRoundedIcon>
+                    </IconButton>
+                    <IconButton
+                      component="a"
+                      edge="start"
+                      color="inherit"
+                      href="https://wa.me/+916383183062"
+                      target="_blank"
+                      style={{
+                        borderRadius: '100px',
+                        padding: '0',
+                        marginLeft: '0px'
+                      }}
+                    >
+                      <Chip label="Chat with admin" variant="outlined" />
+                    </IconButton>
+                  </div>
                 </Grid>
               </Grid>
             </Grid>
@@ -407,7 +445,7 @@ export default function HomeScreen(props) {
                       onClick={() => props.history.push("/productlist")}
                       style={{
                         borderRadius: '15px',
-                        boxShadow: 'none',
+                        // boxShadow: 'none',
                         textTransform: 'none',
                         backgroundColor: '#2E3440',
                         padding: '15px 20px',
@@ -417,6 +455,43 @@ export default function HomeScreen(props) {
                       All Products&nbsp;
                       <ArrowForwardIosRoundedIcon />
                     </Button>
+                  </div>
+                  <div className='WhatsappTooltip'>
+                    <IconButton
+                      component="a"
+                      edge="start"
+                      color="inherit"
+                      href="https://wa.me/+916383183062"
+                      target="_blank"
+                      style={{
+                        marginLeft: '0px',
+                        borderRadius: '15px',
+                        // border: '1px solid #4C566A',
+                        height: '55px',
+                        width: '55px',
+                        // padding: '0',
+                      }}
+                    >
+                      <WhatsappRoundedIcon style={{
+                        height: '40px',
+                        width: '40px',
+                        color: '#128C7E',
+                      }}></WhatsappRoundedIcon>
+                    </IconButton>
+                    <IconButton
+                      component="a"
+                      edge="start"
+                      color="inherit"
+                      href="https://wa.me/+916383183062"
+                      target="_blank"
+                      style={{
+                        borderRadius: '100px',
+                        padding: '0',
+                        marginLeft: '0px'
+                      }}
+                    >
+                      <Chip label="Chat with admin" variant="outlined" />
+                    </IconButton>
                   </div>
                 </Grid>
               </Grid>

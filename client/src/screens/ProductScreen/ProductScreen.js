@@ -303,7 +303,7 @@ export default function ProductScreen(props) {
                           onClick={() => props.history.push("/cart")}
                           style={{
                             borderRadius: '15px',
-                            boxShadow: 'none',
+                            // boxShadow: 'none',
                             textTransform: 'none',
                             backgroundColor: '#2E3440',
                             padding: '15px 20px',
@@ -322,7 +322,7 @@ export default function ProductScreen(props) {
                             onClick={handleAddToCart}
                             style={{
                               borderRadius: '15px',
-                              boxShadow: 'none',
+                              // boxShadow: 'none',
                               textTransform: 'none',
                               padding: '15px 20px',
                               fontWeight: '800',
@@ -535,7 +535,7 @@ export default function ProductScreen(props) {
                           fullWidth
                           style={{
                             borderRadius: '15px',
-                            boxShadow: 'none',
+                            // boxShadow: 'none',
                             textTransform: 'none',
                             backgroundColor: '#2E3440',
                             padding: '15px 20px',
@@ -554,7 +554,7 @@ export default function ProductScreen(props) {
                             fullWidth
                             style={{
                               borderRadius: '15px',
-                              boxShadow: 'none',
+                              // boxShadow: 'none',
                               textTransform: 'none',
                               padding: '15px 20px',
                               fontWeight: '800',

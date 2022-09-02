@@ -20,6 +20,6 @@ export const config: IConfig = {
     productDir: path.join(__dirname, '../public/files/productImagesDev'),  //dev
     // productDir: path.join(__dirname, '../public/files/productImages'), //prod
   },
-  // baseUrl: 'http://localhost:8200'
-  baseUrl: 'http://192.168.1.12:8200'
+  baseUrl: 'http://localhost:8200'
+  // baseUrl: 'http://192.168.1.12:8200'
 };

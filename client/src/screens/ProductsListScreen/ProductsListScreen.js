@@ -4,7 +4,7 @@ import { getUserId } from '../../helpers/handleAuthToken';
 import httpClient from '../../helpers/http-common';
 import { Link } from "react-router-dom";
 import placeholderImage from "./../../assets/img/products/productPlaceholder.jpg";
-import noResultBackground from './../../assets/img/background/noResultBackground.png'
+import noResultBackground from './../../assets/img/background/emptyCaart.svg'
 import './ProductsListScreen.css'
 import axios from 'axios';
 
